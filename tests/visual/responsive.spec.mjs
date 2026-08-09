@@ -186,7 +186,7 @@ test('animaatio-ohjaimet vain data-once-kuvioilla, ei interaktiivisissa, piiloss
 test('axe ei löydä vakavia tai kriittisiä rikkeitä sitemapin kaikilta julkisilta sivuilta', async ({ page }) => {
   const sitemap = readFileSync(new URL('../../sitemap.xml', import.meta.url), 'utf8');
   const allUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
-  expect(allUrls).toHaveLength(67);
+  expect(allUrls).toHaveLength(69);
   const start = Number(process.env.AXE_START || 0);
   const count = Number(process.env.AXE_COUNT || allUrls.length);
   const urls = allUrls.slice(start, start + count);

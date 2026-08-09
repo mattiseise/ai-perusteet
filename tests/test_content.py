@@ -138,6 +138,7 @@ def main():
 
     og_images = {
         'default': 'aiperusteet-og.png',
+        'startti': 'aiperusteet-og-startti.png',
         'kurssi': 'aiperusteet-og-kurssi.png',
         'luokka': 'aiperusteet-og-luokka.png',
         'opettaja': 'aiperusteet-og-opettaja.png',
@@ -157,12 +158,14 @@ def main():
         if len(data) >= 300_000:
             fail(f'{image_path.relative_to(ROOT)}: tiedostokoko {len(data)} tavua ylittää 300 kB', errors)
 
-    public_pages = [ROOT / 'index.html', ROOT / 'sanasto' / 'index.html']
+    public_pages = [ROOT / 'index.html', ROOT / 'startti' / 'index.html',
+                    ROOT / 'sanasto' / 'index.html']
     for view in ('kurssi', 'luokka', 'opettaja'):
         public_pages.extend((ROOT / view).rglob('index.html'))
     for page in public_pages:
         rel = page.relative_to(ROOT)
-        view = rel.parts[0] if rel.parts[0] in ('kurssi', 'luokka', 'opettaja') else 'default'
+        view = ('startti' if 'startti' in rel.parts else
+                rel.parts[0] if rel.parts[0] in ('kurssi', 'luokka', 'opettaja') else 'default')
         image_url = f'https://aiperusteet.fi/assets/og/{og_images[view]}'
         body = page.read_text(encoding='utf-8')
         if f'<meta property="og:image" content="{image_url}">' not in body:
@@ -192,6 +195,117 @@ def main():
     css = (ROOT / 'assets' / 'site.css').read_text(encoding='utf-8')
     if re.search(r'\.ai-demo[^\{]*\.ai-demo__stage\s*\{[^}]*display\s*:\s*none', css, re.S):
         fail('ai-demo-stagea ei saa piilottaa mobiilissa', errors)
+
+    # AI-startti on oma 2 h sisältöperheensä: se ei saa muuttaa 27 tunnin
+    # lesson-id-sopimusta eikä näyttää kurssin edistymispalkkia.
+    startti = manifest.get('startti', {})
+    if [p.get('id') for p in startti.get('osat', [])] != ['startti-01', 'startti-02']:
+        fail('AI-startin osat tai tunnisteet puuttuvat manifestista', errors)
+    if startti.get('reitit') != {
+            'verkko': '/startti/',
+            'luokka': '/luokka/startti/',
+            'opettaja': '/opettaja/startti/'}:
+        fail('AI-startin kolme reittiä ovat virheelliset', errors)
+    startti_source = ROOT / 'sisalto' / 'startti'
+    required_startti_files = [
+        startti_source / 'osat' / nn / name
+        for nn in ('01', '02')
+        for name in ('teoria.md', 'harjoittele.md', 'tehtavat-luokka.md')
+    ] + [
+        startti_source / 'diat.html',
+        startti_source / 'harjoitusaineisto.txt',
+        startti_source / 'opettaja' / 'tuntisuunnitelma.md',
+        startti_source / 'opettaja' / 'tehtavat-ohjatut.md',
+    ]
+    for path in required_startti_files:
+        if not path.exists() or not path.read_text(encoding='utf-8').strip():
+            fail(f'AI-startin lähdetiedosto puuttuu tai on tyhjä: {path.relative_to(ROOT)}', errors)
+    startti_corpus = '\n'.join(
+        path.read_text(encoding='utf-8') for path in required_startti_files if path.exists())
+    startti_lower = startti_corpus.lower()
+    for forbidden in ('kehote', 'pitkäaikainen muisti', 'eskalaatio', 'eskalatio',
+                      'chatgpt', 'claude', 'gemini', 'copilot'):
+        if forbidden in startti_lower:
+            fail(f'AI-startin termi- tai tuotenimilukko rikkoutui: {forbidden!r}', errors)
+    if 'agentin ohjauskehyksestä (harness)' not in startti_corpus:
+        fail('AI-startin rajattu agentin määritelmä ja harness-termi puuttuvat', errors)
+    if startti_corpus.count('## Kokeilu ') != 4:
+        fail('AI-startissa pitää olla täsmälleen neljä nimettyä käytännön kokeilua', errors)
+    for phrase in ('Kerro, mitä haluat', 'Anna tarvittava tausta',
+                   'Kerro, millaisen lopputuloksen haluat'):
+        if phrase not in startti_corpus:
+            fail(f'AI-startin promptiperiaatteesta puuttuu {phrase!r}', errors)
+    startti_tasks = []
+    for path in sorted(startti_source.glob('osat/*/harjoittele.md')):
+        for raw in re.findall(r'```task\s*\n(.*?)\n```', path.read_text(encoding='utf-8'), re.S):
+            startti_tasks.append(json.loads(raw))
+    if len(startti_tasks) != 5:
+        fail(f'AI-startin Harjoittele-tehtäviä {len(startti_tasks)}, odotettiin 5', errors)
+    prompt_task = next((task for task in startti_tasks
+                        if task.get('title') == 'Tunnista promptin kolme osaa'), None)
+    if (not prompt_task or prompt_task.get('type') != 'classify'
+            or prompt_task.get('categories') != ['Tehtävä', 'Tausta', 'Lopputuloksen muoto']):
+        fail('AI-startin promptitehtävän pitää tunnistaa kolme osaa ilman pakollista järjestystä', errors)
+    file_task = next((task for task in startti_tasks
+                      if task.get('title') == 'Havainto, tulkinta vai lisäys?'), None)
+    if (not file_task or file_task.get('type') != 'classify'
+            or file_task.get('categories') !=
+            ['Havainto', 'Perusteltu tulkinta', 'Perusteeton lisäys']):
+        fail('AI-startin tiedostotehtävän kolmiluokkainen arviointi puuttuu', errors)
+    for role in ('Yleisnimitys', 'Rakentamistapa', 'Sisältöä tuottava järjestelmä',
+                 'Malli', 'Käyttöliittymä', 'Tämän kurssin rajattu agenttijärjestelmä'):
+        if role not in startti_corpus:
+            fail(f'AI-startin ei-hierarkkisesta käsitekartasta puuttuu rooli {role!r}', errors)
+    deck_source = (startti_source / 'diat.html').read_text(encoding='utf-8')
+    if 'kielimalli + agentin ohjauskehys' not in deck_source:
+        fail('AI-startin dian agenttiteksti ei vastaa termilukkoa', errors)
+
+    startti_pages = {
+        'verkko': ROOT / 'startti' / 'index.html',
+        'luokka': ROOT / 'luokka' / 'startti' / 'index.html',
+        'opettaja': ROOT / 'opettaja' / 'startti' / 'index.html',
+    }
+    for view, page in startti_pages.items():
+        if not page.exists():
+            fail(f'AI-startin generoitu {view}-sivu puuttuu', errors)
+            continue
+        body = page.read_text(encoding='utf-8')
+        if ('<div class="progress-bar">' in body or '>0/27<' in body
+                or '"allIds"' in body):
+            fail(f'{page.relative_to(ROOT)}: kurssin edistymispalkki ei kuulu AI-starttiin', errors)
+        if body.count('<h1>') != 1:
+            fail(f'{page.relative_to(ROOT)}: H1-otsikoita pitää olla yksi', errors)
+        if 'AI-startti' not in body or 'application/ld+json' not in body:
+            fail(f'{page.relative_to(ROOT)}: AI-startin sisältö tai JSON-LD puuttuu', errors)
+    if startti_pages['verkko'].read_text(encoding='utf-8').count('data-practice-lid="startti-') != 2:
+        fail('AI-startin itsenäisen näkymän kaksi harjoitustunnistetta puuttuvat', errors)
+    luokka_startti = startti_pages['luokka'].read_text(encoding='utf-8')
+    if ('<link rel="canonical" href="https://aiperusteet.fi/startti/">' not in luokka_startti
+            or luokka_startti.count('class="deck-slide"') != 11):
+        fail('AI-startin osallistujaversion canonical tai 11 dian deck on virheellinen', errors)
+    if luokka_startti.count('Nämä interaktiiviset tehtävät ovat lisäharjoituksia') != 2:
+        fail('AI-startin osallistujasivun interaktiivisia tehtäviä ei ole rajattu lisäharjoituksiksi', errors)
+    for details in re.findall(r'<details class="startti-example">.*?</details>',
+                              startti_pages['verkko'].read_text(encoding='utf-8'), re.S):
+        if '**' in details or re.search(r'\|\s*:?-{3,}', details):
+            fail('AI-startin details-elementtiin jäi raakaa markdownia', errors)
+    teacher_startti = startti_pages['opettaja'].read_text(encoding='utf-8')
+    if (teacher_startti.count('class="deck-slide"') != 11
+            or '/luokka/startti/' not in teacher_startti):
+        fail('AI-startin ohjaajan paketista puuttuvat diat tai osallistujalinkki', errors)
+    download = ROOT / 'downloads' / 'ai-startti-harjoitusaineisto.txt'
+    if (not download.exists()
+            or download.read_text(encoding='utf-8') !=
+            (startti_source / 'harjoitusaineisto.txt').read_text(encoding='utf-8')):
+        fail('AI-startin turvallinen lataustiedosto puuttuu tai poikkeaa lähteestä', errors)
+    home = (ROOT / 'index.html').read_text(encoding='utf-8')
+    if not (0 <= home.find('class="startti-home-card"') < home.find('class="doors"')):
+        fail('Etusivun AI-startti ei ole ensisijainen sisääntulo ennen 3 osp:n näkymiä', errors)
+    sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
+    if ('https://aiperusteet.fi/startti/' not in sitemap
+            or 'https://aiperusteet.fi/opettaja/startti/' not in sitemap
+            or 'https://aiperusteet.fi/luokka/startti/' in sitemap):
+        fail('AI-startin sitemap-canonicalit ovat virheelliset', errors)
 
     if errors:
         print(*errors, sep='\n')

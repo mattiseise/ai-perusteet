@@ -21,6 +21,31 @@ kurssi:
   laajuuskuvaus: "Avoin verkkokurssi on mitoitettu kolmen osaamispisteen laajuiseksi. Osaamispisteiden myöntämisestä päättää oppilaitos, eikä sivusto itsessään myönnä opintosuoritusta."
   educational_level: "Aloittelija / perustaso"
 
+# AI-startti on kurssista erillinen, vapaaehtoinen kahden tunnin sisääntulo.
+# Sen osia ei lisätä moduuleihin eikä lesson-NN-edistymiseen.
+startti:
+  nimi: "AI-startti"
+  alaotsikko: "Tekoäly haltuun kahdessa tunnissa"
+  kesto: "noin 2 h"
+  kuvaus: "Maksuton ja käytännönläheinen aloitus aivan uudelle tekoälyn käyttäjälle: peruskäsitteet, työkalutyypit, turvallinen kokeilu ja vastauksen arviointi."
+  reitit:
+    verkko: /startti/
+    luokka: /luokka/startti/
+    opettaja: /opettaja/startti/
+  osat:
+    - id: startti-01
+      kansio: "01"
+      otsikko: "Mikä ihmeen tekoäly?"
+      kesto: "60 min"
+    - id: startti-02
+      kansio: "02"
+      otsikko: "Näin käytät tekoälyä järkevästi"
+      kesto: "60 min"
+  nakymat:
+    verkko: [teoria, harjoittele]
+    luokka: [teoria, tehtavat-luokka, harjoittele, diat]
+    opettaja: [tuntisuunnitelma, tehtavat-ohjatut, diat]
+
 # Kurssin yhteinen ajattelutaitojen selkäranka. Sama viiden liikkeen malli
 # näytetään kurssin yleiskuvassa, moduulisivuilla ja jokaisella tuntisivulla.
 ajattelu:

@@ -323,6 +323,10 @@ function ciInit(){
     else if(window.updatePracticeGuide)updatePracticeGuide();
     runMermaid();
   }
+  if(window.CI&&window.CI.starttiTaskSets){
+    initStarttiPractice(window.CI.starttiTaskSets);
+    trackEvent('startti_open',{startti_view:window.CI.view||'verkko'});
+  }
   fitAiDemos();
   initDemoCtrls();
 }

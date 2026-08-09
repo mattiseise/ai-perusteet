@@ -16,6 +16,12 @@ SISALTO = os.path.join(ROOT, 'sisalto')
 with open(os.path.join(SISALTO, 'kurssi.yaml'), encoding='utf-8') as _f:
     KURSSI = yaml.safe_load(_f)
 
+# AI-startti on 27 oppitunnista erillinen sisältöperhe. Tunnisteitä ei lisätä
+# ALL_IDS-listaan, koska listaa käytetään kurssin 0/27-edistymiseen.
+STARTTI = KURSSI['startti']
+STARTTI_OSAT = STARTTI['osat']
+STARTTI_DIR = os.path.join(SISALTO, 'startti')
+
 # ---- Moduulit / tunnit ----
 MODUULIT = KURSSI['moduulit']
 AJATTELU = KURSSI['ajattelu']
@@ -103,6 +109,10 @@ BLOCK_ICON = {
 
 def lesson_dir(kansio):
     return os.path.join(SISALTO, 'tunnit', kansio)
+
+
+def startti_part_dir(kansio):
+    return os.path.join(STARTTI_DIR, 'osat', kansio)
 
 
 # --- Diojen SVG-semantiikka: informatiiviselle role="img" + <title>, tekstittömälle aria-hidden ---
@@ -237,6 +247,47 @@ def build_lesson_blocks(lesson, view):
             'tasks': rendered['tasks'],
         })
     return out
+
+
+def build_startti_part(part, view):
+    """Renderöi AI-startin yhden osan verkko- tai luokkanäkymään.
+
+    Palauttaa lohkot manifestin järjestyksessä. Diat ovat yhteinen top-level-deck,
+    joten ne renderöidään erikseen startti_deck_html()-apurilla.
+    """
+    if view not in ('verkko', 'luokka'):
+        raise ValueError(f'Tuntematon AI-startin osallistujanäkymä: {view}')
+    pdir = startti_part_dir(part['kansio'])
+    variant = view
+    out = []
+    files = {
+        'teoria': 'teoria.md',
+        'harjoittele': 'harjoittele.md',
+        'tehtavat-luokka': 'tehtavat-luokka.md',
+    }
+    for block in STARTTI['nakymat'][view]:
+        if block == 'diat':
+            continue
+        raw = sisalto.read_file(os.path.join(pdir, files[block]))
+        if not raw.strip():
+            continue
+        source = f'startti/osat/{part["kansio"]}/{files[block]}'
+        filtered = sisalto.filter_variants(raw, variant, source=source)
+        if block == 'harjoittele':
+            html, tasks = sisalto.parse_practice(filtered, part['id'])
+            out.append({'block': block, 'html': html, 'tasks': tasks})
+        elif block == 'tehtavat-luokka':
+            out.append({'block': block,
+                        'html': sisalto.to_html_with_cards(filtered, include_h3=False),
+                        'tasks': None})
+        else:
+            out.append({'block': block, 'html': sisalto.to_html(filtered), 'tasks': None})
+    return out
+
+
+def startti_deck_html():
+    raw = sisalto.read_file(os.path.join(STARTTI_DIR, 'diat.html'))
+    return _deck_html(raw) if raw.strip() else ''
 
 
 def lopputyo_html(osp, view):

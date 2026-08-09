@@ -10,6 +10,7 @@ from . import sisalto as S
 
 DOMAIN = 'https://aiperusteet.fi'
 OG_IMAGE_DEFAULT = '/assets/og/aiperusteet-og.png'
+OG_IMAGE_STARTTI = '/assets/og/aiperusteet-og-startti.png'
 OG_IMAGE_BY_VIEW = {
     'kurssi': '/assets/og/aiperusteet-og-kurssi.png',
     'luokka': '/assets/og/aiperusteet-og-luokka.png',
@@ -68,17 +69,22 @@ EDUCATIONAL_LEVEL = COURSE['educational_level']
 _BY_ID = {l['id']: l for l in N.ALL_LESSONS}
 
 
-def _topbar():
+def _topbar(show_progress=True, context_label=None):
+    right = (
+        '<div class="topbar-right">'
+        '<div class="progress-bar"><div class="progress-fill" id="pb"></div></div>'
+        f'<div class="progress-text" id="pt">0/{TOTAL}</div>'
+        '</div>'
+    ) if show_progress else (
+        f'<div class="startti-topbar-label">{escape(context_label or "AI-startti · noin 2 h")}</div>'
+    )
     return (
         '<nav class="topbar">'
         '<a class="logo-group" href="/" style="text-decoration:none">'
         f'<span class="brand-mark">{LOGO_SVG}</span>'
         '<div class="logo-text"><span class="logo-main">Tekoälyn <b>perusteet</b></span></div>'
         '</a>'
-        '<div class="topbar-right">'
-        '<div class="progress-bar"><div class="progress-fill" id="pb"></div></div>'
-        f'<div class="progress-text" id="pt">0/{TOTAL}</div>'
-        '</div></nav>'
+        f'{right}</nav>'
     )
 
 
@@ -130,7 +136,8 @@ def _jsonld_html(json_ld):
 
 def page_shell(title, description, canonical_path, body, ci=None, include_practice=False,
                extra_head='', pre_body_script='', og_type='website', json_ld=None, og_image=None,
-               canonical_override=None, lang='fi', alternates=None):
+               canonical_override=None, lang='fi', alternates=None, show_progress=True,
+               topbar_context=None, og_alt=None):
     """Rakentaa täyden HTML-dokumentin. ci = dict → window.CI inline-config.
 
     canonical_override: kanoninen polku, jos sivu on tietoinen duplikaatti toisesta
@@ -139,12 +146,14 @@ def page_shell(title, description, canonical_path, body, ci=None, include_practi
     alternates: [(hreflang, polku)] → rel=alternate-linkit kieliversioille.
     """
     ci = ci or {}
-    ci.setdefault('allIds', N.ALL_IDS)
+    if show_progress:
+        ci.setdefault('allIds', N.ALL_IDS)
     ci_json = json.dumps(ci, ensure_ascii=False).replace('</', '<\\/')
     canonical = DOMAIN + (canonical_override or canonical_path)
     desc = S.esc_attr(description)
     title_a = S.esc_attr(title)
     og_img = DOMAIN + (og_image or OG_IMAGE_DEFAULT)
+    og_alt_text = og_alt or f'{SITE_NAME} — tekoälyn perusteet -verkkokurssi'
     social = '\n'.join((
         f'<meta property="og:type" content="{og_type}">',
         f'<meta property="og:site_name" content="{S.esc_attr(SITE_NAME)}">',
@@ -155,7 +164,7 @@ def page_shell(title, description, canonical_path, body, ci=None, include_practi
         f'<meta property="og:image" content="{og_img}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        f'<meta property="og:image:alt" content="{S.esc_attr(SITE_NAME)} — tekoälyn perusteet -verkkokurssi">',
+        f'<meta property="og:image:alt" content="{S.esc_attr(og_alt_text)}">',
         '<meta name="twitter:card" content="summary_large_image">',
         f'<meta name="twitter:title" content="{title_a}">',
         f'<meta name="twitter:description" content="{desc}">',
@@ -193,7 +202,7 @@ def page_shell(title, description, canonical_path, body, ci=None, include_practi
 </head>
 <body>
 {pre_body_script}
-{_topbar()}
+{_topbar(show_progress=show_progress, context_label=topbar_context)}
 {body}
 {FOOTER}
 {CONSENT}
@@ -729,12 +738,22 @@ def build_index_page():
         # --intro: kahden palstan hero (ks. site.css) — vain etusivulla
         '<section class="page-hero page-hero--intro"><div class="page-hero-inner">'
         '<div class="eyebrow">AI · Perusteet</div>'
-        '<h1>Ymmärrä tekoäly teoriasta agentteihin.</h1>'
-        f'<p>{AUDIENCE_PROMISE}</p>'
-        f'<p>{SCOPE_DESCRIPTION}</p>'
+        '<h1>Uusi tekoälyn käyttäjä? Aloita tästä.</h1>'
+        '<p>AI-startti vie sinut turvallisesti ensimmäisestä kokeilusta peruskäsitteisiin '
+        'ja järkevään käyttöön noin kahdessa tunnissa.</p>'
+        '<p>Kun haluat ymmärtää tekoälyä perusteellisemmin, jatka 3 osp:n AI · Perusteet '
+        '-kurssille: 27 oppituntia teoriasta agentteihin.</p>'
         '</div></section>'
         '<div class="valinta">'
-        '<div class="valinta-lead"><p>Sama kurssi on käytettävissä kolmella tavalla: itsenäiseen '
+        '<a class="startti-home-card" href="/startti/">'
+        '<span class="startti-home-card__eyebrow">Suositeltu aloitus aivan uudelle käyttäjälle</span>'
+        '<span class="startti-home-card__title">AI-startti</span>'
+        '<span class="startti-home-card__desc">Tekoäly haltuun kahdessa tunnissa — kuusi käsitettä, '
+        'neljä turvallista kokeilua ja yksi toimiva promptiperiaate.</span>'
+        '<span class="startti-home-card__cta">Aloita AI-startti →</span></a>'
+        '<div class="course-path-label"><span>Seuraava taso</span>'
+        '<h2>AI · Perusteet · 35–50 h / 3 osp</h2></div>'
+        '<div class="valinta-lead"><p>Varsinainen kurssi on käytettävissä kolmella tavalla: itsenäiseen '
         'opiskeluun, oppitunnille ja opetuksen suunnitteluun. Valitse sinulle sopiva vaihtoehto. '
         'Voit vaihtaa näkymää myöhemmin.</p></div>'
         f'{doors}'
@@ -743,11 +762,12 @@ def build_index_page():
         f'{lic_footer}'
     )
     return page_shell(
-        'AI · Perusteet — tekoälyn perusteet -verkkokurssi',
-        META_DESCRIPTION,
+        'AI-startti ja AI · Perusteet — aloita tekoälyn käytöstä',
+        'Aloita tekoälyn käyttö turvallisesti kahdessa tunnissa. Jatka maksuttomalle 3 osp:n AI · Perusteet -verkkokurssille, kun haluat oppia lisää.',
         '/', body, pre_body_script=pre,
         alternates=ALTERNATES,
-        json_ld=_course_jsonld(f'{DOMAIN}/'))
+        og_alt='AI-startti ja AI · Perusteet — maksuttomat tekoälyn oppimateriaalit',
+        json_ld=[_startti_jsonld(f'{DOMAIN}/startti/'), _course_jsonld(f'{DOMAIN}/kurssi/')])
 
 
 def _course_jsonld(url):
@@ -769,6 +789,224 @@ def _course_jsonld(url):
         'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'online',
                               'courseWorkload': 'PT40H', 'inLanguage': 'fi'},
     }
+
+
+# ==================== AI-STARTTI: 2 H SISÄÄNTULO ====================
+
+STARTTI = N.STARTTI
+STARTTI_DESCRIPTION = STARTTI['kuvaus']
+
+
+def _startti_switch(view):
+    routes = STARTTI['reitit']
+    options = [
+        ('verkko', 'Itsenäinen', routes['verkko']),
+        ('luokka', 'Osallistuja', routes['luokka']),
+        ('opettaja', 'Ohjaajan paketti', routes['opettaja']),
+    ]
+    links = []
+    for key, label, href in options:
+        on = ' on' if key == view else ''
+        links.append(f'<a class="vw{on}" href="{href}">{label}</a>')
+    return ('<nav class="view-switch startti-switch" aria-label="AI-startin näkymä">'
+            '<span class="vs-lab">Näkymä</span>' + ''.join(links) + '</nav>')
+
+
+def _startti_course_bridge(label='Haluatko jatkaa perusteellisemmin?', href='/startti/',
+                           cta='Aloita AI-startti →'):
+    return (
+        '<aside class="startti-inline-cta">'
+        '<div><span class="startti-inline-cta__eyebrow">Uusi tekoälyn käyttäjä?</span>'
+        '<strong>AI-startti — tekoäly haltuun kahdessa tunnissa</strong>'
+        f'<span>{escape(label)} Aloita turvallisista kokeiluista ja kuudesta peruskäsitteestä.</span></div>'
+        f'<a class="btn btn-primary" href="{escape(href)}">{escape(cta)}</a>'
+        '</aside>'
+    )
+
+
+def _startti_jsonld(url):
+    parts = [
+        {
+            '@type': 'LearningResource',
+            'name': part['otsikko'],
+            'position': i,
+            'timeRequired': 'PT1H',
+            'inLanguage': 'fi',
+        }
+        for i, part in enumerate(N.STARTTI_OSAT, 1)
+    ]
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'Course',
+        'name': f'{STARTTI["nimi"]} — {STARTTI["alaotsikko"]}',
+        'description': STARTTI_DESCRIPTION,
+        'url': url,
+        'provider': PROVIDER,
+        'author': AUTHOR,
+        'creator': AUTHOR,
+        'inLanguage': 'fi',
+        'isAccessibleForFree': True,
+        'license': LICENSE_URL,
+        'educationalLevel': 'Aivan uusi käyttäjä / aloittelija',
+        'coursePrerequisites': 'Ei esitietovaatimuksia.',
+        'hasCourseInstance': {
+            '@type': 'CourseInstance',
+            'courseMode': 'online',
+            'courseWorkload': 'PT2H',
+            'inLanguage': 'fi',
+        },
+        'hasPart': parts,
+    }
+
+
+def build_startti_page(view='verkko'):
+    """AI-startin itsenäinen tai osallistujanäkymä yhtenä kaksiosaisena sivuna."""
+    if view not in ('verkko', 'luokka'):
+        raise ValueError(f'Tuntematon AI-startti-näkymä: {view}')
+    sections = []
+    task_sets = []
+    for index, part in enumerate(N.STARTTI_OSAT, 1):
+        block_html = []
+        for block in N.build_startti_part(part, view):
+            if block['block'] == 'teoria':
+                block_html.append(
+                    '<div class="startti-block startti-block--theory reading">'
+                    f'{block["html"]}</div>')
+            elif block['block'] == 'tehtavat-luokka':
+                block_html.append(
+                    '<section class="startti-block startti-block--class" '
+                    'aria-label="Luokkatehtävät"><div class="startti-block-kicker">'
+                    'Työskennelkää yhdessä</div>' + block['html'] + '</section>')
+            elif block['block'] == 'harjoittele':
+                task_sets.append({'lid': part['id'], 'tasks': block['tasks'] or []})
+                practice_kicker = ('Lisäharjoitukset · tee jos aikaa jää'
+                                   if view == 'luokka' else 'Tarkista ymmärryksesi')
+                practice_note = (
+                    '<p class="startti-extra-note">Nämä interaktiiviset tehtävät ovat '
+                    'lisäharjoituksia eivätkä kuulu 60 minuutin peruspolkuun.</p>'
+                    if view == 'luokka' else '')
+                block_html.append(
+                    f'<section class="startti-block startti-block--practice" '
+                    f'data-practice-lid="{part["id"]}" aria-label="Lisäharjoitukset">'
+                    f'<div class="startti-block-kicker">{practice_kicker}</div>{practice_note}'
+                    f'{block["html"]}</section>')
+        next_link = ''
+        if index < len(N.STARTTI_OSAT):
+            next_link = (f'<a class="startti-next" href="#osa-{index + 1}">'
+                         f'Seuraavaksi: {escape(N.STARTTI_OSAT[index]["otsikko"])} →</a>')
+        sections.append(
+            f'<section id="osa-{index}" class="startti-part" aria-labelledby="osa-{index}-title">'
+            '<header class="startti-part-header">'
+            f'<div class="startti-part-index">Osa {index}/2 · {escape(part["kesto"])}</div>'
+            f'<h2 id="osa-{index}-title">{escape(part["otsikko"])}</h2>'
+            '</header>'
+            f'{"".join(block_html)}{next_link}</section>'
+        )
+    deck = ''
+    if view == 'luokka':
+        deck = (
+            '<section id="diat" class="startti-part startti-slides" aria-labelledby="startti-slides-title">'
+            '<header class="startti-part-header"><div class="startti-part-index">Yhteinen esitys</div>'
+            '<h2 id="startti-slides-title">AI-startin diat</h2></header>'
+            f'{N.startti_deck_html()}</section>')
+    mode_note = (
+        'Etene omaan tahtiin. Voit tehdä tehtävät käytössäsi olevalla tekoälypalvelulla '
+        'tai arvioida valmiita esimerkkivastauksia ilman kirjautumista.'
+        if view == 'verkko' else
+        'Tämä on AI-startin osallistujaversio. Seuraa ohjaajan aikataulua ja käytä '
+        'harjoituksissa vain keksittyä tai muuten turvalliseksi varmistettua aineistoa.'
+    )
+    body = (
+        '<main class="startti-page">'
+        '<section class="page-hero startti-hero"><div class="page-hero-inner">'
+        '<div class="eyebrow">AI-startti · noin 2 h</div>'
+        '<h1>Tekoäly haltuun kahdessa tunnissa</h1>'
+        f'<p>{escape(STARTTI_DESCRIPTION)}</p>{_startti_switch(view)}'
+        '</div></section>'
+        '<div class="startti-shell">'
+        '<nav class="startti-timeline" aria-label="AI-startin osat">'
+        '<a href="#osa-1"><span>01</span>Mikä ihmeen tekoäly?<small>60 min</small></a>'
+        '<a href="#osa-2"><span>02</span>Näin käytät tekoälyä järkevästi<small>60 min</small></a>'
+        '</nav>'
+        f'<p class="startti-mode-note">{escape(mode_note)}</p>'
+        f'{"".join(sections)}{deck}'
+        '</div></main>'
+    )
+    path = STARTTI['reitit'][view]
+    canonical_override = STARTTI['reitit']['verkko'] if view == 'luokka' else None
+    title_suffix = 'osallistujaversio' if view == 'luokka' else 'itsenäinen perehdytys'
+    ci = {'view': f'startti-{view}', 'starttiTaskSets': task_sets}
+    return page_shell(
+        f'AI-startti — {title_suffix} tekoälyn käyttöön',
+        STARTTI_DESCRIPTION,
+        path,
+        body,
+        ci=ci,
+        include_practice=True,
+        json_ld=_startti_jsonld(DOMAIN + (canonical_override or path)),
+        og_image=OG_IMAGE_STARTTI,
+        og_alt='AI-startti — tekoäly haltuun kahdessa tunnissa',
+        canonical_override=canonical_override,
+        show_progress=False,
+        topbar_context='AI-startti · noin 2 h',
+    )
+
+
+def build_startti_teacher_page():
+    plan_path = N.os.path.join(N.STARTTI_DIR, 'opettaja', 'tuntisuunnitelma.md')
+    tasks_path = N.os.path.join(N.STARTTI_DIR, 'opettaja', 'tehtavat-ohjatut.md')
+    plan = S.to_html_with_cards(S.read_file(plan_path), include_h3=True)
+    tasks = S.to_html_with_cards(S.read_file(tasks_path), include_h3=False)
+    share_url = STARTTI['reitit']['luokka']
+    share = (
+        '<div class="share-box startti-share"><div class="sb-txt">'
+        '<b>Jaa osallistujaversio ryhmälle</b>'
+        '<span>Teoria, luokkatehtävät, itsenäiset harjoitukset ja diat samalla sivulla.</span></div>'
+        f'<a class="sb-go" href="{share_url}">Avaa osallistujaversio →</a>'
+        f'<button type="button" onclick="copyShare(this)" data-url="{share_url}">Kopioi linkki</button>'
+        '</div>'
+    )
+    body = (
+        '<main class="startti-page startti-page--teacher">'
+        '<section class="page-hero startti-hero"><div class="page-hero-inner">'
+        '<div class="eyebrow">AI-startti · ohjaajan paketti</div>'
+        '<h1>Valmis 120 minuutin tekoälyperehdytys</h1>'
+        '<p>Toteutussuunnitelma, ohjatut tehtävät, turvallinen harjoitusaineisto ja '
+        f'diat aivan uusille tekoälyn käyttäjille.</p>{_startti_switch("opettaja")}'
+        '</div></section>'
+        '<div class="startti-shell">'
+        f'{share}'
+        '<section class="startti-part" aria-labelledby="teacher-plan-title">'
+        '<header class="startti-part-header"><div class="startti-part-index">Ohjaajan suunnitelma</div>'
+        '<h2 id="teacher-plan-title">Toteuta AI-startti</h2></header>'
+        f'<div class="startti-block reading">{plan}</div></section>'
+        '<section class="startti-part" aria-labelledby="teacher-tasks-title">'
+        '<header class="startti-part-header"><div class="startti-part-index">Valmiit harjoitukset</div>'
+        '<h2 id="teacher-tasks-title">Opettajavetoiset tehtävät</h2></header>'
+        f'<div class="startti-block startti-block--class">{tasks}</div></section>'
+        '<section class="startti-part startti-slides" aria-labelledby="teacher-slides-title">'
+        '<header class="startti-part-header"><div class="startti-part-index">11 diaa</div>'
+        '<h2 id="teacher-slides-title">AI-startin diat</h2></header>'
+        f'{N.startti_deck_html()}</section>'
+        '</div></main>'
+    )
+    path = STARTTI['reitit']['opettaja']
+    teacher_ld = {
+        '@context': 'https://schema.org', '@type': 'LearningResource',
+        'name': 'AI-startti — ohjaajan paketti',
+        'description': 'Valmis 120 minuutin toteutussuunnitelma ja materiaalit tekoälyn ensiperehdytykseen.',
+        'url': DOMAIN + path, 'author': AUTHOR, 'inLanguage': 'fi',
+        'isAccessibleForFree': True, 'license': LICENSE_URL,
+        'learningResourceType': 'Opettajan opas', 'timeRequired': 'PT2H',
+    }
+    return page_shell(
+        'AI-startti — ohjaajan 120 minuutin toteutuspaketti',
+        'Valmis kahden tunnin AI-startti ohjaajalle: toteutussuunnitelma, tehtävät, diat ja turvallinen harjoitusaineisto.',
+        path, body, ci={'view': 'startti-opettaja'}, json_ld=teacher_ld,
+        og_image=OG_IMAGE_STARTTI,
+        og_alt='AI-startti — ohjaajan 120 minuutin toteutuspaketti',
+        show_progress=False, topbar_context='AI-startti · ohjaajan paketti',
+    )
 
 
 # ==================== KURSSI: YLEISKUVA + MODUULIT ====================
@@ -798,6 +1036,7 @@ def build_kurssi_overview():
         f'<p>{AUDIENCE_PROMISE}</p>'
         '</div></section>'
         '<div class="page-body">'
+        f'{_startti_course_bridge("Voit tehdä sen ensin tai siirtyä suoraan laajalle kurssille.")}'
         f'{_course_thinking_path()}'
         f'<div class="reading panel active course-start">{intro}</div>'
         f'<div class="mod-grid">{"".join(cards)}</div>'
@@ -883,7 +1122,8 @@ def build_luokka_index():
         '<p>Valitse oppitunti. Jokainen tunti sisältää teorian, luokkatehtävät, harjoittelun, '
         'sanaston ja diat.</p>'
         '</div></section>'
-        f'<div class="page-body">{"".join(groups)}</div>'
+        f'<div class="page-body">{_startti_course_bridge("Luokkaversio on valmis kahden tunnin perehdytys.", "/luokka/startti/", "Avaa osallistujaversio →")}'
+        f'{"".join(groups)}</div>'
     )
     return page_shell('AI · Perusteet — luokkaversio',
                       'Tekoälyn perusteet -kurssin luokkaversio: 27 oppitunnin opiskelijamateriaalit.',
@@ -1166,7 +1406,8 @@ def build_opettaja_index():
             '<div class="eyebrow">Opettajan opas</div>'
             '<h1>Kurssiopas</h1>'
             '</div></section>'
-            f'<div class="page-body"><div class="reading panel active">{content}</div>'
+            f'<div class="page-body">{_startti_course_bridge("Ohjaajan paketissa ovat 120 minuutin suunnitelma ja diat.", "/opettaja/startti/", "Avaa ohjaajan paketti →")}'
+            f'<div class="reading panel active">{content}</div>'
             f'{materials}</div>'
         )
         return page_shell('Opettajan opas — AI · Perusteet',
@@ -1196,6 +1437,7 @@ def build_opettaja_index():
         f'<p>{AUDIENCE_PROMISE}</p><p>{SCOPE_DESCRIPTION}</p>'
         '</div></section>'
         '<div class="page-body">'
+        f'{_startti_course_bridge("Ohjaajan paketissa ovat 120 minuutin suunnitelma ja diat.", "/opettaja/startti/", "Avaa ohjaajan paketti →")}'
         '<div class="info-note"><b>Kurssiopas täydentyy.</b> Toteutusmallit, jaksotus, '
         'Itslearning-vienti ja lataamo (pptx-kannet, tulosteet) lisätään tähän myöhemmin. '
         'Alta pääset jo tuntikohtaisiin opettajan materiaaleihin ja arviointiohjeisiin.</div>'

@@ -20,12 +20,22 @@ function twEl(tag,cls,html){const e=document.createElement(tag);if(cls)e.classNa
   return e}
 function initPractice(lid,tasks){
   if(!tasks||!tasks.length)return;
-  document.querySelectorAll('#lesson-panels .task-widget').forEach(w=>{
+  initPracticeRoot(document.getElementById('lesson-panels'),lid,tasks);
+  updatePracticeGuide();
+}
+function initPracticeRoot(root,lid,tasks){
+  if(!root||!tasks||!tasks.length)return;
+  root.querySelectorAll('.task-widget').forEach(w=>{
     const ti=+w.dataset.ti,task=tasks[ti];
     if(!task||w.dataset.init)return;w.dataset.init='1';
     renderTask(w,task,lid,ti);
   });
-  updatePracticeGuide();
+}
+function initStarttiPractice(sets){
+  (sets||[]).forEach(function(set){
+    var root=document.querySelector('[data-practice-lid="'+set.lid+'"]');
+    initPracticeRoot(root,set.lid,set.tasks||[]);
+  });
 }
 // ---- Oppimispolun ohjaus: ketjukortit (teoria → työlohkot → merkintä),
 // footer-chip ja tab-laskuri. Kortit generoidaan lohkojärjestyksestä; JS
@@ -79,7 +89,7 @@ function renderTask(w,task,lid,ti){
     }
   };
   const renderers={quiz:twQuiz,classify:twClassify,order:twOrder,match:twMatch,scenario:twScenario,spot:twSpot,reflect:twReflect};
-  if(renderers[task.type])renderers[task.type](body,task,api);
+  if(renderers[task.type])renderers[task.type](body,task,api,lid,ti);
 }
 function twClassify(body,task,api){
   let i=0,score=0;
@@ -267,11 +277,11 @@ function twSpot(body,task,api){
     api.done(hits,max);
   };
 }
-function twReflect(body,task,api){
+function twReflect(body,task,api,lid){
   const KEY='bcai-reflect';
   function rGet(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
   function rSet(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-  const rid=(cid||'')+'/'+(task.title||'');
+  const rid=(lid||(typeof cid!=='undefined'?cid:''))+'/'+(task.title||'');
   const minc=task.min_chars||60;
   const p=twEl('label','tw-card',task.prompt||'');
   const ta=twEl('textarea','tw-ta');ta.rows=5;ta.placeholder='Kirjoita tähän omin sanoin...';
@@ -631,6 +641,10 @@ function ciInit(){
     // voi olla ketjukortteja, joten ohjaustila päivitetään aina.
     else if(window.updatePracticeGuide)updatePracticeGuide();
     runMermaid();
+  }
+  if(window.CI&&window.CI.starttiTaskSets){
+    initStarttiPractice(window.CI.starttiTaskSets);
+    trackEvent('startti_open',{startti_view:window.CI.view||'verkko'});
   }
   fitAiDemos();
   initDemoCtrls();

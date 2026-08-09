@@ -1803,6 +1803,126 @@ body{
 .lesson-strip .share-box{margin:0}
 @media(max-width:768px){.lesson-strip{padding:14px 16px}}
 
+/* ============ AI-STARTTI — erillinen kahden tunnin sisääntulo ============ */
+.startti-topbar-label{margin-left:auto;font-family:var(--font-mono);font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.startti-home-card{display:grid;grid-template-columns:1fr auto;gap:8px 30px;align-items:center;
+  margin:0 0 44px;padding:32px 36px;border-radius:20px;text-decoration:none;color:#fff;
+  background:linear-gradient(135deg,#123342 0%,#174F58 56%,#1B686F 100%);
+  border:1px solid #2F7B82;box-shadow:0 20px 50px -34px rgba(11,66,73,.8);
+  transition:transform .2s,box-shadow .2s}
+.startti-home-card:hover{transform:translateY(-3px);box-shadow:0 26px 60px -32px rgba(11,66,73,.9)}
+.startti-home-card__eyebrow{grid-column:1/-1;font-family:var(--font-mono);font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:#99E4E5}
+.startti-home-card__title{font-family:var(--font-serif);font-size:38px;font-weight:600;line-height:1.05}
+.startti-home-card__desc{grid-column:1;max-width:70ch;font-size:15.5px;line-height:1.6;color:#D4EFF0}
+.startti-home-card__cta{grid-column:2;grid-row:2/4;align-self:center;padding:12px 18px;border-radius:999px;
+  background:#fff;color:#14515A;font-family:var(--font-mono);font-size:12px;font-weight:600;white-space:nowrap}
+.course-path-label{margin:0 0 12px}.course-path-label span{font-family:var(--font-mono);font-size:10px;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted)}
+.course-path-label h2{font-family:var(--font-serif);font-size:28px;font-weight:600;color:var(--text-dark);margin:4px 0}
+
+.startti-hero{background:linear-gradient(135deg,#0D172A 0%,#112B3B 58%,#153F45 100%)}
+.startti-hero .page-hero-inner{position:relative}
+.startti-hero h1{max-width:820px;font-size:50px}
+.startti-hero p{max-width:70ch;color:#C0CBDF}
+.startti-switch{margin-top:24px}
+.startti-shell{max-width:1080px;margin:0 auto;padding:40px 40px 80px}
+.startti-timeline{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 22px}
+.startti-timeline a{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;
+  min-height:58px;padding:12px 18px;background:#fff;border:1px solid var(--border-soft);border-radius:12px;
+  text-decoration:none;color:var(--text-dark);font-size:14.5px;font-weight:650;transition:border-color .15s,transform .15s}
+.startti-timeline a:hover{border-color:#238993;transform:translateY(-1px)}
+.startti-timeline a>span{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+  background:#DFF4F4;color:#12616B;font-family:var(--font-mono);font-size:11px}
+.startti-timeline small{font-family:var(--font-mono);font-size:10px;font-weight:500;color:var(--text-muted)}
+.startti-mode-note{margin:0 0 42px;padding:17px 20px;background:#F3F7FA;border-left:4px solid #238993;
+  color:var(--text-muted);font-size:14.5px;line-height:1.6}
+.startti-part{scroll-margin-top:84px;margin:0 0 58px;background:#fff;border:1px solid var(--border-soft);
+  border-radius:18px;overflow:hidden;box-shadow:0 10px 38px -34px rgba(20,30,60,.55)}
+.startti-part-header{padding:28px 42px 24px;background:linear-gradient(110deg,#13213A,#173D49);color:#fff}
+.startti-part-index{margin-bottom:8px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:#82D7DB}
+.startti-part-header h2{margin:0;font-family:var(--font-serif);font-size:35px;font-weight:550;line-height:1.15}
+.startti-block{max-width:850px;margin:0 auto;padding:38px 42px}
+.startti-block+.startti-block{border-top:1px solid var(--border-soft)}
+.startti-block.reading{max-width:850px}
+.startti-block-kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:#14727C;margin-bottom:20px}
+.startti-extra-note{max-width:780px;margin:-8px auto 20px;padding:12px 15px;border-radius:10px;
+  background:#EAF4F4;color:#4E666A;font-size:13.5px;line-height:1.5}
+.startti-block--class{max-width:none;background:#F6F8FC}
+.startti-block--practice{max-width:none;background:#F8FBFB}
+.startti-block--class>.task-card,.startti-block--practice>.task-widget,.startti-block--practice>h2,
+.startti-block--practice>p{max-width:780px;margin-left:auto;margin-right:auto}
+.startti-block--practice .task-widget{background:#fff}
+.startti-next{display:block;padding:20px 42px;background:#EAF6F6;border-top:1px solid #CFE7E8;
+  text-align:right;text-decoration:none;color:#135C65;font-family:var(--font-mono);font-size:12px;font-weight:600}
+.startti-next:hover{background:#DFF1F2}
+.startti-slides{padding-bottom:28px}.startti-slides>.deck-wrap{margin:28px 34px 0}
+.startti-share{margin:0 0 28px}
+
+.startti-concept-map{margin:30px 0;padding:24px;background:#F6F8FC;border:1px solid #D9DFEC;border-radius:16px}
+.startti-figure-title{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:#5E6982;margin-bottom:18px}
+.concept-field{display:flex;flex-direction:column;align-items:center;gap:10px}
+.concept-role-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.concept-node{display:flex;flex-direction:column;gap:3px;justify-content:center;min-height:76px;padding:12px 16px;
+  text-align:center;background:#fff;border:1px solid #C8D0E1;border-radius:12px;color:#273149}
+.concept-node small{font-family:var(--font-mono);font-size:9.5px;line-height:1.35;letter-spacing:.08em;
+  text-transform:uppercase;color:#65718A}
+.concept-node strong{font-size:16px}.concept-node span{font-size:12.5px;line-height:1.35;color:#68738B}
+.concept-node--wide{width:min(360px,100%);background:#17223C;border-color:#17223C;color:#fff}
+.concept-node--wide span{color:#C8D0E3}.concept-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.concept-interface-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:68%}
+.concept-node--interface{border-color:#A997E5;background:#F5F2FD}.concept-node--system{border-color:#62BDC5;background:#EBF8F8}
+.concept-branches{height:14px;width:68%;border-top:2px solid #BAC4D8;position:relative}
+.concept-branches::before{content:'';position:absolute;top:-16px;left:50%;height:16px;border-left:2px solid #BAC4D8}
+.concept-branches span{position:absolute;top:0;height:14px;border-left:2px solid #BAC4D8}.concept-branches span:first-child{left:0}
+.concept-branches span:nth-child(2){left:50%}.concept-branches span:last-child{right:0}
+.startti-concept-map figcaption{margin-top:16px;color:#5C677F;font-size:13px;line-height:1.5}
+.startti-tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px 0}
+.startti-tool-grid>div{display:flex;flex-direction:column;gap:4px;padding:17px 18px;border:1px solid #D7DEEB;
+  border-radius:12px;background:#fff}.startti-tool-grid strong{font-size:15px;color:#273149}
+.startti-tool-grid span{font-size:13px;line-height:1.45;color:#657087}
+.startti-example{margin:20px 0;padding:0;border:1px solid #CCD5E5;border-radius:12px;background:#FAFBFD;overflow:hidden}
+.startti-example summary{padding:14px 18px;cursor:pointer;color:#1E626A;font-weight:650}
+.startti-example[open] summary{border-bottom:1px solid #DDE3EE}.startti-example-body{padding:16px 18px}
+.startti-example-body>:first-child{margin-top:0}.startti-example-body>:last-child{margin-bottom:0}
+.startti-prompt-formula{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin:26px 0}
+.startti-prompt-formula>span{display:flex;align-items:center;gap:10px;padding:16px;border-radius:12px;background:#EEF1FD;
+  color:#27345B;font-weight:650;line-height:1.3}.startti-prompt-formula>span[aria-hidden]{padding:0;background:none;color:#6878C7;font-size:24px}
+.startti-prompt-formula strong{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;
+  background:#5B68C6;color:#fff;font-family:var(--font-mono);font-size:11px;flex:0 0 auto}
+.startti-three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
+.startti-three>div{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid #C8DCCF;border-top:4px solid #248C68;
+  border-radius:12px;background:#F5FBF8}.startti-three strong{color:#1F5B45;line-height:1.35}
+.startti-three span{font-size:13.5px;line-height:1.5;color:#557065}
+.startti-course-bridge{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:30px 0;padding:22px 24px;
+  background:#10192D;color:#fff;border-radius:14px}.startti-course-bridge strong{font-family:var(--font-serif);font-size:22px}
+.startti-course-bridge span{flex:1;min-width:230px;color:#ACB7CF;font-size:13.5px}.startti-course-bridge .btn{background:#fff;border-color:#fff;color:#173D49}
+.startti-inline-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0 0 34px;
+  padding:22px 24px;background:#EEF8F8;border:1px solid #C4E5E7;border-radius:14px}
+.startti-inline-cta>div{display:flex;flex-direction:column;gap:3px;flex:1;min-width:260px}.startti-inline-cta__eyebrow{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#19727A}
+.startti-inline-cta strong{font-family:var(--font-serif);font-size:21px;color:#173D49}.startti-inline-cta>div>span:last-child{font-size:13.5px;color:#5E6B7D}
+.startti-inline-cta .btn{background:#165C65;border-color:#165C65}
+
+@media(max-width:820px){
+  .startti-home-card{grid-template-columns:1fr}.startti-home-card__cta{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}
+  .startti-timeline{grid-template-columns:1fr}.startti-prompt-formula{grid-template-columns:1fr}
+  .startti-prompt-formula>span[aria-hidden]{justify-content:center;padding:0;line-height:1}
+  .startti-three{grid-template-columns:1fr}.startti-tool-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .startti-shell{padding:28px 14px 54px}.startti-hero h1{font-size:34px}.startti-hero .view-switch{align-items:stretch;flex-wrap:wrap;border-radius:12px}
+  .startti-hero .view-switch .vs-lab{width:100%;padding:4px 8px}.startti-hero .view-switch a{flex:1;text-align:center;padding:8px 10px}
+  .startti-part{border-radius:14px}.startti-part-header{padding:24px 20px 20px}.startti-part-header h2{font-size:29px}
+  .startti-block{padding:28px 20px}.startti-next{padding:18px 20px}.startti-slides>.deck-wrap{margin:20px 12px 0}
+  .concept-role-grid,.concept-row,.concept-interface-row{grid-template-columns:1fr;width:100%}.concept-branches{display:none}
+  .startti-home-card{padding:26px 22px}.startti-home-card__title{font-size:32px}.startti-topbar-label{font-size:9.5px}
+}
+
 /* ---- Harjoittele-ohjaus: silta teorian lopussa, footer-chip, tab-laskuri
    ja valmistumiskortti. Pehmeä ohjaus — nappeja ei disabloida, vain
    visuaalinen hierarkia elää bcai-practice-tilan mukaan (practice.js). ---- */

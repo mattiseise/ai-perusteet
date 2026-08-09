@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="40PEbUdB2o-sX8ibIU6TqrFwksYDFy5XrP465BNnVDw">
+<title>AI-startti — osallistujaversio tekoälyn käyttöön</title>
+<meta name="description" content="Maksuton ja käytännönläheinen aloitus aivan uudelle tekoälyn käyttäjälle: peruskäsitteet, työkalutyypit, turvallinen kokeilu ja vastauksen arviointi.">
+<link rel="canonical" href="https://aiperusteet.fi/startti/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI · Perusteet">
+<meta property="og:locale" content="fi_FI">
+<meta property="og:title" content="AI-startti — osallistujaversio tekoälyn käyttöön">
+<meta property="og:description" content="Maksuton ja käytännönläheinen aloitus aivan uudelle tekoälyn käyttäjälle: peruskäsitteet, työkalutyypit, turvallinen kokeilu ja vastauksen arviointi.">
+<meta property="og:url" content="https://aiperusteet.fi/startti/">
+<meta property="og:image" content="https://aiperusteet.fi/assets/og/aiperusteet-og-startti.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI-startti — tekoäly haltuun kahdessa tunnissa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI-startti — osallistujaversio tekoälyn käyttöön">
+<meta name="twitter:description" content="Maksuton ja käytännönläheinen aloitus aivan uudelle tekoälyn käyttäjälle: peruskäsitteet, työkalutyypit, turvallinen kokeilu ja vastauksen arviointi.">
+<meta name="twitter:image" content="https://aiperusteet.fi/assets/og/aiperusteet-og-startti.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "AI-startti — Tekoäly haltuun kahdessa tunnissa", "description": "Maksuton ja käytännönläheinen aloitus aivan uudelle tekoälyn käyttäjälle: peruskäsitteet, työkalutyypit, turvallinen kokeilu ja vastauksen arviointi.", "url": "https://aiperusteet.fi/startti/", "provider": {"@type": "Organization", "name": "AI · Perusteet", "url": "https://aiperusteet.fi", "founder": {"@type": "Person", "name": "Matti Seise", "url": "https://seise.org/", "sameAs": ["https://seise.org/", "https://www.linkedin.com/in/mattiseise"]}, "sameAs": ["https://seise.org/"]}, "author": {"@type": "Person", "name": "Matti Seise", "url": "https://seise.org/", "sameAs": ["https://seise.org/", "https://www.linkedin.com/in/mattiseise"]}, "creator": {"@type": "Person", "name": "Matti Seise", "url": "https://seise.org/", "sameAs": ["https://seise.org/", "https://www.linkedin.com/in/mattiseise"]}, "inLanguage": "fi", "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-sa/4.0/", "educationalLevel": "Aivan uusi käyttäjä / aloittelija", "coursePrerequisites": "Ei esitietovaatimuksia.", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT2H", "inLanguage": "fi"}, "hasPart": [{"@type": "LearningResource", "name": "Mikä ihmeen tekoäly?", "position": 1, "timeRequired": "PT1H", "inLanguage": "fi"}, {"@type": "LearningResource", "name": "Näin käytät tekoälyä järkevästi", "position": 2, "timeRequired": "PT1H", "inLanguage": "fi"}]}</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2212%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cg%20transform%3D%22translate%281.8%2C1.8%29%20scale%280.85%29%22%3E%3Cpath%20d%3D%22M12%2012%20V4.6%20M12%2012%20L5.6%2017.6%20M12%2012%20L18.4%2017.6%22%20stroke%3D%22%230B0F1A%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.7%22%20fill%3D%22%230B0F1A%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%224.6%22%20r%3D%222.05%22%20fill%3D%22%230B0F1A%22%2F%3E%3Ccircle%20cx%3D%225.6%22%20cy%3D%2217.6%22%20r%3D%222.05%22%20fill%3D%22%230B0F1A%22%2F%3E%3Ccircle%20cx%3D%2218.4%22%20cy%3D%2217.6%22%20r%3D%222.05%22%20fill%3D%22%230B0F1A%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+
+</head>
+<body>
+
+<nav class="topbar"><a class="logo-group" href="/" style="text-decoration:none"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12 V4.6 M12 12 L5.6 17.6 M12 12 L18.4 17.6" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.7" fill="currentColor"/><circle cx="12" cy="4.6" r="2.05" fill="currentColor"/><circle cx="5.6" cy="17.6" r="2.05" fill="currentColor"/><circle cx="18.4" cy="17.6" r="2.05" fill="currentColor"/></svg></span><div class="logo-text"><span class="logo-main">Tekoälyn <b>perusteet</b></span></div></a><div class="startti-topbar-label">AI-startti · noin 2 h</div></nav>
+<main class="startti-page"><section class="page-hero startti-hero"><div class="page-hero-inner"><div class="eyebrow">AI-startti · noin 2 h</div><h1>Tekoäly haltuun kahdessa tunnissa</h1><p>Maksuton ja käytännönläheinen aloitus aivan uudelle tekoälyn käyttäjälle: peruskäsitteet, työkalutyypit, turvallinen kokeilu ja vastauksen arviointi.</p><nav class="view-switch startti-switch" aria-label="AI-startin näkymä"><span class="vs-lab">Näkymä</span><a class="vw" href="/startti/">Itsenäinen</a><a class="vw on" href="/luokka/startti/">Osallistuja</a><a class="vw" href="/opettaja/startti/">Ohjaajan paketti</a></nav></div></section><div class="startti-shell"><nav class="startti-timeline" aria-label="AI-startin osat"><a href="#osa-1"><span>01</span>Mikä ihmeen tekoäly?<small>60 min</small></a><a href="#osa-2"><span>02</span>Näin käytät tekoälyä järkevästi<small>60 min</small></a></nav><p class="startti-mode-note">Tämä on AI-startin osallistujaversio. Seuraa ohjaajan aikataulua ja käytä harjoituksissa vain keksittyä tai muuten turvalliseksi varmistettua aineistoa.</p><section id="osa-1" class="startti-part" aria-labelledby="osa-1-title"><header class="startti-part-header"><div class="startti-part-index">Osa 1/2 · 60 min</div><h2 id="osa-1-title">Mikä ihmeen tekoäly?</h2></header><div class="startti-block startti-block--theory reading"><h2>Ennen kuin aloitat</h2>
+<p>Tässä AI-startissa saat kokeilla tekoälyä turvallisesti ja ilman teknisiä esitietoja. Voit käyttää mitä tahansa käytössäsi olevaa chat-pohjaista tekoälypalvelua. Jos et halua kirjautua palveluun, voit tehdä arviointitehtävät valmiiden esimerkkivastausten avulla.</p>
+<blockquote class="pause"><p><strong>Pidä tämä raja koko ajan:</strong> älä kirjoita palveluun henkilötietoja, salasanoja, terveystietoja, luottamuksellisia asiakirjoja tai muuta aineistoa, jonka käsittelyyn sinulla ei ole lupaa. Käytä kokeiluissa keksittyä tai muuten turvalliseksi varmistettua aineistoa.</p>
+</blockquote>
+<p>Tämän osan jälkeen osaat erottaa kuusi peruskäsitettä, tunnistaa tavallisimmat tekoälypalveluiden tyypit ja arvioida ensimmäistä tekoälyvastaustasi.</p>
+<h2>Kuusi käsitettä kartalla</h2>
+<figure class="startti-concept-map" aria-labelledby="concept-map-title concept-map-caption">
+  <div id="concept-map-title" class="startti-figure-title">Kuusi käsitettä kuvaa tekoälykentän eri rooleja</div>
+  <div class="concept-role-grid">
+    <div class="concept-node"><small>Yleisnimitys</small><strong>Tekoäly</strong><span>järjestelmät, jotka tekevät älykkäänä pidettyjä tehtäviä</span></div>
+    <div class="concept-node"><small>Rakentamistapa</small><strong>Koneoppiminen</strong><span>malli oppii aineiston esimerkeistä</span></div>
+    <div class="concept-node"><small>Sisältöä tuottava järjestelmä</small><strong>Generatiivinen tekoäly</strong><span>tuottaa uutta tekstiä, kuvaa, ääntä tai muuta sisältöä</span></div>
+    <div class="concept-node"><small>Malli</small><strong>Kielimalli</strong><span>käsittelee ja tuottaa kieltä</span></div>
+    <div class="concept-node concept-node--interface"><small>Käyttöliittymä</small><strong>Chatbot</strong><span>mahdollistaa keskustelun järjestelmän kanssa</span></div>
+    <div class="concept-node concept-node--system"><small>Tämän kurssin rajattu agenttijärjestelmä</small><strong>Agentti</strong><span>kielimalli ja agentin ohjauskehys</span></div>
+  </div>
+  <figcaption id="concept-map-caption">Kortit eivät kuvaa tekoälyn rinnakkaisia alaluokkia eivätkä muodosta yhtä etenemisketjua. Ne nimeävät yleisnimityksen, rakentamistavan, järjestelmän, mallin ja käyttöliittymän sekä tämän kurssin rajatun agenttijärjestelmän.</figcaption>
+</figure>
+
+<p><strong>Tekoäly</strong> on laaja yleisnimitys tietokonejärjestelmille, jotka tekevät tehtäviä, joita on totuttu pitämään älykkäinä. Kaikki tekoäly ei tuota tekstiä eikä kaikki tekoäly toimi chatissa.</p>
+<p><strong>Koneoppiminen</strong> on tapa rakentaa järjestelmä niin, että se oppii aineiston esimerkeistä sen sijaan, että jokainen sääntö kirjoitettaisiin valmiiksi. Oppiminen ei tarkoita ihmisen kaltaista ymmärtämistä.</p>
+<p><strong>Generatiivinen tekoäly</strong> tuottaa uutta sisältöä, kuten tekstiä, kuvia, ääntä, videota tai koodia. Tulos perustuu koulutusaineistosta opittuihin malleihin.</p>
+<p><strong>Kielimalli</strong> on malli, joka käsittelee ja tuottaa kieltä. Se voi kirjoittaa sujuvasti, mutta sujuvuus ei todista, että väite on tosi.</p>
+<p><strong>Chatbot</strong> on keskusteluun rakennettu käyttöliittymä. Sen taustalla voi olla kielimalli, sääntöjä, hakutoimintoja tai niiden yhdistelmä.</p>
+<p><strong>Agentti</strong> tarkoittaa tässä materiaalissa rajattua järjestelmää, joka muodostuu kielimallista ja sitä ohjaavasta <strong>agentin ohjauskehyksestä (harness)</strong>. Ohjauskehys voi esimerkiksi hallita tehtävän vaiheita ja työkalujen käyttöä. Tämä on AI · Perusteet -kurssin rajaus, ei yleispätevä agentin määritelmä.</p>
+<h2>Kuusi työkalutyyppiä</h2>
+<p>Tuotenimiä tärkeämpää on tunnistaa, millaiseen tehtävään palvelu on tarkoitettu.</p>
+<div class="startti-tool-grid">
+  <div><strong>Keskustelu ja tekstityö</strong><span>Kysymykset, luonnokset, tiivistykset ja tekstin muokkaus.</span></div>
+  <div><strong>Haku ja tutkiminen</strong><span>Verkkolähteiden etsiminen, kokoaminen ja vertailu.</span></div>
+  <div><strong>Kuvan, äänen ja videon tuottaminen</strong><span>Uuden media-aineiston luominen kuvauksesta.</span></div>
+  <div><strong>Kuvien ja tiedostojen käsittely</strong><span>Sisällön kuvaileminen, poimiminen, tiivistäminen ja muuntaminen.</span></div>
+  <div><strong>Koodausavustajat</strong><span>Koodin luonnostelu, selittäminen, testaaminen ja korjaaminen.</span></div>
+  <div><strong>Agentit ja monivaiheiset tehtävät</strong><span>Rajattujen työvaiheiden suunnittelu ja toteuttaminen työkalujen avulla.</span></div>
+</div>
+
+<p>Yksi palvelu voi kuulua useaan tyyppiin. Työkalun valinnassa ratkaisee tehtävä, käsiteltävän aineiston turvallisuus ja se, miten tulos voidaan tarkistaa.</p>
+<h2>Ensimmäinen turvallinen kokeilu</h2>
+<p>Valitse yksi oikea mutta turvallinen asia, johon haluat apua. Se voi olla esimerkiksi viikko-ohjelman luonnostelu, uuden käsitteen selitys tai kolmen illallisidean keksiminen. Älä käytä oikeita nimiä tai luottamuksellisia tietoja.</p>
+<p>Kokeile tätä rakennetta:</p>
+<blockquote class="pause"><p>Auta minua suunnittelemaan kolmen arki-illan ruokalista. Ruokien pitää valmistua enintään 30 minuutissa ja ainesten löytyä tavallisesta ruokakaupasta. Anna tulos taulukkona, jossa ovat ruoka, pääraaka-aineet ja valmistusaika.</p>
+</blockquote>
+<p>Lue vastaus hitaasti. Kysy sitten yksi täsmennys, esimerkiksi: “Vaihda yksi ruoka kasvisruoaksi ja pidä muut ehdot ennallaan.” Keskustelu ei ole yhden täydellisen lauseen suoritus — ensimmäistä vastausta saa ja kannattaa korjata.</p>
+<p>Jos et käytä tekoälypalvelua, arvioi tämä keksitty esimerkkivastaus:</p>
+<details class="startti-example"><summary>Näytä esimerkkivastaus arvioitavaksi</summary>
+  <div class="startti-example-body">
+    <table>
+      <thead><tr><th>Ruoka</th><th>Pääraaka-aineet</th><th>Valmistusaika</th></tr></thead>
+      <tbody>
+        <tr><td>Sitruunapasta</td><td>pasta, sitruuna, kerma, juusto</td><td>25 min</td></tr>
+        <tr><td>Paputortillat</td><td>tortillat, pavut, maissi, salaatti</td><td>20 min</td></tr>
+        <tr><td>Uunijuurekset</td><td>juurekset, kikherneet, jogurtti</td><td>45 min</td></tr>
+      </tbody>
+    </table>
+    <p>Vastaus näyttää siistiltä, mutta kolmas ehdotus rikkoo 30 minuutin ehdon. Se on helppo havainto siitä, miksi tulosta pitää verrata alkuperäiseen pyyntöön.</p>
+  </div>
+</details>
+
+<h2>Arvioi ennen kuin käytät</h2>
+<p>Kysy vastauksesta kolme kysymystä:</p>
+<ol>
+<li><strong>Vastasiko se siihen, mitä pyysin?</strong> Tarkista jokainen ehtosi.</li>
+<li><strong>Onko siinä väitteitä, jotka vaativat lähteen?</strong> Tärkeä tai yllättävä tieto pitää varmistaa alkuperäislähteestä.</li>
+<li><strong>Voiko virheestä aiheutua haittaa?</strong> Mitä vakavampi seuraus, sitä vahvempi tarkistus tarvitaan.</li>
+</ol>
+<p>Tekoäly voi keksiä uskottavalta kuulostavia nimiä, lukuja, lähteitä ja tapahtumia. Tätä ei aina näe tekstin tyylistä. Siksi tekoälyn vastaus on luonnos tai ehdotus, ei automaattisesti todiste.</p>
+<h2>Jatka syvemmälle</h2>
+<ul>
+<li><a href="/kurssi/tunti-01/">Tekoälyn ja koneoppimisen ero — osa 1</a></li>
+<li><a href="/kurssi/tunti-02/">Mitä nykytekoäly osaa — osa 2</a></li>
+<li><a href="/kurssi/tunti-03/">Miten generatiivinen tekoäly tuottaa tekstiä — osa 3</a></li>
+<li><a href="/kurssi/tunti-19/">Chatbotista agenttiin — osa 19</a></li>
+</ul></div><section class="startti-block startti-block--class" aria-label="Luokkatehtävät"><div class="startti-block-kicker">Työskennelkää yhdessä</div><div class="task-card task-card--task"><div class="task-card-header"><h2>Tehtävä 1 — Käsitteet omin sanoin</h2></div><div class="task-card-body">
+<p>Työskennelkää 2–3 hengen ryhmässä. Jakakaa kuusi käsitettä ryhmän kesken. Jokainen selittää yhden käsitteen ilman määritelmän lukemista. Muut täydentävät vastausta lisäämällä siihen:</p>
+<ul>
+<li>yhden esimerkin</li>
+<li>yhden asian, johon käsite helposti sekoitetaan</li>
+<li>yhden kysymyksen, joka jäi avoimeksi.</li>
+</ul>
+<p>Kootkaa lopuksi yhdelle paperille tai yhteiseen tiedostoon käsitteiden väliset suhteet. Älkää piirtäkö niitä väkisin yhdeksi suoraksi ketjuksi: chatbot on käyttöliittymä, kielimalli on malli ja agentti on tässä materiaalissa rajattu kielimallin ja agentin ohjauskehyksen muodostamaksi järjestelmäksi.</p>
+</div></div><div class="task-card task-card--task"><div class="task-card-header"><h2>Tehtävä 2 — Työkalutyyppi ratkaisee</h2></div><div class="task-card-body">
+<p>Ohjaaja antaa ryhmälle kuusi tarvetta. Valitkaa kuhunkin sopivin työkalutyyppi ja perustelkaa valinta yhdellä lauseella.</p>
+<ol>
+<li>Pitkästä julkisesta raportista tarvitaan pääkohdat.</li>
+<li>Ideasta tarvitaan kuvitusluonnos.</li>
+<li>Ajankohtaiselle väitteelle tarvitaan alkuperäislähde.</li>
+<li>Ohjelmakoodin virheestä tarvitaan selitys.</li>
+<li>Kuvasta pitää poimia näkyvä taulukko.</li>
+<li>Rajattu tehtävä pitää tehdä useassa työvaiheessa.</li>
+</ol>
+<p>Vertailkaa vastauksia. Useampi työkalutyyppi voi olla mahdollinen, mutta tietosuoja ja tuloksen tarkistettavuus voivat muuttaa valintaa.</p>
+</div></div><div class="task-card task-card--task"><div class="task-card-header"><h2>Tehtävä 3 — Ensimmäinen turvallinen kokeilu</h2></div><div class="task-card-body">
+<p>Muotoilkaa ryhmässä yksi pyyntö, joka ei sisällä henkilötietoja tai luottamuksellista aineistoa. Lähettäkää se käytössä olevaan chat-pohjaiseen palveluun tai arvioikaa ohjaajan näyttämä esimerkkivastaus.</p>
+<p>Kirjatkaa kolme havaintoa:</p>
+<ul>
+<li>mikä vastauksessa auttoi</li>
+<li>mikä kohta jäi epäselväksi tai rikkoi ehtoa</li>
+<li>mikä väite pitäisi tarkistaa ennen käyttöä.</li>
+</ul></div></div></section><section class="startti-block startti-block--practice" data-practice-lid="startti-01" aria-label="Lisäharjoitukset"><div class="startti-block-kicker">Lisäharjoitukset · tee jos aikaa jää</div><p class="startti-extra-note">Nämä interaktiiviset tehtävät ovat lisäharjoituksia eivätkä kuulu 60 minuutin peruspolkuun.</p><h2>Tarkista käsitteet</h2>
+<div class="task-widget" data-ti="0"></div>
+
+<div class="task-widget" data-ti="1"></div></section><a class="startti-next" href="#osa-2">Seuraavaksi: Näin käytät tekoälyä järkevästi →</a></section><section id="osa-2" class="startti-part" aria-labelledby="osa-2-title"><header class="startti-part-header"><div class="startti-part-index">Osa 2/2 · 60 min</div><h2 id="osa-2-title">Näin käytät tekoälyä järkevästi</h2></header><div class="startti-block startti-block--theory reading"><h2>Yksi toimiva promptiperiaate</h2>
+<p>Et tarvitse pitkää promptikaavaa. Aloita tästä:</p>
+<div class="startti-prompt-formula" role="group" aria-label="Kolmiosainen promptiperiaate">
+  <span><strong>1</strong>Kerro, mitä haluat</span>
+  <span aria-hidden="true">+</span>
+  <span><strong>2</strong>Anna tarvittava tausta</span>
+  <span aria-hidden="true">+</span>
+  <span><strong>3</strong>Kerro, millaisen lopputuloksen haluat</span>
+</div>
+
+<p><strong>Mitä haluat</strong> kertoo tehtävän. <strong>Tausta</strong> antaa vastaukselle tarpeelliset rajat ja lähtötiedot. <strong>Lopputuloksen muoto</strong> kertoo esimerkiksi pituuden, rakenteen, sävyn tai arviointikriteerit.</p>
+<p>Esimerkki:</p>
+<blockquote class="pause"><p>Tee oheisista keksityn tapahtuman muistiinpanoista tiivistelmä. Tiivistelmä tulee henkilölle, joka ei ollut paikalla. Kirjoita enintään viisi luetelmakohtaa ja erottele päätökset avoimista kysymyksistä.</p>
+</blockquote>
+<p>Promptia ei tarvitse saada kerralla täydelliseksi. Katso ensimmäistä vastausta, nimeä puute ja pyydä täsmällinen korjaus.</p>
+<h2>Kokeilu 1 — Kysy ja täsmennä</h2>
+<p>Kysy tekoälyltä asia, jonka tunnet jo riittävän hyvin vastauksen arvioimiseen. Pyydä esimerkiksi selittämään jokin arkinen käsite. Täsmennä sitten yhdellä jatkopyynnöllä:</p>
+<blockquote class="pause"><p>Selitä sama ilman erikoistermejä ja lisää yksi konkreettinen esimerkki.</p>
+</blockquote>
+<p>Arvioi, muuttuiko vastaus oikeaan suuntaan. Jos et käytä palvelua, vertaa kahta keksittyä vastausta:</p>
+<details class="startti-example"><summary>Näytä kaksi esimerkkivastausta</summary>
+  <div class="startti-example-body">
+    <p><strong>Ensimmäinen vastaus:</strong> Pilvitallennus tarkoittaa, että tiedosto abstrahoidaan hajautettuun infrastruktuuriin ja synkronoidaan asiakasohjelmiston kautta.</p>
+    <p><strong>Täsmennetty vastaus:</strong> Pilvitallennuksessa tiedosto säilytetään palveluntarjoajan tietokoneilla, joihin olet yhteydessä internetin kautta. Esimerkiksi puhelimella tallennettu kuva voi näkyä myös tietokoneellasi, kun molemmat käyttävät samaa tallennuspalvelua.</p>
+    <p>Toinen vastaus toteuttaa pyynnön paremmin, mutta sekään ei kerro palvelun tietosuojaehdoista tai siitä, missä tiedosto fyysisesti sijaitsee.</p>
+  </div>
+</details>
+
+<h2>Kokeilu 2 — Paranna tekstiä merkitystä muuttamatta</h2>
+<p>Kirjoita itse 2–4 virkkeen turvallinen teksti. Pyydä tekoälyä parantamaan sen selkeyttä:</p>
+<blockquote class="pause"><p>Muokkaa alla oleva teksti selkeämmäksi. Säilytä kaikki väitteet ja merkitys. Älä lisää uutta tietoa. Näytä ensin muokattu versio ja listaa sitten tekemäsi muutokset.</p>
+</blockquote>
+<p>Vertaa tekstejä rinnakkain. Tarkista erityisesti, lisäsikö vastaus väitteen, poisti varauksen tai muutti varman asian epävarmaksi. Hyvältä kuulostava muutos ei ole hyvä, jos merkitys siirtyy.</p>
+<p>Jos et käytä tekoälypalvelua, arvioi tätä keksittyä muokkausta:</p>
+<details class="startti-example"><summary>Näytä alkuperäinen ja muokattu teksti</summary>
+  <div class="startti-example-body">
+    <p><strong>Alkuperäinen:</strong> Kokeiluun osallistui 18 ihmistä. Palautteen perusteella osa piti ohjetta helppona seurata. Seuraavalla kerralla aloitukseen varataan enemmän aikaa.</p>
+    <p><strong>Muokattu vastaus:</strong> Kokeiluun osallistui 18 ihmistä, ja osallistujat pitivät ohjetta helppona seurata. Seuraavalla kerralla onnistunutta aloitusta pidennetään.</p>
+    <p>Muokkaus kuulostaa sujuvalta, mutta “osa” muuttui kaikkia osallistujia koskevaksi väitteeksi. Lisäksi alkuperäinen ei sano, että aloitus onnistui. Merkitys siirtyi kahdessa kohdassa.</p>
+  </div>
+</details>
+
+<h2>Kokeilu 3 — Anna turvallinen tiedosto</h2>
+<p><a href="/downloads/ai-startti-harjoitusaineisto.txt">Lataa keksityn tapahtuman harjoitusaineisto</a>. Se ei sisällä henkilötietoja eikä luottamuksellista sisältöä.</p>
+<p>Jos käyttämäsi palvelu sallii tiedoston lisäämisen, anna tiedosto ja käytä tätä promptia:</p>
+<blockquote class="pause"><p>Tiivistä tiedosto enintään viideksi luetelmakohdaksi. Erottele omien otsikoiden alle 1) sovitut asiat, 2) avoimet kysymykset ja 3) seuraavat tehtävät. Älä päättele vastuuhenkilöitä tai määräaikoja, joita aineistossa ei mainita.</p>
+</blockquote>
+<p>Tarkista tiivistelmä alkuperäistä tiedostoa vasten. Luokittele jokainen kohta yhteen kolmesta ryhmästä:</p>
+<ul>
+<li><strong>havainto</strong> löytyy suoraan aineistosta</li>
+<li><strong>perusteltu tulkinta</strong> on päätelmä, jonka aineiston tiedot tukevat ja joka kerrotaan tulkintana</li>
+<li><strong>perusteeton lisäys</strong> ei löydy aineistosta eikä seuraa sen tiedoista.</li>
+</ul>
+<p>Jos et voi lisätä tiedostoa, avaa se itse ja arvioi tämä keksitty vastaus:</p>
+<details class="startti-example"><summary>Näytä keksitty tiedostotiivistelmä</summary>
+  <div class="startti-example-body">
+    <p><strong>Sovittu:</strong> Tapahtuman teemaksi valittiin “Löytämisen päivä”. Ohjelmaan tulee kolme työpajaa. Saavutettavuusohje tarkistetaan ennen julkaisua.</p>
+    <p><strong>Avoinna:</strong> Sateen varapaikka ja osallistujamäärä ovat vielä avoimia.</p>
+    <p><strong>Tulkinta:</strong> Tapahtuman ohjelma kestää neljä tuntia.</p>
+    <p><strong>Seuraavat tehtävät:</strong> Veera varaa tilan maanantaihin mennessä. Oskari tekee ilmoittautumislomakkeen.</p>
+    <p>Teema, työpajojen määrä ja avoimet kysymykset ovat havaintoja. Neljän tunnin kesto on perusteltu tulkinta kello 13:n aloituksesta ja kello 17:n lopetuksesta. Vastuuhenkilöt ja maanantain määräaika ovat perusteettomia lisäyksiä.</p>
+  </div>
+</details>
+
+<h2>Kokeilu 4 — Tee, arvioi ja korjaa</h2>
+<p>Anna hieman monivaiheisempi tehtävä. Esimerkiksi:</p>
+<blockquote class="pause"><p>Suunnittele 45 minuutin perehdytys aiheesta “turvallinen tekoälyn käyttö”. Kohderyhmä ei tunne aihetta. Tee ensin kolmen kohdan runko, sitten minuuttiaikataulu ja lopuksi kaksi kysymystä, joilla ymmärtäminen tarkistetaan. Varaa vähintään 15 minuuttia harjoitteluun.</p>
+</blockquote>
+<p>Älä hyväksy ensimmäistä vastausta suoraan. Tarkista vähintään:</p>
+<ul>
+<li>onko kokonaisaika täsmälleen 45 minuuttia</li>
+<li>onko harjoitteluun varattu vähintään 15 minuuttia</li>
+<li>mittaavatko loppukysymykset oikeasti tavoiteltua osaamista.</li>
+</ul>
+<p>Pyydä korjaamaan yksi puute ja säilyttämään toimivat osat. Tämä on tekoälyn käytön olennainen taito: tulosta verrataan etukäteen annettuihin kriteereihin ja keskustelua jatketaan havaintojen perusteella.</p>
+<p>Jos et käytä tekoälypalvelua, arvioi tätä keksittyä suunnitelmaa:</p>
+<details class="startti-example"><summary>Näytä esimerkkisuunnitelma</summary>
+  <div class="startti-example-body">
+    <table>
+      <thead><tr><th>Vaihe</th><th>Aika</th></tr></thead>
+      <tbody>
+        <tr><td>Aiheen esittely</td><td>10 min</td></tr>
+        <tr><td>Kolme turvallisuussääntöä</td><td>15 min</td></tr>
+        <tr><td>Harjoittelu pareittain</td><td>10 min</td></tr>
+        <tr><td>Yhteinen purku</td><td>10 min</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Loppukysymykset:</strong> “Piditkö perehdytyksestä?” ja “Haluaisitko oppia lisää?”</p>
+    <p>Ajat summautuvat 45 minuuttiin, mutta harjoittelua on vain 10 minuuttia vaaditun 15 minuutin sijasta. Loppukysymykset mittaavat kokemusta ja kiinnostusta, eivät turvallisen käytön osaamista. Korjauspyynnössä nämä kaksi kriteeriä kannattaa nimetä ja pyytää säilyttämään 45 minuutin kokonaisaika.</p>
+  </div>
+</details>
+
+<h2>Kolme asiaa, jotka pitää muistaa</h2>
+<div class="startti-three">
+  <div><strong>Älä syötä arkaluonteisia tietoja.</strong><span>Käytä vain aineistoa, jonka käsittelyyn sinulla on lupa ja joka sopii palvelun ehtoihin.</span></div>
+  <div><strong>Tekoäly voi keksiä asioita.</strong><span>Tarkista tärkeät väitteet ajantasaisista alkuperäislähteistä.</span></div>
+  <div><strong>Ihminen vastaa lopputuloksesta.</strong><span>Sinä päätät, käytetäänkö, korjataanko vai hylätäänkö tulos.</span></div>
+</div>
+
+<h2>Mitä osaat nyt?</h2>
+<p>AI-startin jälkeen osaat käyttää chat-pohjaista tekoälyä turvalliseen arkiseen tehtävään, rakentaa promptin kolmesta osasta, käsitellä harjoitustiedostoa, jatkaa keskustelua ja tunnistaa tarkistamista vaativan väitteen.</p>
+<p>Kun haluat ymmärtää, miksi tulokset syntyvät ja miten tekoälyn käyttöä arvioidaan perusteellisemmin, jatka maksuttomalle 3 osp:n kurssille.</p>
+<div class="startti-course-bridge"><strong>Seuraava askel: AI · Perusteet</strong><span>27 oppituntia · noin 35–50 tuntia · teoria, käyttö ja agentit</span><a class="btn btn-primary" href="/kurssi/">Tutustu verkkokurssiin →</a></div>
+
+<h2>Jatka syvemmälle</h2>
+<ul>
+<li><a href="/kurssi/tunti-04/">Konteksti muuttaa vastausta — osa 4</a></li>
+<li><a href="/kurssi/tunti-06/">Kuvat, ääni ja teksti — osa 6</a></li>
+<li><a href="/kurssi/tunti-07/">Luotettavuus ja keksityt väitteet — osa 7</a></li>
+<li><a href="/kurssi/tunti-10/">Työkalujen vertailu — osa 10</a></li>
+<li><a href="/kurssi/tunti-11/">Tietosuoja — osa 11</a></li>
+<li><a href="/kurssi/tunti-12/">Uudelleen käytettävä promptikortti — osa 12</a></li>
+</ul></div><section class="startti-block startti-block--class" aria-label="Luokkatehtävät"><div class="startti-block-kicker">Työskennelkää yhdessä</div><div class="task-card task-card--task"><div class="task-card-header"><h2>Tehtävä 1 — Kolmiosainen prompti</h2></div><div class="task-card-body">
+<p>Valitkaa pareittain turvallinen arkinen tehtävä. Kirjoittakaa sitä varten prompti, jossa näkyvät:</p>
+<ol>
+<li>mitä haluatte tekoälyn tekevän</li>
+<li>mikä tausta ja mitkä rajat sen pitää tietää</li>
+<li>millaisessa muodossa haluatte lopputuloksen olevan.</li>
+</ol>
+<p>Vaihtakaa promptit toisen parin kanssa. Toinen pari alleviivaa tehtävän, taustan ja lopputuloksen muodon eri tavoin. Jos jokin osa puuttuu, täydentäkää promptia yhdessä.</p>
+</div></div><div class="task-card task-card--task"><div class="task-card-header"><h2>Tehtävä 2 — Neljän kokeilun kierros</h2></div><div class="task-card-body">
+<p>Muodostakaa 3–4 hengen ryhmät. Tehkää neljä lyhyttä kokeilua käytössä olevalla palvelulla tai ohjaajan antamilla esimerkkivastauksilla:</p>
+<ol>
+<li>kysykää ja täsmentäkää</li>
+<li>muokatkaa turvallista tekstiä merkitystä muuttamatta</li>
+<li>käsitelkää AI-startin harjoitustiedostoa</li>
+<li>arvioikaa monivaiheinen tulos kolmen kriteerin avulla ja pyytäkää yksi korjaus.</li>
+</ol>
+<p>Kirjatkaa jokaisesta kokeilusta yksi hyödyllinen havainto ja yksi tarkistettava asia.</p>
+<p>Tiedostokokeilussa luokitelkaa tiivistelmän kohdat kolmeen ryhmään:</p>
+<ul>
+<li><strong>havainto</strong> löytyy suoraan aineistosta</li>
+<li><strong>perusteltu tulkinta</strong> seuraa aineiston tiedoista ja on merkitty tulkinnaksi</li>
+<li><strong>perusteeton lisäys</strong> ei löydy aineistosta eikä seuraa sen tiedoista.</li>
+</ul>
+<h3>Kirjautumaton vaihtoehto kokeiluun 4</h3>
+<p>Arvioikaa teoriaosuuden keksittyä 45 minuutin suunnitelmaa kolmella kriteerillä: kokonaisaika, harjoitteluun varattu aika ja loppukysymysten osuvuus. Verratkaa sen jälkeen tähän korjattuun esimerkkivastaukseen:</p>
+<table>
+<thead>
+<tr>
+<th>Vaihe</th>
+<th style="text-align: right;">Aika</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aiheen ja tavoitteen esittely</td>
+<td style="text-align: right;">8 min</td>
+</tr>
+<tr>
+<td>Kolme turvallisuussääntöä</td>
+<td style="text-align: right;">12 min</td>
+</tr>
+<tr>
+<td>Harjoittelu pareittain</td>
+<td style="text-align: right;">15 min</td>
+</tr>
+<tr>
+<td>Yhteinen purku</td>
+<td style="text-align: right;">7 min</td>
+</tr>
+<tr>
+<td>Osaamisen tarkistus</td>
+<td style="text-align: right;">3 min</td>
+</tr>
+</tbody>
+</table>
+<p>Korjatun version loppukysymykset:</p>
+<ol>
+<li>Mitkä kolme asiaa tarkistat ennen kuin käytät tekoälyn vastausta?</li>
+<li>Harjoitustiedoston tiivistelmä nimeää vastuuhenkilön, jota lähteessä ei ole. Miten luokittelet kohdan ja mitä teet sille?</li>
+</ol>
+<p>Arviointipolku on valmis, kun ryhmä osoittaa, että ajat summautuvat 45 minuuttiin, harjoittelua on 15 minuuttia ja kysymykset mittaavat turvallisen käytön osaamista kokemuksen sijasta.</p>
+</div></div><div class="task-card task-card--task"><div class="task-card-header"><h2>Tehtävä 3 — Käyttöpäätös</h2></div><div class="task-card-body">
+<p>Valitkaa yksi saamanne vastaus. Tehkää siitä päätös:</p>
+<ul>
+<li><strong>käytä</strong>, jos se täyttää kriteerit ja tarvittavat tiedot on tarkistettu</li>
+<li><strong>korjaa</strong>, jos tavoite on saavutettavissa täsmennyksellä</li>
+<li><strong>hylkää</strong>, jos aineisto, riski tai virhe tekee käytöstä sopimatonta.</li>
+</ul>
+<p>Perustelkaa päätös yhdellä havainnolla vastauksesta ja yhdellä turvallisuuteen tai luotettavuuteen liittyvällä perusteella.</p>
+</div></div><div class="task-card task-card--task"><div class="task-card-header"><h2>Lopetus — kolme muistettavaa</h2></div><div class="task-card-body">
+<p>Muotoilkaa yhdessä luokan oma yhden virkkeen muistilause, joka sisältää nämä kolme asiaa: arkaluonteista tietoa ei syötetä, tekoäly voi keksiä ja ihminen vastaa lopputuloksesta.</p></div></div></section><section class="startti-block startti-block--practice" data-practice-lid="startti-02" aria-label="Lisäharjoitukset"><div class="startti-block-kicker">Lisäharjoitukset · tee jos aikaa jää</div><p class="startti-extra-note">Nämä interaktiiviset tehtävät ovat lisäharjoituksia eivätkä kuulu 60 minuutin peruspolkuun.</p><h2>Tarkista toimintatapasi</h2>
+<div class="task-widget" data-ti="0"></div>
+
+<div class="task-widget" data-ti="1"></div>
+
+<div class="task-widget" data-ti="2"></div></section></section><section id="diat" class="startti-part startti-slides" aria-labelledby="startti-slides-title"><header class="startti-part-header"><div class="startti-part-index">Yhteinen esitys</div><h2 id="startti-slides-title">AI-startin diat</h2></header><div class="deck-wrap"><div class="deck-bar"><span class="deck-hint">Diaesitys — vieritä tai pyyhkäise sivuttain →</span><button class="deck-full-btn" type="button" aria-label="Avaa diaesitys koko näytön tilaan" onclick="deckFull(this)">⛶ Koko näyttö</button></div><div class="deck"><div class="deck-slide"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img"><title>Dia 1/11: Tekoäly haltuun</title>
+  <rect width="960" height="540" fill="#101629"/>
+  <circle cx="805" cy="120" r="115" fill="#182748"/>
+  <path d="M780 136V68M780 136l-62 54M780 136l62 54" fill="none" stroke="#54D1D9" stroke-width="5"/>
+  <circle cx="780" cy="136" r="17" fill="#54D1D9"/><circle cx="780" cy="68" r="12" fill="#54D1D9"/><circle cx="718" cy="190" r="12" fill="#54D1D9"/><circle cx="842" cy="190" r="12" fill="#54D1D9"/>
+  <text x="72" y="82" fill="#54D1D9" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="4">AI-STARTTI</text>
+  <text x="72" y="220" fill="#FFFFFF" font-family="Newsreader, serif" font-size="64">Tekoäly haltuun</text>
+  <text x="72" y="288" fill="#FFFFFF" font-family="Newsreader, serif" font-size="64">kahdessa tunnissa</text>
+  <text x="72" y="346" fill="#AEB8D3" font-family="Hanken Grotesk, sans-serif" font-size="23">Peruskäsitteet · turvallinen kokeilu · järkevä käyttö</text>
+  <text x="72" y="494" fill="#7783A4" font-family="JetBrains Mono, monospace" font-size="14">1 / 11</text>
+</svg></div>
+
+<div class="deck-slide"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img"><title>Dia 2/11: Kahden tunnin jälkeen osaat</title>
+  <rect width="960" height="540" fill="#F7F8FC"/>
+  <text x="64" y="68" fill="#008799" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="3">TAVOITE</text>
+  <text x="64" y="126" fill="#151B2E" font-family="Newsreader, serif" font-size="44">Kahden tunnin jälkeen osaat</text>
+  <g font-family="Hanken Grotesk, sans-serif" font-size="21" fill="#303A52">
+    <circle cx="82" cy="187" r="7" fill="#008799"/><text x="104" y="194">erottaa kuusi peruskäsitettä</text>
+    <circle cx="82" cy="241" r="7" fill="#008799"/><text x="104" y="248">tunnistaa tavallisimmat työkalutyypit</text>
+    <circle cx="82" cy="295" r="7" fill="#008799"/><text x="104" y="302">kirjoittaa selkeän promptin ja täsmentää vastausta</text>
+    <circle cx="82" cy="349" r="7" fill="#008799"/><text x="104" y="356">käsitellä turvallista tiedostoa</text>
+    <circle cx="82" cy="403" r="7" fill="#008799"/><text x="104" y="410">tunnistaa, mikä pitää tarkistaa ennen käyttöä</text>
+  </g>
+  <text x="64" y="501" fill="#6D7892" font-family="JetBrains Mono, monospace" font-size="14">2 / 11</text>
+</svg></div>
+
+<div class="deck-slide"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img"><title>Dia 3/11: Käytä vain turvallista aineistoa</title>
+  <rect width="960" height="540" fill="#FFF9EC"/>
+  <rect x="64" y="64" width="832" height="390" rx="24" fill="#FFFFFF" stroke="#E3B44E" stroke-width="2"/>
+  <text x="104" y="124" fill="#9A6400" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="3">ENNEN PALVELUN AVAAMISTA</text>
+  <text x="104" y="205" fill="#2A251D" font-family="Newsreader, serif" font-size="44">Käytä vain turvallista aineistoa</text>
+  <g font-family="Hanken Grotesk, sans-serif" font-size="22" fill="#554C3D">
+    <text x="104" y="270">Ei henkilötietoja, salasanoja tai terveystietoja.</text>
+    <text x="104" y="316">Ei luottamuksellisia asiakirjoja tai muiden aineistoa.</text>
+    <text x="104" y="362">Käytä keksittyä tai muuten turvalliseksi varmistettua sisältöä.</text>
+  </g>
+  <text x="64" y="501" fill="#8D7544" font-family="JetBrains Mono, monospace" font-size="14">3 / 11</text>
+</svg></div>
+
+<div class="deck-slide"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img"><title>Dia 4/11: Sama kenttä, eri roolit</title>
+  <rect width="960" height="540" fill="#F5F7FC"/>
+  <text x="54" y="58" fill="#008799" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="3">OSA 1 · KÄSITTEET</text>
+  <text x="54" y="108" fill="#151B2E" font-family="Newsreader, serif" font-size="40">Sama kenttä, eri roolit</text>
+  <g font-family="Hanken Grotesk, sans-serif">
+    <g transform="translate(54 138)"><rect width="260" height="120" rx="14" fill="#FFFFFF" stroke="#BCC7DB"/><text x="18" y="27" fill="#66738C" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">YLEISNIMITYS</text><text x="18" y="61" fill="#233049" font-size="20" font-weight="700">Tekoäly</text><text x="18" y="89" fill="#66738C" font-size="14">älykkäänä pidettyjä tehtäviä</text></g>
+    <g transform="translate(350 138)"><rect width="260" height="120" rx="14" fill="#E9F7F0" stroke="#73C5A1"/><text x="18" y="27" fill="#42705E" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">RAKENTAMISTAPA</text><text x="18" y="61" fill="#173E31" font-size="20" font-weight="700">Koneoppiminen</text><text x="18" y="89" fill="#426C5D" font-size="14">oppii esimerkeistä</text></g>
+    <g transform="translate(646 138)"><rect width="260" height="120" rx="14" fill="#EEF1FD" stroke="#8696DB"/><text x="18" y="27" fill="#5B6792" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">SISÄLTÖÄ TUOTTAVA JÄRJESTELMÄ</text><text x="18" y="61" fill="#26345D" font-size="20" font-weight="700">Generatiivinen tekoäly</text><text x="18" y="89" fill="#58658B" font-size="14">tuottaa uutta sisältöä</text></g>
+    <g transform="translate(54 286)"><rect width="260" height="120" rx="14" fill="#F2EFFD" stroke="#A997E5"/><text x="18" y="27" fill="#716393" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">MALLI</text><text x="18" y="61" fill="#40336A" font-size="20" font-weight="700">Kielimalli</text><text x="18" y="89" fill="#716393" font-size="14">käsittelee ja tuottaa kieltä</text></g>
+    <g transform="translate(350 286)"><rect width="260" height="120" rx="14" fill="#FFFFFF" stroke="#BFC8DA"/><text x="18" y="27" fill="#66738C" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">KÄYTTÖLIITTYMÄ</text><text x="18" y="61" fill="#2C354B" font-size="20" font-weight="700">Chatbot</text><text x="18" y="89" fill="#6B758D" font-size="14">keskustelu järjestelmän kanssa</text></g>
+    <g transform="translate(646 286)"><rect width="260" height="120" rx="14" fill="#EAF7F7" stroke="#54B6C0"/><text x="18" y="27" fill="#28747B" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">TÄSSÄ KURSSISSA</text><text x="18" y="61" fill="#214C52" font-size="20" font-weight="700">Agentti</text><text x="18" y="89" fill="#426A70" font-size="13">kielimalli + agentin ohjauskehys</text></g>
+  </g>
+  <text x="54" y="455" fill="#59657D" font-family="Hanken Grotesk, sans-serif" font-size="17">Kyse ei ole rinnakkaisista tekoälyn alaluokista eikä yhdestä etenemisketjusta.</text>
+  <text x="54" y="505" fill="#6D7892" font-family="JetBrains Mono, monospace" font-size="14">4 / 11</text>
+</svg></div>
+
+<div class="deck-slide"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img"><title>Dia 5/11: Tunnista tehtävä, älä vain tuotenimeä</title>
+  <rect width="960" height="540" fill="#101629"/>
+  <text x="58" y="62" fill="#54D1D9" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="3">TYÖKALUKENTTÄ</text>
+  <text x="58" y="115" fill="#FFFFFF" font-family="Newsreader, serif" font-size="40">Tunnista tehtävä, älä vain tuotenimeä</text>
+  <g font-family="Hanken Grotesk, sans-serif">
+    <g transform="translate(58 150)"><rect width="260" height="90" rx="14" fill="#1B2642"/><text x="20" y="36" fill="#FFFFFF" font-size="19" font-weight="700">Keskustelu ja teksti</text><text x="20" y="65" fill="#AEB8D3" font-size="15">kysy, luonnostele, muokkaa</text></g>
+    <g transform="translate(350 150)"><rect width="260" height="90" rx="14" fill="#1B2642"/><text x="20" y="36" fill="#FFFFFF" font-size="19" font-weight="700">Haku ja tutkiminen</text><text x="20" y="65" fill="#AEB8D3" font-size="15">etsi, kokoa, vertaa lähteitä</text></g>
+    <g transform="translate(642 150)"><rect width="260" height="90" rx="14" fill="#1B2642"/><text x="20" y="36" fill="#FFFFFF" font-size="19" font-weight="700">Kuva, ääni ja video</text><text x="20" y="65" fill="#AEB8D3" font-size="15">tuota uutta mediaa</text></g>
+    <g transform="translate(58 270)"><rect width="260" height="90" rx="14" fill="#1B2642"/><text x="20" y="36" fill="#FFFFFF" font-size="19" font-weight="700">Kuvat ja tiedostot</text><text x="20" y="65" fill="#AEB8D3" font-size="15">poimi, tiivistä, muunna</text></g>
+    <g transform="translate(350 270)"><rect width="260" height="90" rx="14" fill="#1B2642"/><text x="20" y="36" fill="#FFFFFF" font-size="19" font-weight="700">Koodausavustajat</text><text x="20" y="65" fill="#AEB8D3" font-size="15">selitä, testaa, korjaa</text></g>
+    <g transform="translate(642 270)"><rect width="260" height="90" rx="14" fill="#163944" stroke="#54D1D9"/><text x="20" y="36" fill="#FFFFFF" font-size="19" font-weight="700">Agentit</text><text x="20" y="65" fill="#BDE9EC" font-size="15">monivaiheiset tehtävät</text></g>
+  </g>
+  <text x="58" y="424" fill="#AEB8D3" font-family="Hanken Grotesk, sans-serif" font-size="19">Yksi palvelu voi kuulua useaan tyyppiin.</text>
+  <text x="58" y="501" fill="#7783A4" font-family="JetBrains Mono, monospace" font-size="14">5 / 11</text>
+</svg></div>
+
+<div class="deck-slide"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img"><title>Dia 6/11: Pyydä apua oikeaan, turvalliseen asiaan</title>
+  <rect width="960" height="540" fill="#F7F8FC"/>
+  <text x="62" y="64" fill="#008799" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="3">ENSIMMÄINEN KOKEILU</text>
+  <text x="62" y="120" fill="#151B2E" font-family="Newsreader, serif" font-size="42">Pyydä apua oikeaan, turvalliseen asiaan</text>
+  <rect x="62" y="157" width="836" height="160" rx="18" fill="#FFFFFF" stroke="#CAD2E5"/>
+  <text x="92" y="202" fill="#2C354B" font-family="Hanken Grotesk, sans-serif" font-size="20">“Auta minua suunnittelemaan kolmen arki-illan ruokalista.</text>
+  <text x="92" y="238" fill="#2C354B" font-family="Hanken Grotesk, sans-serif" font-size="20">Ruokien pitää valmistua enintään 30 minuutissa.</text>
+  <text x="92" y="274" fill="#2C354B" font-family="Hanken Grotesk, sans-serif" font-size="20">Anna tulos taulukkona.”</text>
+  <path d="M130 370h700" stroke="#CCD4E5" stroke-width="2"/>
+  <text x="62" y="406" fill="#151B2E" font-family="Hanken Grotesk, sans-serif" font-size="21" font-weight="700">Tarkista:</text>
+  <text x="160" y="406" fill="#4F5A72" font-family="Hanken Grotesk, sans-serif" font-size="20">vastaako tulos jokaiseen ehtoon?</text>
+  <text x="62" y="448" fill="#151B2E" font-family="Hanken Grotesk, sans-serif" font-size="21" font-weight="700">Täsmennä:</text>
+  <text x="175" y="448" fill="#4F5A72" font-family="Hanken Grotesk, sans-serif" font-size="20">pyydä yksi muutos ja säilytä muut ehdot.</text>
+  <text x="62" y="501" fill="#6D7892" font-family="JetBrains Mono, monospace" font-size="14">6 / 11</text>
+</svg></div>
+
+<div class="deck-slide"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img"><title>Dia 7/11: Yksi periaate riittää alkuun</title>
+  <rect width="960" height="540" fill="#EEF1FD"/>
+  <text x="60" y="66" fill="#5364B5" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="3">OSA 2 · PROMPTI</text>
+  <text x="60" y="126" fill="#151B2E" font-family="Newsreader, serif" font-size="42">Yksi periaate riittää alkuun</text>
+  <g font-family="Hanken Grotesk, sans-serif" text-anchor="middle">
+    <rect x="54" y="180" width="240" height="128" rx="18" fill="#FFFFFF" stroke="#98A6DF"/><circle cx="174" cy="214" r="19" fill="#5B68C6"/><text x="174" y="221" fill="#FFFFFF" font-size="18" font-weight="700">1</text><text x="174" y="260" fill="#26345D" font-size="21" font-weight="700">Mitä haluat?</text><text x="174" y="287" fill="#67728D" font-size="15">nimeä tehtävä</text>
+    <text x="330" y="252" fill="#5B68C6" font-size="34">+</text>
+    <rect x="360" y="180" width="240" height="128" rx="18" fill="#FFFFFF" stroke="#98A6DF"/><circle cx="480" cy="214" r="19" fill="#5B68C6"/><text x="480" y="221" fill="#FFFFFF" font-size="18" font-weight="700">2</text><text x="480" y="260" fill="#26345D" font-size="21" font-weight="700">Mikä tausta?</text><text x="480" y="287" fill="#67728D" font-size="15">anna rajat ja lähtötiedot</text>
+    <text x="636" y="252" fill="#5B68C6" font-size="34">+</text>
+    <rect x="666" y="180" width="240" height="128" rx="18" fill="#FFFFFF" stroke="#98A6DF"/><circle cx="786" cy="214" r="19" fill="#5B68C6"/><text x="786" y="221" fill="#FFFFFF" font-size="18" font-weight="700">3</text><text x="786" y="260" fill="#26345D" font-size="21" font-weight="700">Millainen tulos?</text><text x="786" y="287" fill="#67728D" font-size="15">kerro muoto ja kriteerit</text>
+  </g>
+  <text x="60" y="378" fill="#303A52" font-family="Hanken Grotesk, sans-serif" font-size="22">Katso vastausta, nimeä puute ja pyydä täsmällinen korjaus.</text>
+  <text x="60" y="501" fill="#6D7892" font-family="JetBrains Mono, monospace" font-size="14">7 / 11</text>
+</svg></div>
+
+<div class="deck-slide"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img"><title>Dia 8/11: Tee, arvioi ja jatka keskustelua</title>
+  <rect width="960" height="540" fill="#F7F8FC"/>
+  <text x="58" y="62" fill="#008799" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="3">NELJÄ KOKEILUA</text>
+  <text x="58" y="112" fill="#151B2E" font-family="Newsreader, serif" font-size="40">Tee, arvioi ja jatka keskustelua</text>
+  <g font-family="Hanken Grotesk, sans-serif">
+    <g transform="translate(58 152)"><rect width="390" height="116" rx="16" fill="#FFFFFF" stroke="#D1D8E8"/><circle cx="42" cy="42" r="23" fill="#008799"/><text x="42" y="49" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700">1</text><text x="82" y="40" fill="#20283C" font-size="21" font-weight="700">Kysy ja täsmennä</text><text x="82" y="72" fill="#657087" font-size="16">Pyydä sama ilman erikoistermejä.</text></g>
+    <g transform="translate(512 152)"><rect width="390" height="116" rx="16" fill="#FFFFFF" stroke="#D1D8E8"/><circle cx="42" cy="42" r="23" fill="#008799"/><text x="42" y="49" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700">2</text><text x="82" y="40" fill="#20283C" font-size="21" font-weight="700">Paranna tekstiä</text><text x="82" y="72" fill="#657087" font-size="16">Säilyikö alkuperäinen merkitys?</text></g>
+    <g transform="translate(58 298)"><rect width="390" height="116" rx="16" fill="#FFFFFF" stroke="#D1D8E8"/><circle cx="42" cy="42" r="23" fill="#008799"/><text x="42" y="49" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700">3</text><text x="82" y="40" fill="#20283C" font-size="21" font-weight="700">Käsittele tiedostoa</text><text x="82" y="72" fill="#657087" font-size="15">Havainto, tulkinta vai lisäys?</text></g>
+    <g transform="translate(512 298)"><rect width="390" height="116" rx="16" fill="#FFFFFF" stroke="#D1D8E8"/><circle cx="42" cy="42" r="23" fill="#008799"/><text x="42" y="49" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700">4</text><text x="82" y="40" fill="#20283C" font-size="21" font-weight="700">Korjaa kriteerillä</text><text x="82" y="72" fill="#657087" font-size="16">Nimeä puute ja pyydä muutos.</text></g>
+  </g>
+  <text x="58" y="501" fill="#6D7892" font-family="JetBrains Mono, monospace" font-size="14">8 / 11</text>
+</svg></div>
+
+<div class="deck-slide"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img"><title>Dia 9/11: Havainto, tulkinta vai lisäys?</title>
+  <rect width="960" height="540" fill="#F4FBF8"/>
+  <text x="62" y="64" fill="#16865F" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="3">TIEDOSTOTEHTÄVÄ</text>
+  <text x="62" y="120" fill="#151B2E" font-family="Newsreader, serif" font-size="40">Havainto, tulkinta vai lisäys?</text>
+  <g font-family="Hanken Grotesk, sans-serif">
+    <g transform="translate(50 160)"><rect width="270" height="230" rx="18" fill="#FFFFFF" stroke="#83C8A9"/><text x="24" y="42" fill="#207253" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">HAVAINTO</text><text x="24" y="82" fill="#214D3E" font-size="20" font-weight="700">“Alkaa kello 13.”</text><text x="24" y="130" fill="#587066" font-size="16">Löytyy aineistosta</text><text x="24" y="156" fill="#587066" font-size="16">sellaisenaan.</text></g>
+    <g transform="translate(345 160)"><rect width="270" height="230" rx="18" fill="#FFFFFF" stroke="#D5B562"/><text x="24" y="42" fill="#8A6713" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">PERUSTELTU TULKINTA</text><text x="24" y="82" fill="#59491E" font-size="20" font-weight="700">“Kesto on 4 h.”</text><text x="24" y="130" fill="#756A4D" font-size="16">Seuraa kello 13:n</text><text x="24" y="156" fill="#756A4D" font-size="16">ja 17:n tiedoista.</text></g>
+    <g transform="translate(640 160)"><rect width="270" height="230" rx="18" fill="#FFFFFF" stroke="#D9958A"/><text x="24" y="42" fill="#934538" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">PERUSTEETON LISÄYS</text><text x="24" y="82" fill="#65362F" font-size="20" font-weight="700">“Veera vastaa.”</text><text x="24" y="130" fill="#7B5D57" font-size="16">Nimeä ei löydy eikä</text><text x="24" y="156" fill="#7B5D57" font-size="16">sitä voi päätellä.</text></g>
+  </g>
+  <text x="62" y="448" fill="#303A52" font-family="Hanken Grotesk, sans-serif" font-size="19">Luokittele suhteessa alkuperäiseen aineistoon — ja perustele.</text>
+  <text x="62" y="501" fill="#6D7892" font-family="JetBrains Mono, monospace" font-size="14">9 / 11</text>
+</svg></div>
+
+<div class="deck-slide"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img"><title>Dia 10/11: Ennen kuin käytät vastausta</title>
+  <rect width="960" height="540" fill="#101629"/>
+  <text x="62" y="66" fill="#54D1D9" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="3">ARVIOINTI</text>
+  <text x="62" y="124" fill="#FFFFFF" font-family="Newsreader, serif" font-size="44">Ennen kuin käytät vastausta</text>
+  <g font-family="Hanken Grotesk, sans-serif">
+    <circle cx="95" cy="205" r="28" fill="#274361"/><text x="95" y="213" text-anchor="middle" fill="#54D1D9" font-size="22" font-weight="700">1</text><text x="148" y="199" fill="#FFFFFF" font-size="22" font-weight="700">Toteutuivatko pyynnön ehdot?</text><text x="148" y="228" fill="#AEB8D3" font-size="17">Vertaa vastausta alkuperäiseen pyyntöön.</text>
+    <circle cx="95" cy="301" r="28" fill="#274361"/><text x="95" y="309" text-anchor="middle" fill="#54D1D9" font-size="22" font-weight="700">2</text><text x="148" y="295" fill="#FFFFFF" font-size="22" font-weight="700">Mitkä väitteet vaativat lähteen?</text><text x="148" y="324" fill="#AEB8D3" font-size="17">Tarkista tärkeä tieto alkuperäislähteestä.</text>
+    <circle cx="95" cy="397" r="28" fill="#274361"/><text x="95" y="405" text-anchor="middle" fill="#54D1D9" font-size="22" font-weight="700">3</text><text x="148" y="391" fill="#FFFFFF" font-size="22" font-weight="700">Mitä virheestä seuraisi?</text><text x="148" y="420" fill="#AEB8D3" font-size="17">Mitä suurempi haitta, sitä vahvempi tarkistus.</text>
+  </g>
+  <text x="62" y="501" fill="#7783A4" font-family="JetBrains Mono, monospace" font-size="14">10 / 11</text>
+</svg></div>
+
+<div class="deck-slide"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img"><title>Dia 11/11: Turvallinen käyttö on ihmisen työtä</title>
+  <rect width="960" height="540" fill="#F7F8FC"/>
+  <text x="62" y="64" fill="#008799" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="3">MUISTA NÄMÄ KOLME</text>
+  <text x="62" y="122" fill="#151B2E" font-family="Newsreader, serif" font-size="44">Turvallinen käyttö on ihmisen työtä</text>
+  <g font-family="Hanken Grotesk, sans-serif">
+    <rect x="62" y="168" width="836" height="74" rx="14" fill="#FFF5E6" stroke="#E7C078"/><text x="92" y="214" fill="#6D4A13" font-size="22" font-weight="700">Älä syötä arkaluonteisia tietoja.</text>
+    <rect x="62" y="264" width="836" height="74" rx="14" fill="#FDEFEF" stroke="#DFADA8"/><text x="92" y="310" fill="#75342E" font-size="22" font-weight="700">Tekoäly voi keksiä asioita.</text>
+    <rect x="62" y="360" width="836" height="74" rx="14" fill="#EAF7F1" stroke="#9FD4BD"/><text x="92" y="406" fill="#245D48" font-size="22" font-weight="700">Ihminen päättää käytöstä ja vastaa lopputuloksesta.</text>
+  </g>
+  <text x="62" y="476" fill="#4F5A72" font-family="Hanken Grotesk, sans-serif" font-size="18">Jatka syvemmälle: AI · Perusteet · 27 oppituntia · 3 osp</text>
+  <text x="62" y="515" fill="#6D7892" font-family="JetBrains Mono, monospace" font-size="14">11 / 11</text>
+</svg></div>
+</div></div></section></div></main>
+<footer class="site-footer">© Matti Seise · Avoin kurssi — saa käyttää ja muokata · Tekoälykoulutukset organisaatioille: <a href="https://seise.org/?utm_source=ai-perusteet&utm_medium=referral&utm_campaign=kurssi" target="_blank" rel="noopener">seise.org</a></footer>
+<div id="consent-banner" role="dialog" aria-label="Evästeasetukset" aria-live="polite"><span>Sivusto käyttää Google Analyticsia kävijätilastointiin. Analytiikkaevästeet otetaan käyttöön vain hyväksynnälläsi.</span><div class="consent-actions"><button class="consent-accept" onclick="consentChoice('granted')">Hyväksy</button><button class="consent-decline" onclick="consentChoice('denied')">Vain välttämättömät</button></div></div>
+<script src="/assets/practice.js"></script>
+<script>window.CI={"view": "startti-luokka", "starttiTaskSets": [{"lid": "startti-01", "tasks": [{"type": "match", "title": "Yhdistä käsite ja kuvaus", "intro": "Etsi jokaiselle käsitteelle sitä parhaiten vastaava kuvaus.", "pairs": [{"a": "Tekoäly", "b": "Yleisnimitys älykkäänä pidettyjä tehtäviä tekeville järjestelmille", "explain": "Tekoäly on laaja yleisnimitys."}, {"a": "Koneoppiminen", "b": "Malli oppii aineiston esimerkeistä", "explain": "Kaikkia sääntöjä ei kirjoiteta käsin."}, {"a": "Generatiivinen tekoäly", "b": "Tuottaa uutta sisältöä opittujen mallien pohjalta", "explain": "Sisältö voi olla esimerkiksi tekstiä, kuvaa tai ääntä."}, {"a": "Kielimalli", "b": "Käsittelee ja tuottaa kieltä", "explain": "Sujuva kieli ei takaa tiedon paikkansapitävyyttä."}, {"a": "Chatbot", "b": "Keskusteluun rakennettu käyttöliittymä", "explain": "Chatbot ei ole sama asia kuin sen taustalla oleva malli."}, {"a": "Agentti", "b": "Tässä rajauksessa kielimallin ja ohjauskehyksen muodostama järjestelmä", "explain": "Määritelmä on tämän kurssin rajaus, ei yleispätevä määritelmä."}], "summary": "Käsitteet liittyvät toisiinsa, mutta eivät tarkoita samaa asiaa."}, {"type": "quiz", "title": "Mikä vastauksessa vaatii huomiota?", "intro": "Valitse kuhunkin tilanteeseen paras toimintatapa.", "items": [{"q": "Tekoäly antaa täsmällisen luvun ilman lähdettä. Mitä teet?", "options": [{"text": "Tarkistan luvun alkuperäisestä ja ajantasaisesta lähteestä", "correct": true, "explain": "Täsmällinenkin luku voi olla keksitty tai vanhentunut."}, {"text": "Luotan lukuun, koska vastaus kuulostaa varmalta", "correct": false, "explain": "Varma tyyli ei todista väitettä oikeaksi."}, {"text": "Pyydän saman vastauksen pidempänä", "correct": false, "explain": "Pituus ei korvaa lähdettä."}]}, {"q": "Haluat kokeilla tekstin tiivistämistä. Mikä aineisto sopii turvalliseen ensimmäiseen kokeiluun?", "options": [{"text": "Kurssin keksitty harjoitusaineisto", "correct": true, "explain": "Harjoitusaineisto ei sisällä henkilötietoja tai luottamuksellista tietoa."}, {"text": "Toisen henkilön terveystiedot", "correct": false, "explain": "Arkaluonteisia henkilötietoja ei käytetä harjoitteluun."}, {"text": "Työpaikan salainen sopimus", "correct": false, "explain": "Luottamuksellista aineistoa ei syötetä palveluun ilman nimenomaista lupaa ja soveltuvaa ratkaisua."}]}], "summary": "Turvallinen aineisto ja tärkeiden väitteiden tarkistus kuuluvat tekoälyn peruskäyttöön."}]}, {"lid": "startti-02", "tasks": [{"type": "classify", "title": "Tunnista promptin kolme osaa", "intro": "Luokittele promptin osat niiden tehtävän mukaan. Osien järjestys voi vaihdella, kunhan tarvittavat tiedot ovat mukana.", "categories": ["Tehtävä", "Tausta", "Lopputuloksen muoto"], "items": [{"text": "Tiivistä nämä muistiinpanot", "answer": 0, "explain": "Tämä kertoo, mitä tekoälyn halutaan tekevän."}, {"text": "Lukija ei ollut mukana tapahtumassa", "answer": 1, "explain": "Tämä antaa tehtävän kannalta tarpeellisen taustan."}, {"text": "Kirjoita enintään viisi luetelmakohtaa", "answer": 2, "explain": "Tämä määrittelee vastauksen rakenteen ja pituuden."}, {"text": "Älä lisää aineistosta puuttuvia vastuuhenkilöitä", "answer": 1, "explain": "Tämä on aineistoon liittyvä raja ja osa taustaa."}, {"text": "Erota päätökset avoimista kysymyksistä", "answer": 2, "explain": "Tämä määrittelee lopputuloksen rakenteen."}], "summary": "Tehtävä, tausta ja lopputuloksen muoto auttavat kirjoittamaan käyttökelpoisen promptin. Niiden ei tarvitse olla yhdessä pakollisessa järjestyksessä."}, {"type": "classify", "title": "Havainto, tulkinta vai lisäys?", "intro": "Luokittele tekoälyn tiivistelmän kohdat suhteessa alkuperäiseen harjoitusaineistoon.", "categories": ["Havainto", "Perusteltu tulkinta", "Perusteeton lisäys"], "items": [{"text": "Tapahtuman teemaksi valittiin Löytämisen päivä.", "answer": 0, "explain": "Päätös löytyy aineistosta suoraan."}, {"text": "Ohjelmaan tulee kolme työpajaa.", "answer": 0, "explain": "Työpajojen määrä löytyy aineistosta suoraan."}, {"text": "Tapahtuman ohjelma kestää neljä tuntia.", "answer": 1, "explain": "Kesto voidaan päätellä kello 13:n aloituksesta ja kello 17:n lopetuksesta, kun kohta kerrotaan tulkintana."}, {"text": "Veera varaa tilan maanantaihin mennessä.", "answer": 2, "explain": "Aineistossa ei nimetä Veeraa eikä maanantain määräaikaa."}, {"text": "Sateen varapaikka on vielä avoin.", "answer": 0, "explain": "Varapaikka mainitaan aineistossa avoimena kysymyksenä."}, {"text": "Tapahtumaan odotetaan tarkalleen 240 osallistujaa.", "answer": 2, "explain": "Osallistujamäärä on aineistossa vielä avoin."}], "summary": "Vertaa tulosta alkuperäiseen aineistoon. Erota suora havainto, aineiston tukema perusteltu tulkinta ja perusteeton lisäys."}, {"type": "reflect", "title": "Oma tarkistuslista", "prompt": "Kirjoita omin sanoin, mitä tarkistat seuraavan kerran ennen tekoälyvastauksen käyttöä.", "min_chars": 60, "expert": "Hyvä tarkistuslista kattaa ainakin aineiston turvallisuuden, pyynnön ehtojen toteutumisen, tärkeiden väitteiden lähteet ja sen, kuka vastaa lopullisesta käytöstä.", "checklist": ["Mainitsin aineiston turvallisuuden tai käyttöluvan", "Mainitsin vastauksen vertaamisen pyyntöön tai alkuperäiseen aineistoon", "Mainitsin tärkeiden väitteiden lähdetarkistuksen", "Mainitsin ihmisen vastuun"]}]}]};</script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

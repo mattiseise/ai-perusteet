@@ -32,6 +32,11 @@ def build_pages():
     # Etusivu (valintasivu + hash-redirect)
     written.append(_write('index.html', sivut.build_index_page()))
 
+    # AI-startti: 27 oppitunnista erillinen kahden tunnin sisääntulo.
+    written.append(_write('startti/index.html', sivut.build_startti_page('verkko')))
+    written.append(_write('luokka/startti/index.html', sivut.build_startti_page('luokka')))
+    written.append(_write('opettaja/startti/index.html', sivut.build_startti_teacher_page()))
+
     # Kurssi-näkymä: yleiskuva + moduulit + tunnit + lopputyöt
     written.append(_write('kurssi/index.html', sivut.build_kurssi_overview()))
     for osp in N.OSP_BLOCKS:
@@ -143,8 +148,15 @@ def build_llms():
         '(CC BY-SA 4.0) -lisenssillä: saat käyttää, jakaa ja muokata materiaalia myös '
         'kaupallisesti, kunhan mainitset tekijän ja jaat johdannaiset samalla lisenssillä.',
         '',
-        '## Kolme näkymää samaan sisältöön',
+        '## Sisällöt ja näkymät',
         '',
+        f'- [AI-startti]({D}/startti/) (`/startti/`) — erillinen noin kahden tunnin '
+        'perehdytys aivan uudelle tekoälyn käyttäjälle: peruskäsitteet, työkalutyypit, '
+        'turvallinen kokeilu, promptiperiaate ja vastauksen arviointi.',
+        f'- [AI-startin osallistujaversio]({D}/luokka/startti/) (`/luokka/startti/`) — '
+        'yhteinen teoria, luokkatehtävät, harjoitukset ja diat.',
+        f'- [AI-startin ohjaajan paketti]({D}/opettaja/startti/) (`/opettaja/startti/`) — '
+        'valmis 120 minuutin suunnitelma, ohjatut tehtävät ja diat.',
         f'- [Verkkokurssi]({D}/kurssi/) (`/kurssi/`) — itsenäinen opiskelu omaan tahtiin: '
         'teoria, itsetarkistuvat harjoitukset, sanasto, diat ja lopputyön askeleet '
         '(lopputyön osatuotostehtävät verkko-opiskelijalle kehystettyinä).',
@@ -183,6 +195,13 @@ def build_redirects():
     _write('_redirects', '# Hash-redirectit hoidetaan client-side etusivulla.\n')
 
 
+def build_downloads():
+    """Kopioi turvallinen AI-startin aineisto julkiseen lataamoon."""
+    source = os.path.join(ROOT, 'sisalto', 'startti', 'harjoitusaineisto.txt')
+    with open(source, encoding='utf-8') as f:
+        _write('downloads/ai-startti-harjoitusaineisto.txt', f.read())
+
+
 if __name__ == '__main__':
     print('Kirjoitetaan assetit (site.js, practice.js)...')
     assets.write_assets(ROOT)
@@ -198,6 +217,7 @@ if __name__ == '__main__':
     build_robots()
     build_llms()
     build_redirects()
+    build_downloads()
 
     total_kb = sum(os.path.getsize(os.path.join(ROOT, p)) for p in pages) // 1024
     largest = max(pages, key=lambda p: os.path.getsize(os.path.join(ROOT, p)))

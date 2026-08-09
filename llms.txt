@@ -6,8 +6,11 @@ Avoin verkkokurssi on mitoitettu kolmen osaamispisteen laajuiseksi. Osaamispiste
 
 Kurssin sisältö on vapaasti käytettävissä Creative Commons Nimeä-JaaSamoin 4.0 (CC BY-SA 4.0) -lisenssillä: saat käyttää, jakaa ja muokata materiaalia myös kaupallisesti, kunhan mainitset tekijän ja jaat johdannaiset samalla lisenssillä.
 
-## Kolme näkymää samaan sisältöön
+## Sisällöt ja näkymät
 
+- [AI-startti](https://aiperusteet.fi/startti/) (`/startti/`) — erillinen noin kahden tunnin perehdytys aivan uudelle tekoälyn käyttäjälle: peruskäsitteet, työkalutyypit, turvallinen kokeilu, promptiperiaate ja vastauksen arviointi.
+- [AI-startin osallistujaversio](https://aiperusteet.fi/luokka/startti/) (`/luokka/startti/`) — yhteinen teoria, luokkatehtävät, harjoitukset ja diat.
+- [AI-startin ohjaajan paketti](https://aiperusteet.fi/opettaja/startti/) (`/opettaja/startti/`) — valmis 120 minuutin suunnitelma, ohjatut tehtävät ja diat.
 - [Verkkokurssi](https://aiperusteet.fi/kurssi/) (`/kurssi/`) — itsenäinen opiskelu omaan tahtiin: teoria, itsetarkistuvat harjoitukset, sanasto, diat ja lopputyön askeleet (lopputyön osatuotostehtävät verkko-opiskelijalle kehystettyinä).
 - [Luokkaversio](https://aiperusteet.fi/luokka/) (`/luokka/`) — oppituntien opiskelijamateriaali: teoria, luokkatehtävät, harjoittele, sanasto ja diat.
 - [Opettajan opas](https://aiperusteet.fi/opettaja/) (`/opettaja/`) — kurssiopas, tuntisuunnitelmat, opettajavetoiset tehtävät ja arviointi.

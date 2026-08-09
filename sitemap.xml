@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aiperusteet.fi/</loc></url>
+  <url><loc>https://aiperusteet.fi/startti/</loc></url>
+  <url><loc>https://aiperusteet.fi/opettaja/startti/</loc></url>
   <url><loc>https://aiperusteet.fi/kurssi/</loc></url>
   <url><loc>https://aiperusteet.fi/kurssi/teoria/</loc></url>
   <url><loc>https://aiperusteet.fi/kurssi/teoria/lopputyo/</loc></url>
