@@ -207,6 +207,7 @@ function twMatch(body,task,api){
 }
 function twScenario(body,task,api){
   const card=twEl('div','tw-card'),opts=twEl('div','tw-opts tw-vert'),fb=twEl('div','tw-fb');
+  let choiceScore=0;
   body.append(card,opts,fb);
   function go(idn){
     const n=task.nodes[idn];if(!n)return;
@@ -216,13 +217,14 @@ function twScenario(body,task,api){
       const rb=twEl('button','tw-next','Aloita alusta');
       rb.onclick=function(){renderTaskRestart()};
       opts.appendChild(rb);
-      api.done(n.score!=null?n.score:1,task.max!=null?task.max:1);
+      api.done(task.score_choices?choiceScore:(n.score!=null?n.score:1),task.max!=null?task.max:1);
       return;
     }
     (n.choices||[]).forEach(function(c){
       const b=twEl('button','tw-opt',c.label);
       b.onclick=function(){
         api.mark();
+        if(task.score_choices)choiceScore+=c.score||0;
         opts.querySelectorAll('button').forEach(function(x){x.disabled=true});
         b.classList.add('sel');
         if(c.feedback){
@@ -237,7 +239,7 @@ function twScenario(body,task,api){
       opts.appendChild(b);
     });
   }
-  function renderTaskRestart(){go(task.start)}
+  function renderTaskRestart(){choiceScore=0;go(task.start)}
   go(task.start);
 }
 function twSpot(body,task,api){

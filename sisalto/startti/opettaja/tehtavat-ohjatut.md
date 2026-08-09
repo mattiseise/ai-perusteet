@@ -1,49 +1,48 @@
-## Ohjattu tehtävä 1 — Käsitekortit
+## Ohjattu tehtävä 1 — Kokeile ennen teoriaa
 
-**Tavoite:** erottaa kuusi käsitettä toisistaan.
+**Tavoite:** saada turvallinen ensimmäinen onnistuminen ja huomata tarkistamisen tarve.
+
+**Kesto:** 12 minuuttia.
+
+Näytä turvallisuusraja ja valmis ruokalistaprompti. Osallistujat lähettävät pyynnön tai lukevat valmiin vastauksen. He nimeävät toteutuneen ehdon, rikkoutuneen ehdon ja yhden korjauspyynnön.
+
+**Purku:** kokoa näkyviin ketju: oma pyyntö → chatbot → kielimallin vastaus → ihmisen arviointi.
+
+## Ohjattu tehtävä 2 — Tarve ratkaisee työkalun
+
+**Tavoite:** valita työkalutyyppi tehtävän perusteella.
+
+**Kesto:** 8 minuuttia.
+
+Anna ryhmille tarpeet ennen työkalukartan näyttämistä: raportin tiivistys, ajankohtaisen lähteen etsiminen, kuvitusluonnos, kuvasta poimittava taulukko ja koodivirheen selitys. Ryhmät valitsevat työkalutyypin ja perustelevat yhden vaikean valinnan.
+
+**Purku:** näytä koko kartta vasta valintojen jälkeen. Nosta esiin aineiston turvallisuus ja tuloksen tarkistettavuus.
+
+## Ohjattu tehtävä 3 — Säilyikö merkitys?
+
+**Tavoite:** havaita sujuvaan tekstiin piiloutuva merkitysmuutos.
 
 **Kesto:** 10 minuuttia.
 
-Jaa ryhmille käsitteet ja kuvaukset erillisillä korteilla tai näytä ne dioilta sekoitetussa järjestyksessä. Pyydä ryhmiä muodostamaan parit ja perustelemaan yksi vaikea valinta.
+Näytä alkuperäinen ja muokattu kokeiluteksti. Osallistujat etsivät kaksi muutosta: “osa” muuttui kaikkia osallistujia koskevaksi väitteeksi ja “onnistunut” lisättiin ilman perustetta.
 
-**Tarkistus:** nosta esiin, ettei käsitekartta ole yksi suora hierarkia. Chatbot on käyttöliittymä, kielimalli on malli ja agentti on tämän kurssin rajauksessa kielimallin ja agentin ohjauskehyksen muodostama järjestelmä.
+**Purku:** pyydä korjaus, joka säilyttää selkeyden mutta palauttaa alkuperäiset väitteet.
 
-## Ohjattu tehtävä 2 — Turvallinen ensimmäinen pyyntö
+## Ohjattu tehtävä 4 — Tiedosto tai tiimipalaveri
 
-**Tavoite:** kokeilla chat-pohjaista tekoälyä ilman arkaluonteista aineistoa.
+**Tavoite:** verrata vastausta aineistoon tai ennalta annettuihin ehtoihin.
 
-**Kesto:** 15 minuuttia.
+**Kesto:** 12 minuuttia ydintyötä + 3 minuuttia puskuria.
 
-Näytä valmis ruokalistaprompti. Osallistujat lähettävät sen palveluun tai lukevat valmiin esimerkkivastauksen. Pyydä lisäämään yksi täsmennys ja vertaamaan tulosta alkuperäisiin ehtoihin.
+Anna pareille valinta:
 
-**Purku:** kysy, mikä ehto toteutui, mikä rikkoutui ja vaatiiko jokin väite ulkoisen lähteen.
+- **Tiedosto:** luokittele väitteet ensin “löytyy aineistosta”, “voidaan päätellä aineistosta” ja “tekoäly lisäsi itse”. Liitä sen jälkeen mukaan termit havainto, perusteltu tulkinta ja perusteeton lisäys.
+- **Tiimipalaveri:** tarkista 45 minuutin aikataulusta vähintään 15 minuutin keskustelu, täsmälleen 5 minuutin tauko ja viimeiset 10 minuuttia päätöksille. Esimerkki rikkoo keskustelua ja taukoa koskevia ehtoja mutta täyttää kaksi muuta ehtoa.
 
-## Ohjattu tehtävä 3 — Havainto, perusteltu tulkinta vai perusteeton lisäys
+Nopeasti etenevä pari tekee molemmat.
 
-**Tavoite:** verrata tekoälyn tiivistelmää alkuperäiseen turvalliseen aineistoon ja erottaa kolme erilaista väitetyyppiä.
+## Soveltava lopetus
 
-**Kesto:** 13 minuuttia.
+Käy ryhmän kanssa kolme tilannetta: asiakkaan henkilötietoja sisältävä asiakirja julkisessa palvelussa, keksityiltä vaikuttavat tutkimusviitteet ja budjetin ylittävä vaihtoehto. Jokaisessa osallistuja nimeää turvallisen seuraavan askeleen ja perustelee päätöksen.
 
-Jaa AI-startin harjoitusaineisto. Osallistujat pyytävät sovitut asiat, avoimet kysymykset ja seuraavat tehtävät omiin ryhmiinsä. Jos tiedostoa ei voi lisätä palveluun, käytä valmista keksittyä tiivistelmää. Pyydä luokittelemaan jokainen kohta havainnoksi, perustelluksi tulkinnaksi tai perusteettomaksi lisäykseksi.
-
-**Purku:** teema, työpajojen määrä ja avoimet kysymykset ovat havaintoja. Neljän tunnin kesto on perusteltu tulkinta kello 13:n aloituksesta ja kello 17:n lopetuksesta. Vastuuhenkilöt ja määräajat ovat perusteettomia lisäyksiä, koska niitä ei ole lähdeaineistossa.
-
-## Ohjattu tehtävä 4 — Korjaa kriteerillä
-
-**Tavoite:** käyttää tekoälyä iteratiivisesti ja arvioida tulosta ennalta sovituilla kriteereillä.
-
-**Kesto:** 11 minuuttia.
-
-Anna 45 minuutin perehdytyksen suunnitteluprompti. Pyydä pareja laskemaan aikataulun minuutit, tarkistamaan harjoitteluun varattu aika ja arvioimaan loppukysymykset. Pari valitsee yhden puutteen ja pyytää korjauksen niin, että toimivat osat säilyvät.
-
-**Purku:** pyydä näyttöä muutoksesta. “Vastaus parani” ei riitä; osallistujan pitää nimetä kriteeri, jonka korjattu vastaus täyttää aiempaa paremmin.
-
-## Lopetuskysymykset
-
-Pyydä jokaista vastaamaan lyhyesti:
-
-1. Mitä et syötä tekoälypalveluun?
-2. Mistä tunnistat väitteen, joka pitää tarkistaa?
-3. Kuka päättää, käytetäänkö tekoälyn tulosta?
-
-Vastaus saa olla keskeneräinen. Nosta tarvittaessa esiin turvallisen aineiston raja, alkuperäislähteiden merkitys ja ihmisen vastuu.
+Päätä viiden vaiheen malliin: **tehtävä → tarkastele → vertaa → korjaa → päätä**.

@@ -302,6 +302,73 @@ function initDemoCtrls(){
   })(figs[i]);}
 }
 
+// ---- AI-startin käyttäjän ohjaamat havainnollistukset ----
+// Ei ajastuksia eikä automaattista liikettä: jokainen muutos käynnistyy napista.
+function initStarttiVisuals(){
+  document.querySelectorAll('[data-startti-viz="steps"]').forEach(function(viz){
+    var steps=Array.prototype.slice.call(viz.querySelectorAll('[data-viz-step]'));
+    var next=viz.querySelector('[data-viz-next]'),reset=viz.querySelector('[data-viz-reset]');
+    var status=viz.querySelector('[data-viz-status]'),index=0;
+    function show(i){
+      index=i;
+      steps.forEach(function(step,si){
+        step.classList.toggle('is-current',si===index);
+        step.classList.toggle('is-done',si<index);
+      });
+      if(next){next.disabled=index>=steps.length-1;next.textContent=index>=steps.length-1?'Ketju valmis':'Seuraava vaihe';}
+      if(status&&steps[index]){
+        var title=steps[index].querySelector('strong');
+        status.textContent='Vaihe '+(index+1)+' / '+steps.length+': '+(title?title.textContent:'');
+      }
+    }
+    if(next)next.addEventListener('click',function(){if(index<steps.length-1)show(index+1);});
+    if(reset)reset.addEventListener('click',function(){show(0);if(next)next.focus();});
+    show(0);
+  });
+
+  document.querySelectorAll('[data-startti-viz="conditions"]').forEach(function(viz){
+    var button=viz.querySelector('[data-viz-check]'),status=viz.querySelector('[data-viz-status]');
+    if(!button)return;
+    button.addEventListener('click',function(){
+      var checked=Array.prototype.slice.call(viz.querySelectorAll('input:checked')).map(function(input){return input.value;});
+      var correct=checked.indexOf('three')>=0&&checked.indexOf('format')>=0&&checked.indexOf('time')<0;
+      if(status){
+        status.className='startti-viz__status '+(correct?'is-ok':'is-alert');
+        status.textContent=correct
+          ?'Oikein. Kolme ruokaa ja taulukkomuoto toteutuvat, mutta 45 minuutin ruoka rikkoo aikarajan.'
+          :'Vertaa vielä jokaista kohtaa vastaukseen: 45 minuutin ruoka ei täytä 30 minuutin ehtoa.';
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-startti-viz="compare"]').forEach(function(viz){
+    var buttons=viz.querySelectorAll('[data-viz-view]'),panels=viz.querySelectorAll('[data-viz-panel]');
+    var status=viz.querySelector('[data-viz-status]');
+    buttons.forEach(function(button){button.addEventListener('click',function(){
+      var view=button.getAttribute('data-viz-view');
+      buttons.forEach(function(other){var active=other===button;other.classList.toggle('is-active',active);other.setAttribute('aria-pressed',active?'true':'false');});
+      panels.forEach(function(panel){panel.hidden=panel.getAttribute('data-viz-panel')!==view;});
+      if(status)status.textContent=view==='original'?'Näytetään alkuperäinen teksti.':(view==='edited'?'Näytetään muokattu teksti.':'Näytetään kaksi merkitysmuutosta.');
+    });});
+  });
+
+  document.querySelectorAll('[data-startti-viz="evidence"]').forEach(function(viz){
+    var buttons=viz.querySelectorAll('[data-viz-claim]'),result=viz.querySelector('[data-viz-result]');
+    var status=viz.querySelector('[data-viz-status]');
+    var answers={
+      direct:['Löytyy aineistosta','Havainto: alkamisaika lukee aineistossa suoraan.'],
+      infer:['Voidaan päätellä aineistosta','Perusteltu tulkinta: kello 13:n ja 17:n väli on neljä tuntia.'],
+      added:['Tekoäly lisäsi itse','Perusteeton lisäys: aineistossa ei nimetä Veeraa tai muutakaan vastuuhenkilöä.']
+    };
+    buttons.forEach(function(button){button.addEventListener('click',function(){
+      var answer=answers[button.getAttribute('data-viz-claim')];if(!answer||!result)return;
+      buttons.forEach(function(other){other.classList.toggle('is-active',other===button);other.setAttribute('aria-pressed',other===button?'true':'false');});
+      result.hidden=false;result.innerHTML='<strong>'+answer[0]+'</strong><span>'+answer[1]+'</span>';
+      if(status)status.textContent=answer[0]+'. '+answer[1];
+    });});
+  });
+}
+
 // ---- Init ----
 function ciInit(){
   initConsent();
@@ -325,6 +392,7 @@ function ciInit(){
   }
   if(window.CI&&window.CI.starttiTaskSets){
     initStarttiPractice(window.CI.starttiTaskSets);
+    initStarttiVisuals();
     trackEvent('startti_open',{startti_view:window.CI.view||'verkko'});
   }
   fitAiDemos();

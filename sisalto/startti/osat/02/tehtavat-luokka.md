@@ -1,59 +1,29 @@
 ## Tehtävä 1 — Kolmiosainen prompti
 
-Valitkaa pareittain turvallinen arkinen tehtävä. Kirjoittakaa sitä varten prompti, jossa näkyvät:
+Valitkaa pareittain turvallinen arkinen tehtävä. Kirjoittakaa prompti, jossa näkyvät:
 
 1. mitä haluatte tekoälyn tekevän
 2. mikä tausta ja mitkä rajat sen pitää tietää
 3. millaisessa muodossa haluatte lopputuloksen olevan.
 
-Vaihtakaa promptit toisen parin kanssa. Toinen pari alleviivaa tehtävän, taustan ja lopputuloksen muodon eri tavoin. Jos jokin osa puuttuu, täydentäkää promptia yhdessä.
+Vaihtakaa promptit toisen parin kanssa. Toinen pari nimeää kolme osaa ja ehdottaa yhden täsmennyksen.
 
-## Tehtävä 2 — Neljän kokeilun kierros
+## Tehtävä 2 — Kysy ja täsmennä
 
-Muodostakaa 3–4 hengen ryhmät. Tehkää neljä lyhyttä kokeilua käytössä olevalla palvelulla tai ohjaajan antamilla esimerkkivastauksilla:
+Kysykää asia, jonka tunnette. Lukekaa vastaus ja pyytäkää selittämään sama ilman erikoistermejä sekä lisäämään yksi esimerkki. Kirjatkaa, mikä parani ja mikä pitää edelleen tarkistaa.
 
-1. kysykää ja täsmentäkää
-2. muokatkaa turvallista tekstiä merkitystä muuttamatta
-3. käsitelkää AI-startin harjoitustiedostoa
-4. arvioikaa monivaiheinen tulos kolmen kriteerin avulla ja pyytäkää yksi korjaus.
+## Tehtävä 3 — Säilyikö merkitys?
 
-Kirjatkaa jokaisesta kokeilusta yksi hyödyllinen havainto ja yksi tarkistettava asia.
+Verratkaa materiaalin alkuperäistä ja muokattua kokeilutekstiä. Ympyröikää sanat, jotka muuttavat väitteen merkitystä. Muotoilkaa korjauspyyntö, joka palauttaa alkuperäiset väitteet mutta säilyttää tekstin selkeyden.
 
-Tiedostokokeilussa luokitelkaa tiivistelmän kohdat kolmeen ryhmään:
+## Tehtävä 4 — Valitkaa tiedosto tai tiimipalaveri
 
-- **havainto** löytyy suoraan aineistosta
-- **perusteltu tulkinta** seuraa aineiston tiedoista ja on merkitty tulkinnaksi
-- **perusteeton lisäys** ei löydy aineistosta eikä seuraa sen tiedoista.
+**Tiedostovaihtoehto:** verratkaa turvallisen harjoitusaineiston tiivistelmää alkuperäiseen. Käyttäkää ensin luokkia **löytyy aineistosta**, **voidaan päätellä aineistosta** ja **tekoäly lisäsi itse**. Liittäkää vasta sitten rinnalle termit havainto, perusteltu tulkinta ja perusteeton lisäys.
 
-### Kirjautumaton vaihtoehto kokeiluun 4
+**Tiimipalaverivaihtoehto:** arvioikaa 45 minuutin aikataulu. Tarkistakaa vähintään 15 minuutin keskustelu, täsmälleen 5 minuutin tauko ja viimeiset 10 minuuttia päätösten kirjaamiseen. Materiaalin esimerkki rikkoo kahta ehtoa. Nimetkää ne ja pyytäkää rajattu korjaus.
 
-Arvioikaa teoriaosuuden keksittyä 45 minuutin suunnitelmaa kolmella kriteerillä: kokonaisaika, harjoitteluun varattu aika ja loppukysymysten osuvuus. Verratkaa sen jälkeen tähän korjattuun esimerkkivastaukseen:
+Nopeasti etenevä pari voi tehdä molemmat vaihtoehdot.
 
-| Vaihe | Aika |
-|---|---:|
-| Aiheen ja tavoitteen esittely | 8 min |
-| Kolme turvallisuussääntöä | 12 min |
-| Harjoittelu pareittain | 15 min |
-| Yhteinen purku | 7 min |
-| Osaamisen tarkistus | 3 min |
+## Lopetus — käyttöpäätös
 
-Korjatun version loppukysymykset:
-
-1. Mitkä kolme asiaa tarkistat ennen kuin käytät tekoälyn vastausta?
-2. Harjoitustiedoston tiivistelmä nimeää vastuuhenkilön, jota lähteessä ei ole. Miten luokittelet kohdan ja mitä teet sille?
-
-Arviointipolku on valmis, kun ryhmä osoittaa, että ajat summautuvat 45 minuuttiin, harjoittelua on 15 minuuttia ja kysymykset mittaavat turvallisen käytön osaamista kokemuksen sijasta.
-
-## Tehtävä 3 — Käyttöpäätös
-
-Valitkaa yksi saamanne vastaus. Tehkää siitä päätös:
-
-- **käytä**, jos se täyttää kriteerit ja tarvittavat tiedot on tarkistettu
-- **korjaa**, jos tavoite on saavutettavissa täsmennyksellä
-- **hylkää**, jos aineisto, riski tai virhe tekee käytöstä sopimatonta.
-
-Perustelkaa päätös yhdellä havainnolla vastauksesta ja yhdellä turvallisuuteen tai luotettavuuteen liittyvällä perusteella.
-
-## Lopetus — kolme muistettavaa
-
-Muotoilkaa yhdessä luokan oma yhden virkkeen muistilause, joka sisältää nämä kolme asiaa: arkaluonteista tietoa ei syötetä, tekoäly voi keksiä ja ihminen vastaa lopputuloksesta.
+Valitkaa yksi saamanne vastaus ja päättäkää: **käytä**, **korjaa** vai **hylkää**. Perustelkaa päätös pyynnön ehdolla, lähteellä tai aineiston turvallisuudella.

@@ -1,32 +1,31 @@
-## Tehtävä 1 — Käsitteet omin sanoin
+## Tehtävä 1 — Ensimmäinen turvallinen kokeilu
 
-Työskennelkää 2–3 hengen ryhmässä. Jakakaa kuusi käsitettä ryhmän kesken. Jokainen selittää yhden käsitteen ilman määritelmän lukemista. Muut täydentävät vastausta lisäämällä siihen:
+Tehkää tämä ennen käsitteiden opiskelua. Muotoilkaa pareittain yksi turvallinen pyyntö tai käyttäkää ruokalistaesimerkkiä. Älkää käyttäkö henkilötietoja tai luottamuksellista aineistoa.
 
-- yhden esimerkin
-- yhden asian, johon käsite helposti sekoitetaan
-- yhden kysymyksen, joka jäi avoimeksi.
+Kirjatkaa vastauksesta:
 
-Kootkaa lopuksi yhdelle paperille tai yhteiseen tiedostoon käsitteiden väliset suhteet. Älkää piirtäkö niitä väkisin yhdeksi suoraksi ketjuksi: chatbot on käyttöliittymä, kielimalli on malli ja agentti on tässä materiaalissa rajattu kielimallin ja agentin ohjauskehyksen muodostamaksi järjestelmäksi.
+- yksi toteutunut ehto
+- yksi puute tai rikkoutunut ehto
+- yksi täsmennys, jolla vastausta voisi korjata.
 
-## Tehtävä 2 — Työkalutyyppi ratkaisee
+## Tehtävä 2 — Mitä juuri tapahtui?
 
-Ohjaaja antaa ryhmälle kuusi tarvetta. Valitkaa kuhunkin sopivin työkalutyyppi ja perustelkaa valinta yhdellä lauseella.
+Nimetkää kokeilusta neljä kohtaa: oma pyyntö, chatbot käyttöliittymänä, kielimallin muodostama vastaus ja ihmisen tekemä arviointi. Selittäkää sitten omin sanoin, mitä tekoäly, generatiivinen tekoäly, kielimalli ja chatbot tarkoittavat.
 
-1. Pitkästä julkisesta raportista tarvitaan pääkohdat.
-2. Ideasta tarvitaan kuvitusluonnos.
-3. Ajankohtaiselle väitteelle tarvitaan alkuperäislähde.
-4. Ohjelmakoodin virheestä tarvitaan selitys.
-5. Kuvasta pitää poimia näkyvä taulukko.
-6. Rajattu tehtävä pitää tehdä useassa työvaiheessa.
+Koneoppiminen ja agentit kuuluvat jatkoon, eivät tämän tehtävän muistettaviin käsitteisiin.
 
-Vertailkaa vastauksia. Useampi työkalutyyppi voi olla mahdollinen, mutta tietosuoja ja tuloksen tarkistettavuus voivat muuttaa valintaa.
+## Tehtävä 3 — Tarve ennen työkalukarttaa
 
-## Tehtävä 3 — Ensimmäinen turvallinen kokeilu
+Valitkaa kuhunkin tarpeeseen sopivin työkalutyyppi ennen kuin katsotte koko karttaa:
 
-Muotoilkaa ryhmässä yksi pyyntö, joka ei sisällä henkilötietoja tai luottamuksellista aineistoa. Lähettäkää se käytössä olevaan chat-pohjaiseen palveluun tai arvioikaa ohjaajan näyttämä esimerkkivastaus.
+1. julkisesta raportista tarvitaan pääkohdat
+2. ideasta tarvitaan kuvitusluonnos
+3. ajankohtaiselle väitteelle tarvitaan alkuperäislähde
+4. ohjelmakoodin virheestä tarvitaan selitys
+5. turvallisesta kuvasta pitää poimia näkyvä taulukko.
 
-Kirjatkaa kolme havaintoa:
+Vertailkaa valintoja työkalukarttaan. Useampi ratkaisu voi olla mahdollinen, mutta aineiston turvallisuus ja tuloksen tarkistettavuus voivat muuttaa valintaa.
 
-- mikä vastauksessa auttoi
-- mikä kohta jäi epäselväksi tai rikkoi ehtoa
-- mikä väite pitäisi tarkistaa ennen käyttöä.
+## Tehtävä 4 — Ehtotarkistus
+
+Arvioikaa ruokalistavastaus. Merkitkää, onko vastauksessa kolme ruokaa, valmistuuko jokainen niistä enintään 30 minuutissa ja onko tulos taulukkomuodossa. Muotoilkaa lopuksi yksi korjauspyyntö, joka säilyttää toimivat osat.

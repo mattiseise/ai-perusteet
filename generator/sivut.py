@@ -748,7 +748,7 @@ def build_index_page():
         '<a class="startti-home-card" href="/startti/">'
         '<span class="startti-home-card__eyebrow">Suositeltu aloitus aivan uudelle käyttäjälle</span>'
         '<span class="startti-home-card__title">AI-startti</span>'
-        '<span class="startti-home-card__desc">Tekoäly haltuun kahdessa tunnissa — kuusi käsitettä, '
+        '<span class="startti-home-card__desc">Tekoäly haltuun kahdessa tunnissa — neljä ydinkäsitettä, '
         'neljä turvallista kokeilua ja yksi toimiva promptiperiaate.</span>'
         '<span class="startti-home-card__cta">Aloita AI-startti →</span></a>'
         '<div class="course-path-label"><span>Seuraava taso</span>'
@@ -818,7 +818,7 @@ def _startti_course_bridge(label='Haluatko jatkaa perusteellisemmin?', href='/st
         '<aside class="startti-inline-cta">'
         '<div><span class="startti-inline-cta__eyebrow">Uusi tekoälyn käyttäjä?</span>'
         '<strong>AI-startti — tekoäly haltuun kahdessa tunnissa</strong>'
-        f'<span>{escape(label)} Aloita turvallisista kokeiluista ja kuudesta peruskäsitteestä.</span></div>'
+        f'<span>{escape(label)} Aloita turvallisesta kokeilusta ja neljästä ydinkäsitteestä.</span></div>'
         f'<a class="btn btn-primary" href="{escape(href)}">{escape(cta)}</a>'
         '</aside>'
     )

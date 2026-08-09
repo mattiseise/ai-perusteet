@@ -1,91 +1,81 @@
 ## AI-startin tavoite ja rajaus
 
-AI-startti on valmis 120 minuutin perehdytys ihmiselle, jolle tekoäly on vielä vieras. Tavoitteena ei ole käsitellä tekniikkaa perusteellisesti, vertailla tuotteita tai opettaa promptikaavoja. Osallistuja saa turvallisen ensimmäisen kokemuksen ja sanaston, jonka varassa hän voi jatkaa AI · Perusteet -kurssille.
+AI-startti on valmis 120 minuutin perehdytys ihmiselle, jolle tekoäly on vielä vieras. Ydinpolku on mitoitettu 100 minuuttiin. Sen ympärillä on yhteensä 20 minuuttia hajautettua puskuria kysymyksille, kirjautumiselle, hitaammalle etenemiselle ja yhteiselle purulle.
 
 Kahden tunnin jälkeen osallistuja osaa:
 
-- selittää omin sanoin tekoälyn, koneoppimisen, generatiivisen tekoälyn, kielimallin, chatbotin ja agentin erot
-- tunnistaa kuusi tavallista työkalutyyppiä
-- käyttää yhtä chat-pohjaista palvelua turvalliseen tehtävään
+- tehdä turvallisen ensimmäisen kokeilun ennen teoriaan syventymistä
+- selittää omin sanoin, mitä tekoäly, generatiivinen tekoäly, kielimalli ja chatbot tarkoittavat
+- valita tavalliseen tarpeeseen sopivan työkalutyypin
 - muodostaa promptin tehtävästä, taustasta ja lopputuloksen muodosta
-- käsitellä turvallista kuvaa tai tiedostoa
-- jatkaa keskustelua ja korjata ensimmäistä vastausta
-- erottaa aineistosta havainnon, perustellun tulkinnan ja perusteettoman lisäyksen
+- verrata vastausta ehtoihin tai alkuperäiseen aineistoon
+- jatkaa keskustelua ja pyytää rajatun korjauksen
 - nimetä tietosuojan, epäluotettavuuden ja ihmisen vastuun perusrajat.
+
+Koneoppiminen ja agentti mainitaan vain vapaaehtoisena jatkona. Tässä materiaalissa agentti rajataan kielimallista ja sitä ohjaavasta **agentin ohjauskehyksestä (harness)** muodostuvaksi järjestelmäksi. Rajaus ei ole yleispätevä agentin määritelmä.
 
 ## Ennen toteutusta
 
 Varmista etukäteen:
 
-- mitä tekoälypalvelua tilassa voidaan käyttää ja edellyttääkö se käyttäjätiliä
+- mitä tekoälypalvelua voidaan käyttää ja edellyttääkö se käyttäjätiliä
 - saavatko osallistujat lisätä tiedoston palveluun
 - että osallistujalinkki `/luokka/startti/` ja harjoitusaineiston lataus toimivat
-- että jokaisella on vaihtoehtoinen tapa osallistua ilman kirjautumista.
+- että jokaisella on vaihtoehto osallistua ilman kirjautumista.
 
-Älä pyydä osallistujia käyttämään oikeita henkilötietoja, työasiakirjoja tai muuta luottamuksellista aineistoa. Näytä turvallisuusraja ennen ensimmäistä kokeilua ja uudelleen ennen tiedostotehtävää.
+Älä pyydä oikeita henkilötietoja, työasiakirjoja tai luottamuksellista aineistoa. Näytä turvallisuusraja ennen palvelun avaamista ja uudelleen ennen tiedostovaihtoehtoa.
 
-## 120 minuutin toteutus ja eriyttäminen
+## 120 minuutin toteutus: 100 min ydintä + 20 min puskuria
 
-### Osa 1 — Mikä ihmeen tekoäly? 60 min
-
-| Aika | Työskentely | Ohjaajan tehtävä |
+| Aika | Ydinpolku | Hajautettu puskuri |
 |---:|---|---|
-| 0–5 min | Tavoite ja turvallinen aloitus | Kerro tietosuoja- ja aineistoraja ennen palvelun avaamista. |
-| 5–20 min | Kuusi peruskäsitettä | Käytä käsitekarttaa ja havainnollista jokaista käsitettä esimerkillä. |
-| 20–30 min | Kuusi työkalutyyppiä | Korosta tehtävätyyppiä tuotenimen sijaan. |
-| 30–50 min | Ensimmäinen turvallinen kokeilu | Ohjaa yksi pyyntö, yksi täsmennys ja vastauksen vertailu ehtoihin. |
-| 50–60 min | Arviointi ja yhteenveto | Kokoa, mikä auttoi, mikä jäi epäselväksi ja mikä pitää tarkistaa. |
+| 0–8 min | Tavoite ja turvallisuusraja | — |
+| 8–20 min | Ensimmäinen turvallinen kokeilu | — |
+| 20–35 min | Kokemuksen selitys neljällä käsitteellä, 10 min | 5 min käsitteiden sanoittamiseen |
+| 35–45 min | Tarve ennen työkalutyyppiä, 8 min | 2 min vertailuun |
+| 45–60 min | Vastauksen arviointi ja ehtotarkistin, 12 min | 3 min yhteiseen purkuun |
+| 60–70 min | Kolmiosainen prompti, 8 min | 2 min kirjoittamiseen |
+| 70–82 min | Kysy, arvioi ja täsmennä, 10 min | 2 min palvelun käyttöön |
+| 82–95 min | Tekstin muokkaus ja merkitysvertailu, 11 min | 2 min keskusteluun |
+| 95–110 min | Tiedosto tai tiimipalaveri, 13 min | 2 min vaihtoehdon viimeistelyyn |
+| 110–120 min | Viiden vaiheen malli, kolme muistettavaa ja soveltava lopputesti, 8 min | 2 min jatkopolkuun |
 
-Pidä 5 minuutin tauko osien välissä, jos käytettävissä on 125 minuuttia. Jos aikaa on tasan 120 minuuttia, siirtymä tehdään ensimmäisen osan lopetuksen yhteydessä.
+Ydinpolkua on 50 minuuttia kummassakin osassa. Puskuria on 10 minuuttia kummassakin osassa. Puskuri ei ole erillinen tauko, vaan se käytetään siellä, missä ryhmä sitä tarvitsee.
 
-### Osa 2 — Näin käytät tekoälyä järkevästi 60 min
+## Eriyttäminen
 
-| Aika | Työskentely | Ohjaajan tehtävä |
-|---:|---|---|
-| 0–8 min | Kolmiosainen promptiperiaate | Mallinna tehtävä, tausta ja lopputuloksen muoto yhdellä esimerkillä. |
-| 8–18 min | Kysy ja täsmennä | Näytä, ettei ensimmäisen vastauksen tarvitse olla lopullinen. |
-| 18–30 min | Paranna tekstiä | Pyydä osallistujia vertaamaan merkitystä, ei vain tyyliä. |
-| 30–43 min | Käsittele tiedostoa | Toista turvallisuusraja. Erota havainto, perusteltu tulkinta ja perusteeton lisäys. |
-| 43–54 min | Monivaiheinen tehtävä | Arvioi tulos ennalta annetuilla kriteereillä ja pyydä korjaus. |
-| 54–60 min | Kolme muistettavaa ja jatkopolku | Nimeä tietosuoja, keksityt väitteet ja ihmisen vastuu. Linkitä 3 osp:n kurssiin. |
+**Ilman käyttäjätiliä:** käytä avattavia esimerkkivastauksia. Oppimistavoite on vastauksen arviointi, ei palveluun kirjautuminen.
 
-### Eriyttäminen
+**Nopeasti etenevä osallistuja:** tekee sekä tiedosto- että tiimipalaverivaihtoehdon ja perustelee, miten aineisto- ja ehtopohjaisen tehtävän tarkistukset eroavat toisistaan.
 
-**Ilman käyttäjätiliä:** käytä materiaalin avattavia esimerkkivastauksia. Oppimistavoite on vastauksen arviointi, ei palveluun kirjautuminen.
+**Tukea tarvitseva osallistuja:** saa valmiin promptin ja täydentää vain yhden ehdon. Tiedostotehtävässä käytetään ensin arkikielisiä luokkia ja vasta sitten muodollisia termejä.
 
-**Nopeasti etenevä osallistuja:** pyydä muuttamaan vain yhtä promptin ehtoa ja vertaamaan, mikä vastauksessa muuttui. Lopuksi hän perustelee, johtuiko muutos todella annetusta ehdosta.
-
-**Tukea tarvitseva osallistuja:** anna valmis prompti ja pyydä täydentämään vain lopputuloksen muoto. Tee tiedostotehtävä yhdessä niin, että havainnot merkitään suoraan alkuperäiseen aineistoon.
-
-Interaktiiviset Harjoittele-tehtävät ovat osallistujasivulla lisäharjoituksia. Kahden tunnin peruspolku ei edellytä niiden tekemistä tunnin aikana; niitä voi käyttää nopeasti etenevien eriyttämiseen tai antaa jälkitehtäväksi.
+Interaktiiviset Harjoittele-tehtävät sopivat lisäharjoitteluun tai jälkitehtäviksi. Ohjaaja voi käyttää soveltavaa skenaariota lopetuksessa yhteisesti.
 
 ## Arviointi ilman koetta
 
-Seuraa kolmea näyttöä:
+Seuraa neljää näyttöä:
 
-1. Osallistuja erottaa käsitteen sitä lähellä olevasta käsitteestä.
-2. Osallistuja osaa nimetä promptista tehtävän, taustan ja lopputuloksen muodon.
-3. Osallistuja luokittelee vastauksesta havainnon, perustellun tulkinnan ja perusteettoman lisäyksen sekä perustelee luokittelun aineiston avulla.
+1. Osallistuja käyttää turvallista aineistoa.
+2. Osallistuja nimeää promptista tehtävän, taustan ja lopputuloksen muodon.
+3. Osallistuja vertaa vastausta ehtoon tai alkuperäiseen aineistoon.
+4. Osallistuja perustelee, käytetäänkö, korjataanko vai hylätäänkö tulos.
 
-AI-startista ei synny osaamispisteitä eikä sivusto myönnä suoritusta. Päätöksen mahdollisesta paikallisesta osallistumismerkinnästä tekee toteuttava taho.
+AI-startista ei synny osaamispisteitä eikä sivusto myönnä suoritusta.
 
 ## Yleiset väärinkäsitykset
 
 ### “Kaikki tekoäly on chatbotteja”
 
-Palauta mieleen järjestelmän, mallin ja käyttöliittymän välinen ero. Chatbot on keskusteluun rakennettu käyttöliittymä, jonka taustalla voi olla erilaisia ratkaisuja.
+Chatbot on käyttöliittymä. Tekoäly on laaja yleisnimitys, ja kielimalli on kieltä käsittelevä malli.
 
 ### “Hyvä prompti takaa oikean vastauksen”
 
-Hyvä prompti auttaa tavoitteen toteutumisessa, mutta se ei tee mallista tietolähdettä eikä poista tarkistamisen tarvetta.
+Hyvä prompti auttaa tavoitteen toteutumisessa, mutta ei tee mallista tietolähdettä eikä poista tarkistamisen tarvetta.
 
-### “Palvelu tuntee vastuunsa, jos se osaa varoittaa”
+### “Vastaus näyttää valmiilta, joten se on valmis”
 
-Palvelun antama varoitus ei siirrä käyttöpäätöstä sille. Ihminen tai toimija, joka käyttää tulosta, vastaa käytön seurauksista.
-
-### “Agentti on vain parempi chatbot”
-
-Tässä materiaalissa agentti rajataan kielimallin ja agentin ohjauskehyksen muodostamaksi järjestelmäksi. Määritelmä ei ole yleispätevä eikä startissa käsitellä agentin rakennetta tämän pidemmälle.
+Palauta näkyviin viiden vaiheen malli: tehtävä, tarkastelu, vertailu, korjaus ja ihmisen käyttöpäätös.
 
 ## Materiaalit
 

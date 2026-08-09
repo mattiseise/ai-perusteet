@@ -27,7 +27,7 @@ startti:
   nimi: "AI-startti"
   alaotsikko: "Tekoäly haltuun kahdessa tunnissa"
   kesto: "noin 2 h"
-  kuvaus: "Maksuton ja käytännönläheinen aloitus aivan uudelle tekoälyn käyttäjälle: peruskäsitteet, työkalutyypit, turvallinen kokeilu ja vastauksen arviointi."
+  kuvaus: "Maksuton ja käytännönläheinen aloitus aivan uudelle tekoälyn käyttäjälle: turvallinen ensimmäinen kokeilu, neljä ydinkäsitettä, työkalutyypit ja vastauksen arviointi."
   reitit:
     verkko: /startti/
     luokka: /luokka/startti/

@@ -1,44 +1,45 @@
-## Tarkista käsitteet
+## Kokeile valintoja
 
 ```task
 {
-  "type": "match",
-  "title": "Yhdistä käsite ja kuvaus",
-  "intro": "Etsi jokaiselle käsitteelle sitä parhaiten vastaava kuvaus.",
-  "pairs": [
-    {"a": "Tekoäly", "b": "Yleisnimitys älykkäänä pidettyjä tehtäviä tekeville järjestelmille", "explain": "Tekoäly on laaja yleisnimitys."},
-    {"a": "Koneoppiminen", "b": "Malli oppii aineiston esimerkeistä", "explain": "Kaikkia sääntöjä ei kirjoiteta käsin."},
-    {"a": "Generatiivinen tekoäly", "b": "Tuottaa uutta sisältöä opittujen mallien pohjalta", "explain": "Sisältö voi olla esimerkiksi tekstiä, kuvaa tai ääntä."},
-    {"a": "Kielimalli", "b": "Käsittelee ja tuottaa kieltä", "explain": "Sujuva kieli ei takaa tiedon paikkansapitävyyttä."},
-    {"a": "Chatbot", "b": "Keskusteluun rakennettu käyttöliittymä", "explain": "Chatbot ei ole sama asia kuin sen taustalla oleva malli."},
-    {"a": "Agentti", "b": "Tässä rajauksessa kielimallin ja ohjauskehyksen muodostama järjestelmä", "explain": "Määritelmä on tämän kurssin rajaus, ei yleispätevä määritelmä."}
+  "type": "classify",
+  "title": "Valitse tarpeeseen sopiva työkalutyyppi",
+  "intro": "Luokittele tarve ensisijaisen työkalutyypin mukaan. Yksi palvelu voi silti sisältää useita toimintoja.",
+  "categories": ["Keskustelu ja tekstityö", "Haku ja tutkiminen", "Median tuottaminen", "Kuvien ja tiedostojen käsittely", "Koodausavustaja"],
+  "items": [
+    {"text": "Haluan muokata oman tekstini selkeämmäksi.", "answer": 0, "explain": "Tekstin muokkaus on keskustelu- ja tekstityökalun tavallinen tehtävä."},
+    {"text": "Haluan etsiä ajankohtaiselle väitteelle alkuperäislähteen.", "answer": 1, "explain": "Lähteiden etsiminen kuuluu hakuun ja tutkimiseen."},
+    {"text": "Haluan tehdä ideasta kuvitusluonnoksen.", "answer": 2, "explain": "Uuden kuvan luominen kuuluu median tuottamiseen."},
+    {"text": "Haluan poimia taulukon turvallisesta kuvasta.", "answer": 3, "explain": "Sisällön poimiminen kuvasta kuuluu kuvien ja tiedostojen käsittelyyn."},
+    {"text": "Haluan selityksen ohjelmakoodin virheeseen.", "answer": 4, "explain": "Koodausavustaja on tehtävään suunniteltu työkalutyyppi."}
   ],
-  "summary": "Käsitteet liittyvät toisiinsa, mutta eivät tarkoita samaa asiaa."
+  "summary": "Valitse työkalu tehtävän, turvallisuuden ja tarkistettavuuden perusteella — ei vain tutun tuotenimen mukaan."
 }
 ```
+
 ```task
 {
   "type": "quiz",
-  "title": "Mikä vastauksessa vaatii huomiota?",
-  "intro": "Valitse kuhunkin tilanteeseen paras toimintatapa.",
+  "title": "Tarkista turvallisuus ja ehdot",
+  "intro": "Valitse tilanteeseen paras toimintatapa.",
   "items": [
     {
-      "q": "Tekoäly antaa täsmällisen luvun ilman lähdettä. Mitä teet?",
+      "q": "Ruokalistassa yksi ruoka kestää 45 minuuttia, vaikka rajana oli 30 minuuttia. Mitä teet?",
       "options": [
-        {"text": "Tarkistan luvun alkuperäisestä ja ajantasaisesta lähteestä", "correct": true, "explain": "Täsmällinenkin luku voi olla keksitty tai vanhentunut."},
-        {"text": "Luotan lukuun, koska vastaus kuulostaa varmalta", "correct": false, "explain": "Varma tyyli ei todista väitettä oikeaksi."},
-        {"text": "Pyydän saman vastauksen pidempänä", "correct": false, "explain": "Pituus ei korvaa lähdettä."}
+        {"text": "Pyydän korjaamaan kyseisen ruoan ja säilyttämään muut ehdot", "correct": true, "explain": "Tunnistit rikkoutuneen ehdon ja pyydät rajatun korjauksen."},
+        {"text": "Käytän vastausta sellaisenaan, koska taulukko näyttää hyvältä", "correct": false, "explain": "Esitystapa ei korvaa ehtojen tarkistamista."},
+        {"text": "Pyydän saman vastauksen pidempänä", "correct": false, "explain": "Pituus ei korjaa rikkoutunutta ehtoa."}
       ]
     },
     {
-      "q": "Haluat kokeilla tekstin tiivistämistä. Mikä aineisto sopii turvalliseen ensimmäiseen kokeiluun?",
+      "q": "Mikä sopii turvalliseen ensimmäiseen tiedostokokeiluun?",
       "options": [
         {"text": "Kurssin keksitty harjoitusaineisto", "correct": true, "explain": "Harjoitusaineisto ei sisällä henkilötietoja tai luottamuksellista tietoa."},
-        {"text": "Toisen henkilön terveystiedot", "correct": false, "explain": "Arkaluonteisia henkilötietoja ei käytetä harjoitteluun."},
-        {"text": "Työpaikan salainen sopimus", "correct": false, "explain": "Luottamuksellista aineistoa ei syötetä palveluun ilman nimenomaista lupaa ja soveltuvaa ratkaisua."}
+        {"text": "Asiakkaan tunnistetietoja sisältävä asiakirja", "correct": false, "explain": "Asiakasasiakirjaa ei syötetä julkiseen palveluun."},
+        {"text": "Työpaikan salainen sopimus", "correct": false, "explain": "Luottamuksellista aineistoa ei käytetä ilman lupaa ja soveltuvaa ratkaisua."}
       ]
     }
   ],
-  "summary": "Turvallinen aineisto ja tärkeiden väitteiden tarkistus kuuluvat tekoälyn peruskäyttöön."
+  "summary": "Turvallinen aineisto ja vastauksen vertaaminen ehtoihin kuuluvat tekoälyn peruskäyttöön."
 }
 ```

@@ -239,26 +239,52 @@ def main():
     for path in sorted(startti_source.glob('osat/*/harjoittele.md')):
         for raw in re.findall(r'```task\s*\n(.*?)\n```', path.read_text(encoding='utf-8'), re.S):
             startti_tasks.append(json.loads(raw))
-    if len(startti_tasks) != 5:
-        fail(f'AI-startin Harjoittele-tehtäviä {len(startti_tasks)}, odotettiin 5', errors)
+    if len(startti_tasks) != 4:
+        fail(f'AI-startin Harjoittele-tehtäviä {len(startti_tasks)}, odotettiin 4', errors)
     prompt_task = next((task for task in startti_tasks
                         if task.get('title') == 'Tunnista promptin kolme osaa'), None)
     if (not prompt_task or prompt_task.get('type') != 'classify'
             or prompt_task.get('categories') != ['Tehtävä', 'Tausta', 'Lopputuloksen muoto']):
         fail('AI-startin promptitehtävän pitää tunnistaa kolme osaa ilman pakollista järjestystä', errors)
-    file_task = next((task for task in startti_tasks
-                      if task.get('title') == 'Havainto, tulkinta vai lisäys?'), None)
-    if (not file_task or file_task.get('type') != 'classify'
-            or file_task.get('categories') !=
-            ['Havainto', 'Perusteltu tulkinta', 'Perusteeton lisäys']):
-        fail('AI-startin tiedostotehtävän kolmiluokkainen arviointi puuttuu', errors)
-    for role in ('Yleisnimitys', 'Rakentamistapa', 'Sisältöä tuottava järjestelmä',
-                 'Malli', 'Käyttöliittymä', 'Tämän kurssin rajattu agenttijärjestelmä'):
+    tool_task = next((task for task in startti_tasks
+                      if task.get('title') == 'Valitse tarpeeseen sopiva työkalutyyppi'), None)
+    if not tool_task or tool_task.get('type') != 'classify' or len(tool_task.get('categories', [])) != 5:
+        fail('AI-startin tarvelähtöinen työkalutyyppitehtävä puuttuu', errors)
+    final_task = next((task for task in startti_tasks
+                       if task.get('title') == 'Tee käyttöpäätös kolmessa tilanteessa'), None)
+    final_raw = json.dumps(final_task or {}, ensure_ascii=False).lower()
+    if (not final_task or final_task.get('type') != 'scenario'
+            or final_task.get('score_choices') is not True
+            or not all(word in final_raw for word in ('asiakkaan', 'tutkimusviit', 'budjet'))):
+        fail('AI-startin soveltavasta lopputehtävästä puuttuu jokin kolmesta tilanteesta', errors)
+    for role in ('Yleisnimitys', 'Sisältöä tuottava järjestelmä', 'Malli', 'Käyttöliittymä'):
         if role not in startti_corpus:
-            fail(f'AI-startin ei-hierarkkisesta käsitekartasta puuttuu rooli {role!r}', errors)
+            fail(f'AI-startin neljän ydinkäsitteen kartasta puuttuu rooli {role!r}', errors)
+    first_theory = (startti_source / 'osat' / '01' / 'teoria.md').read_text(encoding='utf-8')
+    positions = [first_theory.find(label) for label in (
+        '## Ennen kuin avaat tekoälypalvelun', '## Kokeilu 1', '## Neljä ydinkäsitettä',
+        '## Valitse ensin tarpeen perusteella', 'startti-tool-grid')]
+    if positions != sorted(positions) or any(pos < 0 for pos in positions):
+        fail('AI-startin järjestyksen pitää olla turvallisuus → kokeilu → käsitteet → tarve → työkalukartta', errors)
+    tool_grid = re.search(r'<div class="startti-tool-grid">(.*?)</div>\s*\n\s*Yksi palvelu',
+                          first_theory, re.S)
+    if (not tool_grid or tool_grid.group(1).count('<div') != 6
+            or 'Agentit ja monivaiheiset tehtävät' not in tool_grid.group(1)
+            or 'Vapaaehtoinen jatko' not in tool_grid.group(1)):
+        fail('AI-startin työkalukartassa pitää olla viisi ydinkorttia ja vapaaehtoinen agenttikortti', errors)
+    for phrase in ('Löytyy aineistosta', 'Voidaan päätellä aineistosta', 'Tekoäly lisäsi itse'):
+        if phrase not in startti_corpus:
+            fail(f'AI-startin arkikielinen tiedostoluokka puuttuu: {phrase!r}', errors)
+    for phrase in ('100 minuuttiin', '20 minuuttia hajautettua puskuria',
+                   'vähintään 15 minuuttia yhteiseen keskusteluun',
+                   'täsmälleen 5 minuuttia taukoon'):
+        if phrase not in startti_corpus:
+            fail(f'AI-startin mitoitus- tai vaihtoehtoehto puuttuu: {phrase!r}', errors)
     deck_source = (startti_source / 'diat.html').read_text(encoding='utf-8')
-    if 'kielimalli + agentin ohjauskehys' not in deck_source:
-        fail('AI-startin dian agenttiteksti ei vastaa termilukkoa', errors)
+    if (deck_source.count('viewBox="0 0 960 540"') != 11
+            or 'NELJÄ YDINKÄSITETTÄ' not in deck_source
+            or 'Kokeile ensin' not in deck_source):
+        fail('AI-startin 11 dian järjestys tai 960×540-rakenne on virheellinen', errors)
 
     startti_pages = {
         'verkko': ROOT / 'startti' / 'index.html',
@@ -277,8 +303,14 @@ def main():
             fail(f'{page.relative_to(ROOT)}: H1-otsikoita pitää olla yksi', errors)
         if 'AI-startti' not in body or 'application/ld+json' not in body:
             fail(f'{page.relative_to(ROOT)}: AI-startin sisältö tai JSON-LD puuttuu', errors)
-    if startti_pages['verkko'].read_text(encoding='utf-8').count('data-practice-lid="startti-') != 2:
+    verkko_startti = startti_pages['verkko'].read_text(encoding='utf-8')
+    if verkko_startti.count('data-practice-lid="startti-') != 2:
         fail('AI-startin itsenäisen näkymän kaksi harjoitustunnistetta puuttuvat', errors)
+    if verkko_startti.count('data-startti-viz=') != 4:
+        fail('AI-startin neljä käyttäjän ohjaamaa havainnollistusta puuttuvat', errors)
+    for trigger in ('data-viz-next', 'data-viz-check', 'data-viz-view', 'data-viz-claim'):
+        if trigger not in verkko_startti:
+            fail(f'AI-startin havainnollistuksesta puuttuu ohjaus {trigger!r}', errors)
     luokka_startti = startti_pages['luokka'].read_text(encoding='utf-8')
     if ('<link rel="canonical" href="https://aiperusteet.fi/startti/">' not in luokka_startti
             or luokka_startti.count('class="deck-slide"') != 11):
