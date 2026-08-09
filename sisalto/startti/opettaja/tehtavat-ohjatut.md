@@ -4,7 +4,13 @@
 
 **Kesto:** 12 minuuttia.
 
-Näytä turvallisuusraja ja valmis ruokalistaprompti. Osallistujat lähettävät pyynnön tai lukevat valmiin vastauksen. He nimeävät toteutuneen ehdon, rikkoutuneen ehdon ja yhden korjauspyynnön.
+Varmista ennen tehtävää, että osallistujat pääsevät valittuun palveluun. Jaa tehtävä kolmeen vaiheeseen:
+
+1. **2 minuuttia — valitse polku:** näytä kaksi kuvallista ohjetta. Osallistuja valitsee etukäteen käyttövalmiin ChatGPT:n, henkilökohtaisen Microsoft Copilotin tai esimerkkivastauksen. Organisaation Microsoft 365 Copilot on eri palvelu, ja työ- tai koulutiliä käytetään vain organisaation ohjeiden mukaan.
+2. **6 minuuttia — lähetä tai lue:** osallistuja lähettää valmiin ruokalistapyynnön käyttövalmiissa palvelussa tai lukee esimerkkipyynnön ja -vastauksen. Uuden tilin rekisteröinti ei kuulu ydinpolkuun. Jos kirjautuminen ei onnistu heti, osallistuja siirtyy esimerkkivastaukseen.
+3. **4 minuuttia — vertaa ja korjaa:** osallistuja vertaa vastausta pyynnön ehtoihin ja lähettää tai muotoilee yhden rajatun korjauspyynnön.
+
+Sano ääneen, ettei kirjautuminen muuta turvallisuusrajaa. Älä lupaa, että ChatGPT toimii Suomessa ilman kirjautumista.
 
 **Purku:** kokoa näkyviin ketju: oma pyyntö → chatbot → kielimallin vastaus → ihmisen arviointi.
 

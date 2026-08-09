@@ -19,6 +19,7 @@ Koneoppiminen ja agentti mainitaan vain vapaaehtoisena jatkona. Tässä materiaa
 Varmista etukäteen:
 
 - mitä tekoälypalvelua voidaan käyttää ja edellyttääkö se käyttäjätiliä
+- että valittu ChatGPT-palvelu tai henkilökohtainen Microsoft Copilot on käyttövalmis ennen ydinaikaa; organisaation Microsoft 365 Copilot on eri palvelu, ja työ- tai koulutilejä käytetään vain organisaation ohjeiden mukaan
 - saavatko osallistujat lisätä tiedoston palveluun
 - että osallistujalinkki `/luokka/startti/` ja harjoitusaineiston lataus toimivat
 - että jokaisella on vaihtoehto osallistua ilman kirjautumista.
@@ -30,7 +31,7 @@ Varmista etukäteen:
 | Aika | Ydinpolku | Hajautettu puskuri |
 |---:|---|---|
 | 0–8 min | Tavoite ja turvallisuusraja | — |
-| 8–20 min | Ensimmäinen turvallinen kokeilu | — |
+| 8–20 min | Ensimmäinen turvallinen kokeilu: valitse etukäteen käyttövalmis palvelu tai esimerkkivastaus (2 min) + lähetä valmis pyyntö tai lue esimerkki ja vastaus (6 min) + vertaa ehtoihin ja pyydä rajattu korjaus (4 min) | — |
 | 20–35 min | Kokemuksen selitys neljällä käsitteellä, 10 min | 5 min käsitteiden sanoittamiseen |
 | 35–45 min | Tarve ennen työkalutyyppiä, 8 min | 2 min vertailuun |
 | 45–60 min | Vastauksen arviointi ja ehtotarkistin, 12 min | 3 min yhteiseen purkuun |
@@ -41,6 +42,18 @@ Varmista etukäteen:
 | 110–120 min | Viiden vaiheen malli, kolme muistettavaa ja soveltava lopputesti, 8 min | 2 min jatkopolkuun |
 
 Ydinpolkua on 50 minuuttia kummassakin osassa. Puskuria on 10 minuuttia kummassakin osassa. Puskuri ei ole erillinen tauko, vaan se käytetään siellä, missä ryhmä sitä tarvitsee.
+
+### Chat-palvelun käyttöönoton ohjaus
+
+Näytä osallistujille osan 1 kaksi kuvallista ohjetta. Chat-palvelu tarkoittaa tässä verkkopalvelua, jossa käyttäjä kirjoittaa viestin keskustelun viestikenttään ja saa tekoälyn tuottaman vastauksen.
+
+- **ChatGPT:** avaa `chatgpt.com`. Osallistuja kirjautuu tai rekisteröityy ennen ajoitettua kokeilua, jos palvelu edellyttää sitä. Kun keskustelunäkymä on käytössä, pyyntö kirjoitetaan viestikenttään. Kirjautuminen mahdollistaa keskusteluhistorian. Tarkista tallennusasetukset palvelusta.
+- **Henkilökohtainen Microsoft Copilot:** avaa `copilot.com`, valitse **Kirjaudu sisään** ja käytä Microsoft-, Apple- tai Google-tiliä. Viestikenttä avautuu kirjautumisen jälkeen.
+- **Organisaation Microsoft 365 Copilot:** käsittele eri palveluna. Ohjaa osallistuja käyttämään työ- tai koulutiliä vain organisaation ohjeiden mukaan.
+
+Varmista ennakkoon, että osallistujat pääsevät käyttämään palvelua. Älä käytä ydinpolun aikaa uuden tilin rekisteröintiin. Jos kirjautuminen ei onnistu heti, ohjaa osallistuja materiaalin esimerkkivastaukseen. Älä lupaa, että ChatGPT toimii Suomessa ilman kirjautumista. Muistuta, ettei kirjautuminen muuta turvallisuusrajaa.
+
+Viralliset ohjeet: [OpenAI — The ChatGPT home page](https://help.openai.com/en/articles/9125172-the-chatgpt-home-page) ja [Microsoft — Getting started with Microsoft Copilot](https://support.microsoft.com/en-US/microsoft-copilot/getting-started-with-microsoft-copilot). Tiedot tarkistettu elokuussa 2026.
 
 ## Eriyttäminen
 

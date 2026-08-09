@@ -10,6 +10,45 @@ Tämän osan jälkeen osaat tehdä ensimmäisen turvallisen kokeilun, nimetä ne
 
 Selitämme käsitteet kokeilun jälkeen. Valitse nyt yksi oikea mutta turvallinen asia, johon haluat apua. Se voi olla esimerkiksi viikko-ohjelman luonnostelu, uuden käsitteen selitys tai kolmen illallisidean keksiminen.
 
+### Mitä chat-palvelu tarkoittaa?
+
+Chat-palvelu on verkkopalvelu, jossa kirjoitat viestin keskustelun viestikenttään ja saat tekoälyn tuottaman vastauksen. ChatGPT ja henkilökohtainen Microsoft Copilot ovat esimerkkejä chat-palveluista. Valitse niistä toinen, jos se on jo käytettävissäsi.
+
+<div class="startti-chat-guide" aria-label="Chat-palvelun käyttöönotto">
+  <section class="startti-chat-card">
+    <div class="startti-chat-card__header"><span>Vaihtoehto 1</span><h3>ChatGPT</h3></div>
+    <figure>
+      <img src="/assets/startti/chatgpt-aloitus.png" width="1280" height="720" loading="lazy" alt="ChatGPT:n aloitusnäkymä: kirjautumispainikkeet ylhäällä ja Kysy mitä tahansa -viestikenttä keskellä.">
+      <figcaption>ChatGPT:n aloitusnäkymä elokuussa 2026. Kirjautumisen jälkeen kirjoita pyyntö viestikenttään. Näkymä voi muuttua.</figcaption>
+    </figure>
+    <a class="startti-chat-card__zoom" href="/assets/startti/chatgpt-aloitus.png">Avaa kuva suurempana</a>
+    <ol>
+      <li>Avaa <a href="https://chatgpt.com/">chatgpt.com</a>.</li>
+      <li>Valitse <strong>Kirjaudu sisään</strong> tai <strong>Rekisteröidy</strong>, jos palvelu edellyttää sitä.</li>
+      <li>Kun keskustelunäkymä on käytössä, kirjoita turvallinen pyyntö viestikenttään.</li>
+    </ol>
+    <p class="startti-chat-card__note">Kirjautuminen mahdollistaa keskusteluhistorian. Tarkista tallennusasetukset palvelusta.</p>
+  </section>
+  <section class="startti-chat-card">
+    <div class="startti-chat-card__header"><span>Vaihtoehto 2</span><h3>Henkilökohtainen Microsoft Copilot</h3></div>
+    <figure>
+      <img src="/assets/startti/copilot-aloitus.png" width="1280" height="720" loading="lazy" alt="Microsoft Copilotin kirjautumisnäkymä: Microsoft-tilin sähköpostiosoitekenttä ja Seuraava-painike.">
+      <figcaption>Henkilökohtaisen Microsoft Copilotin kirjautumisnäkymä elokuussa 2026. Näkymä voi muuttua.</figcaption>
+    </figure>
+    <a class="startti-chat-card__zoom" href="/assets/startti/copilot-aloitus.png">Avaa kuva suurempana</a>
+    <ol>
+      <li>Avaa <a href="https://copilot.com/">copilot.com</a>.</li>
+      <li>Valitse <strong>Kirjaudu sisään</strong>. Henkilökohtaisessa Copilotissa voit käyttää Microsoft-, Apple- tai Google-tiliä.</li>
+      <li>Kirjoita turvallinen pyyntö viestikenttään, kun keskustelunäkymä avautuu.</li>
+    </ol>
+    <p class="startti-chat-card__note">Tämä ohje koskee henkilökohtaista Microsoft Copilotia. Organisaation Microsoft 365 Copilot on eri palvelu. Käytä työ- tai koulutiliä vain tilin tarjoavan organisaation ohjeiden mukaan.</p>
+  </section>
+</div>
+
+<div class="startti-chat-safety"><strong>Kirjautuminen ei muuta turvallisuusrajaa.</strong> Älä kirjoita kumpaankaan palveluun arkaluonteisia tai luottamuksellisia tietoja. Valitse kokeiluun etukäteen käyttövalmis palvelu tai alla oleva esimerkkivastaus. Jos kirjautuminen ei onnistu heti, siirry esimerkkivastaukseen.</div>
+
+<p class="startti-chat-sources">Viralliset ohjeet: <a href="https://help.openai.com/en/articles/9125172-the-chatgpt-home-page">OpenAI — The ChatGPT home page</a> ja <a href="https://support.microsoft.com/en-US/microsoft-copilot/getting-started-with-microsoft-copilot">Microsoft — Getting started with Microsoft Copilot</a>. <small>Tiedot tarkistettu elokuussa 2026.</small></p>
+
 Voit käyttää tätä pyyntöä:
 
 > Auta minua suunnittelemaan kolmen arki-illan ruokalista. Ruokien pitää valmistua enintään 30 minuutissa ja ainesten löytyä tavallisesta ruokakaupasta. Anna tulos taulukkona, jossa ovat ruoka, pääraaka-aineet ja valmistusaika.

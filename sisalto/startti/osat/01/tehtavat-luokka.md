@@ -1,6 +1,10 @@
 ## Tehtävä 1 — Ensimmäinen turvallinen kokeilu
 
-Tehkää tämä ennen käsitteiden opiskelua. Muotoilkaa pareittain yksi turvallinen pyyntö tai käyttäkää ruokalistaesimerkkiä. Älkää käyttäkö henkilötietoja tai luottamuksellista aineistoa.
+Tehkää tämä ennen käsitteiden opiskelua:
+
+1. **2 min:** Kerratkaa, että chat-palvelu on verkkopalvelu, jossa viesti kirjoitetaan keskustelun viestikenttään. Valitkaa etukäteen käyttövalmis ChatGPT tai henkilökohtainen Microsoft Copilot. Voitte valita myös materiaalin esimerkkivastauksen. Organisaation Microsoft 365 Copilot on eri palvelu, ja työ- tai koulutiliä käytetään vain organisaation ohjeiden mukaan.
+2. **6 min:** Lähettäkää valmis ruokalistapyyntö tai lukekaa esimerkkivastaus. Jos kirjautuminen ei onnistu heti, siirtykää esimerkkivastaukseen. Uuden tilin rekisteröinti ei kuulu tähän kuuden minuutin vaiheeseen.
+3. **4 min:** Verratkaa vastausta pyynnön ehtoihin ja lähettäkää tai muotoilkaa yksi rajattu korjauspyyntö. Älkää käyttäkö henkilötietoja tai luottamuksellista aineistoa. Kirjautuminen ei muuta tätä turvallisuusrajaa.
 
 Kirjatkaa vastauksesta:
 

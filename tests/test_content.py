@@ -224,7 +224,7 @@ def main():
         path.read_text(encoding='utf-8') for path in required_startti_files if path.exists())
     startti_lower = startti_corpus.lower()
     for forbidden in ('kehote', 'pitkäaikainen muisti', 'eskalaatio', 'eskalatio',
-                      'chatgpt', 'claude', 'gemini', 'copilot'):
+                      'claude', 'gemini'):
         if forbidden in startti_lower:
             fail(f'AI-startin termi- tai tuotenimilukko rikkoutui: {forbidden!r}', errors)
     if 'agentin ohjauskehyksestä (harness)' not in startti_corpus:
@@ -261,6 +261,56 @@ def main():
         if role not in startti_corpus:
             fail(f'AI-startin neljän ydinkäsitteen kartasta puuttuu rooli {role!r}', errors)
     first_theory = (startti_source / 'osat' / '01' / 'teoria.md').read_text(encoding='utf-8')
+    chat_assets = {
+        'chatgpt-aloitus.png': (1280, 720),
+        'copilot-aloitus.png': (1280, 720),
+    }
+    for filename, expected_size in chat_assets.items():
+        image_path = ROOT / 'assets' / 'startti' / filename
+        if not image_path.exists():
+            fail(f'AI-startin chat-palvelun kuva puuttuu: {image_path.relative_to(ROOT)}', errors)
+            continue
+        data = image_path.read_bytes()
+        if not data.startswith(b'\x89PNG\r\n\x1a\n') or len(data) < 24:
+            fail(f'{image_path.relative_to(ROOT)} ei ole kelvollinen PNG', errors)
+            continue
+        size = struct.unpack('>II', data[16:24])
+        if size != expected_size:
+            fail(f'{image_path.relative_to(ROOT)}: koko {size[0]}×{size[1]}, odotettiin {expected_size[0]}×{expected_size[1]}', errors)
+    chat_guide_requirements = (
+        'Chat-palvelu on verkkopalvelu',
+        'class="startti-chat-guide"',
+        'class="startti-chat-card"',
+        'src="/assets/startti/chatgpt-aloitus.png" width="1280" height="720" loading="lazy"',
+        'src="/assets/startti/copilot-aloitus.png" width="1280" height="720" loading="lazy"',
+        'ChatGPT:n aloitusnäkymä: kirjautumispainikkeet ylhäällä ja Kysy mitä tahansa -viestikenttä keskellä.',
+        'Microsoft Copilotin kirjautumisnäkymä: Microsoft-tilin sähköpostiosoitekenttä ja Seuraava-painike.',
+        'ChatGPT:n aloitusnäkymä elokuussa 2026. Kirjautumisen jälkeen kirjoita pyyntö viestikenttään. Näkymä voi muuttua.',
+        'Henkilökohtaisen Microsoft Copilotin kirjautumisnäkymä elokuussa 2026. Näkymä voi muuttua.',
+        'https://help.openai.com/en/articles/9125172-the-chatgpt-home-page',
+        'https://support.microsoft.com/en-US/microsoft-copilot/getting-started-with-microsoft-copilot',
+        'Tiedot tarkistettu elokuussa 2026.',
+        'Kirjautuminen ei muuta turvallisuusrajaa.',
+        'Jos kirjautuminen ei onnistu heti, siirry esimerkkivastaukseen.',
+    )
+    for requirement in chat_guide_requirements:
+        if requirement not in first_theory:
+            fail(f'AI-startin chat-palveluohjeesta puuttuu {requirement!r}', errors)
+    if first_theory.count('class="startti-chat-card"') != 2:
+        fail('AI-startin chat-palveluohjeessa pitää olla kaksi rinnakkaista korttia', errors)
+    if first_theory.count('Avaa kuva suurempana') != 2:
+        fail('AI-startin chat-palvelukuvista puuttuu suuremman kuvan linkki', errors)
+    if not all(phrase in first_theory for phrase in (
+            'Kirjautuminen mahdollistaa keskusteluhistorian. Tarkista tallennusasetukset palvelusta.',
+            'Microsoft-, Apple- tai Google-tiliä',
+            'Organisaation Microsoft 365 Copilot on eri palvelu',
+            'Käytä työ- tai koulutiliä vain tilin tarjoavan organisaation ohjeiden mukaan')):
+        fail('AI-startin kirjautumisohjeista puuttuu historia, henkilökohtainen tili tai organisaatiorajaus', errors)
+    for stale_claim in ('Kirjautuneena keskustelut tallentuvat',
+                        'Microsoft Copilotin aloitussivu:',
+                        'width="1265" height="712"'):
+        if stale_claim in startti_corpus:
+            fail(f'AI-startin vanhentunut chat-palveluohje jäi lähteisiin: {stale_claim!r}', errors)
     positions = [first_theory.find(label) for label in (
         '## Ennen kuin avaat tekoälypalvelun', '## Kokeilu 1', '## Neljä ydinkäsitettä',
         '## Valitse ensin tarpeen perusteella', 'startti-tool-grid')]
@@ -280,10 +330,20 @@ def main():
                    'täsmälleen 5 minuuttia taukoon'):
         if phrase not in startti_corpus:
             fail(f'AI-startin mitoitus- tai vaihtoehtoehto puuttuu: {phrase!r}', errors)
+    for phrase in ('valitse etukäteen käyttövalmis palvelu tai esimerkkivastaus (2 min)',
+                   'lähetä valmis pyyntö tai lue esimerkki ja vastaus (6 min)',
+                   'vertaa ehtoihin ja pyydä rajattu korjaus (4 min)',
+                   'Uuden tilin rekisteröinti ei kuulu ydinpolkuun',
+                   'Jos kirjautuminen ei onnistu heti'):
+        if phrase not in startti_corpus:
+            fail(f'AI-startin 2+6+4-minuuttisesta toteutuksesta puuttuu {phrase!r}', errors)
     deck_source = (startti_source / 'diat.html').read_text(encoding='utf-8')
     if (deck_source.count('viewBox="0 0 960 540"') != 11
             or 'NELJÄ YDINKÄSITETTÄ' not in deck_source
-            or 'Kokeile ensin' not in deck_source):
+            or 'Kokeile ensin' not in deck_source
+            or 'chatgpt.com' not in deck_source
+            or 'copilot.com' not in deck_source
+            or 'Kirjautuminen ei muuta turvallisuusrajaa.' not in deck_source):
         fail('AI-startin 11 dian järjestys tai 960×540-rakenne on virheellinen', errors)
 
     startti_pages = {
@@ -308,6 +368,9 @@ def main():
         fail('AI-startin itsenäisen näkymän kaksi harjoitustunnistetta puuttuvat', errors)
     if verkko_startti.count('data-startti-viz=') != 4:
         fail('AI-startin neljä käyttäjän ohjaamaa havainnollistusta puuttuvat', errors)
+    if (verkko_startti.count('class="startti-chat-card"') != 2
+            or verkko_startti.count('loading="lazy"') < 2):
+        fail('AI-startin generoituun verkkonäkymään eivät välittyneet kaksi kuvallista chat-palvelukorttia', errors)
     for trigger in ('data-viz-next', 'data-viz-check', 'data-viz-view', 'data-viz-claim'):
         if trigger not in verkko_startti:
             fail(f'AI-startin havainnollistuksesta puuttuu ohjaus {trigger!r}', errors)
