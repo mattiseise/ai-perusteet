@@ -367,6 +367,30 @@ function initStarttiVisuals(){
       if(status)status.textContent=answer[0]+'. '+answer[1];
     });});
   });
+
+  // Täydentävien tehtävien kopiointinapit: data-copy-target osoittaa
+  // elementtiin, jonka teksti kopioidaan leikepöydälle.
+  document.querySelectorAll('.startti-copy[data-copy-target]').forEach(function(button){
+    var original=button.textContent;
+    button.addEventListener('click',function(){
+      var target=document.querySelector(button.getAttribute('data-copy-target'));
+      if(!target)return;
+      var text=target.textContent.replace(/\s+/g,' ').trim();
+      function done(){
+        button.textContent='Kopioitu';button.classList.add('is-copied');
+        setTimeout(function(){button.textContent=original;button.classList.remove('is-copied');},2000);
+      }
+      function fallback(){
+        var area=document.createElement('textarea');area.value=text;
+        area.style.position='fixed';area.style.left='-9999px';
+        document.body.appendChild(area);area.focus();area.select();
+        try{document.execCommand('copy');}catch(err){}
+        document.body.removeChild(area);done();
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(fallback);}
+      else{fallback();}
+    });
+  });
 }
 
 // ---- Init ----

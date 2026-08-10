@@ -59,7 +59,7 @@ Viralliset ohjeet: [OpenAI — The ChatGPT home page](https://help.openai.com/en
 
 **Ilman käyttäjätiliä:** käytä avattavia esimerkkivastauksia. Oppimistavoite on vastauksen arviointi, ei palveluun kirjautuminen.
 
-**Nopeasti etenevä osallistuja:** tekee sekä tiedosto- että tiimipalaverivaihtoehdon ja perustelee, miten aineisto- ja ehtopohjaisen tehtävän tarkistukset eroavat toisistaan.
+**Nopeasti etenevä osallistuja:** tekee sekä tiedosto- että tiimipalaverivaihtoehdon ja perustelee, miten aineisto- ja ehtopohjaisen tehtävän tarkistukset eroavat toisistaan. Osan 1 lopun kaksi täydentävää tehtävää — kuvalliset vaiheet ja kopioitavat pyynnöt ChatGPT:lle ja henkilökohtaiselle Microsoft Copilotille — sopivat samalle osallistujalle myös jälkitehtäviksi.
 
 **Tukea tarvitseva osallistuja:** saa valmiin promptin ja täydentää vain yhden ehdon. Tiedostotehtävässä käytetään ensin arkikielisiä luokkia ja vasta sitten muodollisia termejä.
 

@@ -311,6 +311,46 @@ def main():
                         'width="1265" height="712"'):
         if stale_claim in startti_corpus:
             fail(f'AI-startin vanhentunut chat-palveluohje jäi lähteisiin: {stale_claim!r}', errors)
+    task_assets = {
+        'tehtava-chatgpt-viestikentta.png': (1280, 720),
+        'tehtava-chatgpt-lahetys.png': (1280, 720),
+        'tehtava-copilot-kirjautuminen.png': (1280, 720),
+    }
+    for filename, expected_size in task_assets.items():
+        image_path = ROOT / 'assets' / 'startti' / filename
+        if not image_path.exists():
+            fail(f'AI-startin täydentävän tehtävän kuva puuttuu: {image_path.relative_to(ROOT)}', errors)
+            continue
+        data = image_path.read_bytes()
+        if not data.startswith(b'\x89PNG\r\n\x1a\n') or len(data) < 24:
+            fail(f'{image_path.relative_to(ROOT)} ei ole kelvollinen PNG', errors)
+            continue
+        size = struct.unpack('>II', data[16:24])
+        if size != expected_size:
+            fail(f'{image_path.relative_to(ROOT)}: koko {size[0]}×{size[1]}, odotettiin {expected_size[0]}×{expected_size[1]}', errors)
+    extra_task_requirements = (
+        '## Syvenny halutessasi: kaksi täydentävää tehtävää',
+        'eivätkä ne kuulu 120 minuutin ydinpolkuun',
+        'class="startti-task"',
+        'class="startti-shot"',
+        'id="startti-tehtava-pyynto"',
+        'id="startti-tehtava-korjaus"',
+        'data-copy-target="#startti-tehtava-pyynto"',
+        'data-copy-target="#startti-tehtava-korjaus"',
+        'src="/assets/startti/tehtava-chatgpt-viestikentta.png" width="1280" height="720" loading="lazy"',
+        'src="/assets/startti/tehtava-chatgpt-lahetys.png" width="1280" height="720" loading="lazy"',
+        'src="/assets/startti/tehtava-copilot-kirjautuminen.png" width="1280" height="720" loading="lazy"',
+        'Tiivistä selitys kolmeen virkkeeseen ja säilytä esimerkki ennallaan.',
+    )
+    for requirement in extra_task_requirements:
+        if requirement not in first_theory:
+            fail(f'AI-startin täydentävistä tehtävistä puuttuu {requirement!r}', errors)
+    if first_theory.count('class="startti-task"') != 2:
+        fail('AI-startin täydentäviä tehtäviä pitää olla kaksi', errors)
+    if first_theory.count('class="startti-copy"') != 3:
+        fail('AI-startin täydentävissä tehtävissä pitää olla kolme kopiointinappia', errors)
+    if first_theory.find('## Syvenny halutessasi') > first_theory.find('startti-more'):
+        fail('AI-startin täydentävien tehtävien pitää olla ennen käsitesyvennystä', errors)
     positions = [first_theory.find(label) for label in (
         '## Ennen kuin avaat tekoälypalvelun', '## Kokeilu 1', '## Neljä ydinkäsitettä',
         '## Valitse ensin tarpeen perusteella', 'startti-tool-grid')]
