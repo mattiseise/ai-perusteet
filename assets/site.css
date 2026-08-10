@@ -1806,21 +1806,23 @@ body{
 /* ============ AI-STARTTI — erillinen kahden tunnin sisääntulo ============ */
 .startti-topbar-label{margin-left:auto;font-family:var(--font-mono);font-size:11px;
   letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
-.startti-home-card{display:grid;grid-template-columns:1fr auto;gap:8px 30px;align-items:center;
-  margin:0 0 44px;padding:32px 36px;border-radius:20px;text-decoration:none;color:#fff;
-  background:linear-gradient(135deg,#123342 0%,#174F58 56%,#1B686F 100%);
-  border:1px solid #2F7B82;box-shadow:0 20px 50px -34px rgba(11,66,73,.8);
-  transition:transform .2s,box-shadow .2s}
-.startti-home-card:hover{transform:translateY(-3px);box-shadow:0 26px 60px -32px rgba(11,66,73,.9)}
-.startti-home-card__eyebrow{grid-column:1/-1;font-family:var(--font-mono);font-size:10.5px;
-  letter-spacing:.16em;text-transform:uppercase;color:#99E4E5}
-.startti-home-card__title{font-family:var(--font-serif);font-size:38px;font-weight:600;line-height:1.05}
-.startti-home-card__desc{grid-column:1;max-width:70ch;font-size:15.5px;line-height:1.6;color:#D4EFF0}
-.startti-home-card__cta{grid-column:2;grid-row:2/4;align-self:center;padding:12px 18px;border-radius:999px;
-  background:#fff;color:#14515A;font-family:var(--font-mono);font-size:12px;font-weight:600;white-space:nowrap}
+.startti-home-card{display:grid;grid-template-columns:1fr auto;gap:6px 28px;align-items:center;
+  margin:0 0 46px;padding:22px 26px;border-radius:14px;text-decoration:none;color:var(--text-dark);
+  background:#FFFFFF;border:1px solid var(--border-soft);border-left:4px solid #26828B;
+  transition:transform .2s,box-shadow .2s,border-color .2s}
+.startti-home-card:hover{transform:translateY(-2px);border-color:#2F7B82;border-left-color:#26828B;
+  box-shadow:0 14px 34px -26px rgba(11,66,73,.55)}
+.startti-home-card__eyebrow{grid-column:1/-1;font-family:var(--font-mono);font-size:10px;
+  letter-spacing:.16em;text-transform:uppercase;color:#1D7680}
+.startti-home-card__title{font-family:var(--font-serif);font-size:25px;font-weight:600;line-height:1.1}
+.startti-home-card__desc{grid-column:1;max-width:70ch;font-size:14px;line-height:1.55;color:var(--text-muted)}
+.startti-home-card__cta{grid-column:2;grid-row:2/4;align-self:center;padding:10px 16px;border-radius:999px;
+  background:#F2FAFA;border:1px solid #9CCBCE;color:#14515A;font-family:var(--font-mono);font-size:11.5px;
+  font-weight:500;white-space:nowrap;transition:background-color .15s,border-color .15s}
+.startti-home-card:hover .startti-home-card__cta{background:#1D7680;border-color:#1D7680;color:#fff}
 .course-path-label{margin:0 0 12px}.course-path-label span{font-family:var(--font-mono);font-size:10px;
   letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted)}
-.course-path-label h2{font-family:var(--font-serif);font-size:28px;font-weight:600;color:var(--text-dark);margin:4px 0}
+.course-path-label h2{font-family:var(--font-serif);font-size:33px;font-weight:600;color:var(--text-dark);margin:4px 0}
 
 .startti-hero{background:linear-gradient(135deg,#0D172A 0%,#112B3B 58%,#153F45 100%)}
 .startti-hero .page-hero-inner{position:relative}
@@ -1847,6 +1849,20 @@ body{
 .startti-block{max-width:850px;margin:0 auto;padding:38px 42px}
 .startti-block+.startti-block{border-top:1px solid var(--border-soft)}
 .startti-block.reading{max-width:850px}
+/* Lukutypografia: sama kuin kurssin .panel-sisällössä (ks. rivi ~1382) */
+.startti-block h2{font-family:var(--font-serif);font-size:23px;font-weight:600;letter-spacing:-0.01em;
+  color:var(--text-dark);margin:36px 0 12px}
+.startti-block h2:first-child,.startti-block-kicker+h2{margin-top:0}
+.startti-block h3{font-family:var(--font-sans);font-size:15px;font-weight:700;letter-spacing:0.005em;
+  color:var(--text-dark);margin:26px 0 8px}
+.startti-block p{margin:0 0 14px;color:var(--reader-body);font-size:15.5px;line-height:1.8}
+.startti-block li{color:var(--reader-body);font-size:15.5px;line-height:1.8;margin-bottom:8px}
+.startti-block ul,.startti-block ol{margin:12px 0 16px 22px}
+.startti-block strong{color:var(--text-dark);font-weight:600}
+.startti-block a{color:var(--bc-dark);text-decoration-thickness:1px;text-underline-offset:2px}
+.startti-block blockquote{border-left:3px solid var(--border-soft);background:#F6F8FC;color:var(--reader-body);
+  border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
+.startti-block blockquote p:last-child{margin-bottom:0}
 .startti-block-kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
   color:#14727C;margin-bottom:20px}
 .startti-extra-note{max-width:780px;margin:-8px auto 20px;padding:12px 15px;border-radius:10px;
@@ -2029,7 +2045,7 @@ body{
   .startti-part{border-radius:14px}.startti-part-header{padding:24px 20px 20px}.startti-part-header h2{font-size:29px}
   .startti-block{padding:28px 20px}.startti-next{padding:18px 20px}.startti-slides>.deck-wrap{margin:20px 12px 0}
   .concept-role-grid,.concept-row,.concept-interface-row{grid-template-columns:1fr;width:100%}.concept-branches{display:none}
-  .startti-home-card{padding:26px 22px}.startti-home-card__title{font-size:32px}.startti-topbar-label{font-size:9.5px}
+  .startti-home-card{padding:20px 18px}.startti-home-card__title{font-size:22px}.startti-topbar-label{font-size:9.5px}
   .startti-use-loop{grid-template-columns:1fr}.startti-viz{padding:17px}
 }
 
