@@ -2,46 +2,28 @@
 
 ## Tehtävä 1.1 — Kaupan huominen tilaus — suositeltu
 
-Tässä tehtävässä et tarvitse käyttäjätiliä, tekoälypalvelua tai aiempaa kokemusta tietokoneista. Voit tehdä tehtävän paperille, muistiinpanoihin tai opettajan jakamaan tiedostoon.
+Varaa noin 40 minuuttia. Et tarvitse tekoälypalvelua etkä käyttäjätiliä. Paperi, muistiinpanosovellus tai opettajan jakama tiedosto riittää. Jos alku tuntuu vaikealta, katso tukireitti sivun lopusta.
 
-### Tavoite
+Pieni ruokakauppa päättää joka ilta, montako sämpylää huomiseksi varataan. Selvitä neljästä tapauksesta, tehdäänkö päätös valmiilla säännöllä, koulutetulla mallilla vai niiden yhdistelmällä.
 
-Tehtävän jälkeen osaat erottaa valmiin säännön esimerkeistä koulutetusta koneoppimismallista. Osaat myös tunnistaa järjestelmän, jossa käytetään molempia.
+### Tapaukset
 
-### Tilanne
+| Nro | Tapaus | Sääntö, malli vai yhdistelmä? | Perustelu |
+|---|---|---|---|
+| 1 | Kauppa tilaa maanantaiksi aina 100 sämpylää ja muiksi päiviksi 140. |  |  |
+| 2 | Kaupan malli on koulutettu kolmen vuoden myyntitiedoilla. Se arvioi huomisen tarpeen viikonpäivän, sään ja tapahtumien perusteella. |  |  |
+| 3 | Kaupan malli ehdottaa tilausmäärää. Valmis sääntö näyttää yli 200 sämpylän tilauksen ihmiselle ennen lähettämistä. |  |  |
+| 4 | Varaston ovi aukeaa, jos kulkukortti löytyy sallittujen korttien listalta. |  |  |
 
-Pieni ruokakauppa paistaa joka aamu sämpylöitä. Kauppiaan pitää päättää, kuinka monta sämpylää seuraavana päivänä tarvitaan. Päätös voidaan tehdä valmiilla säännöllä, aiempien myyntipäivien avulla koulutetulla mallilla tai niiden yhdistelmällä.
+### Tee näin
 
-### Vaihe 1 — Luokittele läpinäkyvät tapaukset
+1. Lue tapaukset 1–4. Kirjoita jokaisen numeron perään **valmis sääntö**, **koulutettu malli** tai **yhdistelmä**.
+2. Kirjoita jokaiselle tapaukselle yksi perustelu. Voit aloittaa näin: ”Tämä on valmis sääntö, koska…”
+3. Vaihtakaa vastauksia parin kanssa tai näytä vastauksesi opettajalle. Älkää katsoko vain sitä, minkä luokan toinen valitsi, vaan lukekaa myös toistenne perustelut. Kysykää jokaisesta tapauksesta: onko toiminta kirjoitettu valmiiksi jos–niin-säännöiksi, onko mukana aiemmilla esimerkeillä koulutettu malli vai käytetäänkö molempia? Jos oma perustelusi ei kerro, miten järjestelmä on tehty, lisää siihen yksi lause.
+4. Täydennä neljä virkettä, jotka ovat tämän listan alla.
+5. Valitse omasta arjestasi yksi laite, sovellus tai palvelu, jota olet käyttänyt tällä viikolla. Toimiiko se mielestäsi valmiilla säännöllä vai koulutetulla mallilla? Kerro, mistä sen päättelit. Jos et voi tietää, kirjoita, mitä sinun pitäisi kysyä. Jos et keksi omaa esimerkkiä, käytä jompaakumpaa näistä: valo, joka syttyy aina tiettyyn kellonaikaan, tai ruokala, joka arvioi huomisen annosmäärän aiempien päivien perusteella.
 
-Merkitse jokaiseen tapaukseen **valmis sääntö**, **koulutettu malli** tai **yhdistelmä**. Kirjoita lisäksi yksi lyhyt perustelu.
-
-| Tapaus | Luokittelu | Perustelu |
-|---|---|---|
-| Kauppa tilaa maanantaiksi aina 100 sämpylää ja muiksi päiviksi 140. |  |  |
-| Menekkimalli on koulutettu kolmen vuoden myyntipäivillä. Se arvioi huomisen tarpeen viikonpäivän, sään ja tapahtumien perusteella. |  |  |
-| Menekkimalli ehdottaa tilausmäärän, mutta yli 200 sämpylän tilaus siirretään valmiin säännön perusteella ihmiselle. |  |  |
-| Varaston ovi aukeaa, jos kulkukortti löytyy sallittujen korttien listalta. |  |  |
-
-Voit aloittaa perustelun näin:
-
-- ”Tämä on valmis sääntö, koska…”
-- ”Tässä käytetään koulutettua mallia, koska…”
-- ”Tämä on yhdistelmä, koska…”
-
-### Vaihe 2 — Testaa perustelu parin kanssa
-
-Vaihda vastaukset parin kanssa tai käytä opettajan antamaa tarkistuskorttia. Älkää tarkistako vain luokittelusanaa. Kysykää jokaisesta tapauksesta:
-
-1. Onko toiminta kirjoitettu valmiiksi?
-2. Onko järjestelmä koulutettu aiemmilla esimerkeillä?
-3. Käytetäänkö molempia?
-
-Jos perustelu ei vielä kerro toteutustapaa, tarkenna sitä yhdellä lauseella. Tavoitteena ei ole arvata vaan näyttää, mihin havaintoon päätös perustuu.
-
-### Vaihe 3 — Kouluttaminen ja käyttäminen
-
-Täydennä virkkeet omin sanoin:
+Täydennä nämä virkkeet omin sanoin:
 
 > Mallin kouluttaminen tarkoittaa, että…
 
@@ -49,31 +31,33 @@ Täydennä virkkeet omin sanoin:
 
 > Malli ei automaattisesti opi jokaisesta käyttökerrasta, koska…
 
-### Vaihe 4 — Tee oma arkiesimerkki
+> Automaattinen ei aina tarkoita tekoälyä, koska…
 
-Kirjoita yksi oma esimerkki valmiista säännöstä tai koulutetusta mallista. Jos et keksi omaa, voit käyttää jompaakumpaa näistä:
+### Tallenna
 
-- valo syttyy aina tiettyyn kellonaikaan
-- ruokala arvioi huomisen annosmäärän aiempien päivien perusteella.
+Tallenna vastauksesi paikkaan, jonka opettaja on kertonut. Jos teit tehtävän paperille, pidä paperi tallessa.
 
-Kerro lopuksi, miksi valitsit juuri säännön tai mallin.
+### Työ on valmis, kun
 
-### Lopputarkistus
+- [ ] Olen luokitellut kaikki neljä tapausta.
+- [ ] Jokaisella tapauksella on perustelu, josta näkyy, miten järjestelmä on tehty.
+- [ ] Olen täydentänyt neljä virkettä omin sanoin.
+- [ ] Olen kirjoittanut yhden esimerkin arjesta ja kertonut, toimiiko se säännöllä vai mallilla ja mistä sen päättelin.
 
-- [ ] Tunnistin valmiin säännön.
-- [ ] Tunnistin esimerkeistä koulutetun mallin.
-- [ ] Löysin tapauksen, jossa sääntö ja malli toimivat yhdessä.
-- [ ] Selitin, ettei automaattinen toiminta yksin tarkoita tekoälyä.
-- [ ] Kirjoitin, ettei käytössä oleva malli automaattisesti opi jokaisesta uudesta tapauksesta.
+### Vihje, jos jäät jumiin
+
+Kysy jokaisesta tapauksesta kaksi asiaa. Onko toiminta kirjoitettu valmiiksi jos–niin-säännöiksi? Onko mukana malli, joka on koulutettu aiemmilla esimerkeillä? Jos vastaat kyllä vain ensimmäiseen, kyse on säännöstä. Jos vastaat kyllä vain toiseen, kyse on mallista. Jos vastaat kyllä kumpaankin, kyse on yhdistelmästä.
 
 ## Tukireitti
 
-Jos tehtävän aloittaminen tuntuu vaikealta, tee ensin vain kaupan maanantaisääntö ja menekkimalli. Opettaja tai pari voi lukea kuvaukset ääneen. Valitse luokittelu valmiista vaihtoehdoista ja täydennä yksi perustelulause.
+Jos alkuun pääseminen tuntuu vaikealta, tee ensin vain tapaukset 1 ja 2. Voit pyytää opettajaa tai paria lukemaan ne ääneen. Valitse kummallekin tapaukselle yksi kolmesta vaihtoehdosta ja kirjoita yksi lause, jossa perustelet valintasi. Kun näiden kahden ero on selvä, tee tapaukset 3 ja 4 samalla tavalla.
 
 ## Valinnainen syvennys
 
-Kun ydintehtävä on valmis, pohdi kuvausta: ”Järjestelmä valitsee huomiselle sopivan tilausmäärän.” Voiko kuvauksesta päätellä, käytetäänkö sääntöä vai koulutettua mallia? Kirjoita, mitä lisätietoa tarvitsisit ennen luokittelua.
+Jos aikaa jää tehtävän 1.1 jälkeen, tee tämä.
+
+Joku kuvaa järjestelmää näin: ”Järjestelmä valitsee huomiselle sopivan tilausmäärän.” Voiko tästä päätellä, käytetäänkö sääntöä vai koulutettua mallia? Kirjoita, mitä sinun pitäisi vielä saada tietää, ennen kuin voit luokitella järjestelmän.
 
 ---
 
-**Tunnin jälkeen osaat kysyä, perustuuko toiminta valmiiseen sääntöön, esimerkeistä koulutettuun malliin vai niiden yhdistelmään.**
+**Tunnin jälkeen osaat kysyä, perustuuko järjestelmän toiminta valmiiseen sääntöön, aiemmilla esimerkeillä koulutettuun malliin vai niiden yhdistelmään.**

@@ -1,46 +1,32 @@
 # Tekoäly vai tavallinen sääntö? — mistä eron tunnistaa
 
-## Johdanto
+## Sata sämpylää maanantaiksi
 
-Et tarvitse tältä tunnilta aiempaa kokemusta tekoälystä tai tietokoneista. Aloitamme tutusta tilanteesta.
+Pieni ruokakauppa paistaa joka aamu sämpylöitä. Kauppiaan pitää päättää jo edellisenä iltana, montako niitä huomiseksi varataan. Jos sämpylöitä on liian vähän, hylly on tyhjä ennen iltapäivää. Jos niitä on liikaa, osa jää myymättä.
 
-Kuvittele pieni ruokakauppa, joka paistaa joka aamu sämpylöitä. Kauppiaan pitää päättää, kuinka monta sämpylää seuraavaksi päiväksi varataan. Jos niitä on liian vähän, hylly tyhjenee kesken päivän. Jos niitä on liikaa, osa jää myymättä.
-
-Päätöksen voi tehdä usealla tavalla. Tietokoneelle voidaan kirjoittaa valmis sääntö, kuten: ”Jos huomenna on maanantai, varaa 100 sämpylää.” Päätöksen tueksi voidaan myös käyttää aiemmista myyntipäivistä koulutettua koneoppimismallia. Se voi arvioida tarvetta esimerkiksi viikonpäivän, sään ja aiemman menekin perusteella.
-
-Tämän tunnin tärkein kysymys on yksinkertainen: **seuraako järjestelmä valmista sääntöä, käyttääkö se esimerkeistä koulutettua mallia vai yhdistääkö se molemmat?**
-
-## Tietokone voi seurata valmista sääntöä
-
-Tietokoneohjelma on joukko ohjeita, joiden mukaan tietokone toimii. Yksi tavallinen ohje on **jos–niin-sääntö**.
-
-Kaupan sääntö voisi olla tällainen:
+Helpointa on antaa tietokoneelle valmis ohje:
 
 > Jos huomenna on maanantai, varaa 100 sämpylää. Muina päivinä varaa 140.
 
-Kun päivä on tiedossa, ohjelma valitsee säännöstä oikean määrän. Se ei arvioi, onko huomenna juhlapäivä, sataako ulkona tai onko lähistöllä tapahtuma. Se tekee juuri sen, mitä sääntöön on kirjoitettu.
+Tällainen ohje on **jos–niin-sääntö**. Ohjelmaa, joka toimii valmiiksi kirjoitettujen sääntöjen mukaan, kutsutaan **sääntöpohjaiseksi järjestelmäksi**. Se tekee täsmälleen sen, mitä sääntöön on kirjoitettu. Se ei tiedä, että ensi maanantai osuu hiihtolomalle tai että ulkona sataa kaatamalla. Maanantaiksi tulee sata sämpylää.
 
-Valmis sääntö on usein hyvä ratkaisu, kun tilanne on selkeä ja toiminnan pitää olla ennustettavaa. Esimerkiksi kulkukortilla toimiva ovi voi käyttää sääntöä: jos kortin tunniste on sallittujen listalla, ovi aukeaa. Tällaiseen päätökseen ei tarvita koneoppimismallia.
+Sääntö ei silti ole huono ratkaisu. Kun tilanne on selkeä ja ohjelman pitää toimia ennustettavasti, sääntö on usein juuri oikea työkalu. Kulkukortilla aukeava ovi toimii näin: jos kortti on sallittujen korttien listalla, ovi aukeaa. Kukaan ei halua ovea, joka arvailee.
 
-## Automaattinen toiminta ei yksin tarkoita tekoälyä
+## ”Se teki sen itse” ei vielä tarkoita tekoälyä
 
-**Automaatio** tarkoittaa, että tietokone hoitaa työvaiheen ilman, että ihmisen tarvitsee tehdä jokaista kohtaa käsin.
+Kaupan ohjelma voi katsoa viikonpäivän, valita säännöstä oikean määrän ja lähettää tilauksen itse. Tämä on **automaatiota**: tietokone hoitaa työvaiheen, eikä ihmisen tarvitse tehdä jokaista kohtaa käsin.
 
-Kaupan ohjelma voi tarkistaa päivän, valita säännöstä tilausmäärän ja lähettää tilauksen automaattisesti. Toiminta voi olla nopeaa ja hyödyllistä, vaikka siinä ei olisi koneoppimista lainkaan.
+Automaatio on kätevää, mutta se ei yksin kerro, onko mukana tekoälyä. Sämpylätilaus lähti itsestään, ja silti sen takana oli vain yksi jos–niin-sääntö. Automaation takana voi olla myös esimerkeillä koulutettu malli tai sääntö ja malli yhdessä. Niistä lisää seuraavaksi. Kun joku siis kertoo, että ohjelma ”teki sen itse”, kysy aina, minkä perusteella se toimi.
 
-Siksi lause ”ohjelma teki sen itse” ei vielä kerro, että kyse on tekoälystä. Ensin pitää kysyä, mihin toiminta perustuu. Se voi perustua valmiiseen sääntöön, koulutettuun malliin tai niiden yhdistelmään.
+## Toinen tapa: malli koulutetaan esimerkeillä
 
-## Koneoppimismalli koulutetaan esimerkeillä
+Sääntö ei enää riitä, kun lopputulokseen vaikuttaa monta asiaa yhtä aikaa. Sämpylöiden menekki eli se, montako sämpylää päivässä myydään, riippuu viikonpäivästä, säästä, juhlapyhistä ja siitä, onko torilla tapahtuma. Jokaiselle yhdistelmälle olisi liian työlästä kirjoittaa oma sääntö.
 
-Tällä tavalla on rakennettu suuri osa arjen tekoälystä: puhelimen kuvahaku, joka löytää kuvat hakusanalla "koira", sähköpostin roskapostisuodatin ja keskustelupalvelut kuten ChatGPT ja Claude. Yksikään niistä ei seuraa ihmisen kirjoittamaa sääntölistaa.
+Kauppiaalla on kuitenkin tallessa tiedot aiemmista myyntipäivistä: mikä viikonpäivä oli, millainen sää ja montako sämpylää myytiin. Jokainen päivä on yksi esimerkki. Yhdessä esimerkit ovat kaupan **dataa**. Kun data annetaan tietokoneelle, tietokone etsii siitä yhteyksiä. Se voi huomata, että perjantaisin myydään usein enemmän, sateella asiakkaita käy vähemmän ja toritapahtuma lisää myyntiä. Tätä kutsutaan kouluttamiseksi. Lopputulos on **koneoppimismalli**, eli malli, joka on koulutettu aiemmilla esimerkeillä ja antaa uudesta päivästä arvion.
 
-Kauppiaalla voi olla tallessa tietoa aiemmista myyntipäivistä. Jokaisesta päivästä voidaan tietää esimerkiksi viikonpäivä, sää, mahdollinen juhlapäivä ja myytyjen sämpylöiden määrä. Näitä aiempia tapauksia kutsutaan tässä **esimerkeiksi** tai **dataksi**.
+Jos huomenna on lämmin perjantai ja torilla on tapahtuma, malli arvioi, että sämpylöitä tarvitaan tavallista enemmän.
 
-Koneoppimismallin kouluttamisessa järjestelmä muodostaa näistä esimerkeistä yhteyksiä. Se voi huomata, että perjantaisin myynti on usein vilkkaampaa, sateella asiakkaita käy vähemmän tai toritapahtuma lisää kysyntää. Ihmisen ei tarvitse kirjoittaa jokaista mahdollista yhdistelmää erilliseksi säännöksi.
-
-Kun koulutettu malli saa uuden tapauksen, se antaa siitä arvion. Jos huomenna on perjantai, sää on lämmin ja torilla järjestetään tapahtuma, malli voi arvioida, että kauppa tarvitsee tavallista enemmän sämpylöitä.
-
-Arvio ei ole varma tieto tulevaisuudesta. Huominen voi poiketa aiemmista päivistä. Siksi mallin ehdotusta pitää verrata tilanteeseen ja päätöksen seurauksiin.
+Arvio on kuitenkin vain arvio. Malli ei tiedä, mitä huomenna tapahtuu. Se päättelee aiempien päivien perusteella, ja huominen voi olla erilainen kuin yksikään niistä. Siksi kannattaa katsoa, sopiiko arvio siihen, mitä huomisesta jo tiedetään, ennen kuin tilaus tehdään.
 
 <figure class="ai-demo"><span class="ai-demo__tag" id="l01a-t"><i aria-hidden="true">// </i>kolme tapaa päättää sämpylätilaus</span>
 <div class="ai-demo__stage" style="display:flex;align-items:center;justify-content:center;height:320px">
@@ -107,54 +93,50 @@ Arvio ei ole varma tieto tulevaisuudesta. Huominen voi poiketa aiemmista päivis
 @media (max-width:680px){.l01a-wrap{width:100%;grid-template-columns:1fr}}
 </style>
 
-## Kouluttaminen ja käyttäminen ovat eri vaiheita
+**Tekoäly** on yleisnimi (kattotermi) menetelmille, joilla kone voi esimerkiksi tunnistaa, ennustaa, suositella tai tuottaa sisältöä. Koneoppiminen on yksi tapa toteuttaa sitä, ja suuri osa arjen tekoälystä on tehty juuri näin. Puhelimen kuvahaku löytää kuvat hakusanalla ”koira”, sähköposti siirtää roskapostin sivuun, ja ChatGPT ja Claude kirjoittavat tekstiä. Yksikään niistä ei toimi pelkän ihmisen kirjoittaman sääntölistan varassa.
 
-Mallin **kouluttaminen** tarkoittaa, että se muodostetaan aiempien esimerkkien avulla. Mallin **käyttäminen** tarkoittaa, että valmista mallia sovelletaan uuteen tapaukseen.
+## Malli ei opi uutta joka käyttökerralla
 
-Kaupan malli ei tavallisesti muutu jokaisesta uudesta menekkiennusteesta. Jos kauppias haluaa hyödyntää uusia myyntipäiviä, järjestelmän toteuttajan pitää kerätä uusi data ja päivittää malli erillisessä prosessissa.
+Tässä kohdassa moni erehtyy. Mallilla on kaksi eri vaihetta. **Kouluttaminen** tarkoittaa, että malli rakennetaan aiemmista esimerkeistä. **Käyttäminen** tarkoittaa, että valmiilta mallilta pyydetään arvio uudesta tapauksesta.
 
-Tämä ero on tärkeä. Koulutettu malli voi antaa uusia arvioita, vaikka se ei samalla opi jokaisesta käyttökerrasta.
+Kaupan malli ei yleensä muutu siitä, että siltä pyydetään arvio huomisesta. Jos kauppias haluaa, että malli ottaa huomioon myös tämän syksyn myynnin, jonkun pitää kerätä uutta dataa ja kouluttaa malli uudelleen. Se on erillinen työvaihe. Pelkkä mallin käyttäminen ei kouluta sitä.
 
-## Oikea järjestelmä voi yhdistää sääntöjä ja mallin
+## Usein käytössä on sekä malli että sääntö
 
-Kaupan tilaustoiminto voi käyttää koneoppimismallia menekin arvioimiseen ja valmiita sääntöjä toiminnan rajaamiseen.
+Aina ei tarvitse valita mallin ja säännön väliltä. Kaupan malli voi ehdottaa huomiseksi 220 sämpylää. Kauppias on kuitenkin kirjoittanut säännön: jos tilaus on yli 200 sämpylää, se näytetään ihmiselle ennen lähettämistä. Järjestelmässä on silloin kolme osaa:
 
-Malli voi esimerkiksi ehdottaa 220 sämpylän tilausta. Kaupan sääntö voi kuitenkin sanoa, että yli 200 sämpylän tilaus pitää näyttää ihmiselle ennen lähettämistä. Järjestelmässä on silloin kolme osaa:
+1. Malli arvioi, montako sämpylää tarvitaan.
+2. Sääntö tarkistaa, onko tilaus tavallista suurempi.
+3. Ihminen hyväksyy suuren tilauksen.
 
-1. koulutettu malli antaa menekkiarvion
-2. valmis sääntö tarkistaa tilauksen koon
-3. ihminen hyväksyy tavallista suuremman tilauksen.
+Tällainen yhdistelmä on tavallinen. Malli auttaa silloin, kun huomioon pitää ottaa monta asiaa yhtä aikaa. Sääntö pitää huolen siitä, että toiminta pysyy sovituissa rajoissa.
 
-Tällainen yhdistelmä on tavallinen. Malli auttaa tilanteessa, jossa huomioon otettavia asioita on paljon. Sääntö pitää toiminnan sovituissa rajoissa.
+## Kumpi on parempi, sääntö vai malli?
 
-## Mistä toteutustavan voi päätellä?
+Kumpikaan ei ole toista parempi. Ne sopivat eri tehtäviin.
 
-Pelkkä järjestelmän nimi tai ulkonäkö ei kerro, miten se toimii. Sama tehtävä voidaan toteuttaa eri tavoin.
+Sääntö sopii, kun ehdot ovat selvät, ne muuttuvat harvoin ja lopputuloksen pitää olla ennustettava. Esimerkiksi kulkukorttiovi ja muistutus, joka tulee aina samaan kellonaikaan, toimivat hyvin säännöllä.
 
-Kun arvioit järjestelmää, kysy:
+Mallista on hyötyä, kun aiempia esimerkkejä on paljon ja tilanteeseen vaikuttaa niin moni asia, ettei sitä saa kuvattua yhdellä säännöllä. Sämpylöiden menekin arvioiminen on tällainen tehtävä.
+
+Malli ei ole säännön hienompi versio. Jos tehtävä hoituu yhdellä varmalla ehdolla, malli voi tehdä ratkaisusta turhan monimutkaisen. Jos taas mallin arvion perusteella tehdään jotain kallista, vaarallista tai vaikeasti peruttavaa, ihmisen voi olla syytä tarkistaa arvio ensin.
+
+## Mistä tiedät, kumpaa järjestelmä käyttää?
+
+Et ainakaan nimestä etkä siitä, että järjestelmä vaikuttaa älykkäältä. Sama tehtävä voidaan toteuttaa kummalla tavalla tahansa. Kysy näitä:
 
 - Onko toiminta kirjoitettu valmiiksi jos–niin-sääntöinä?
-- Onko järjestelmässä malli, joka on koulutettu aiemmilla esimerkeillä?
-- Käyttääkö järjestelmä molempia?
-- Kertooko kuvaus toteutustavasta riittävästi, vai tarvitaanko lisää tietoa?
+- Onko mukana malli, joka on koulutettu aiemmilla esimerkeillä?
+- Käytetäänkö molempia?
+- Kertooko kuvaus tarpeeksi siitä, miten järjestelmä on tehty, vai pitääkö kysyä lisää?
 
-Jos kuvaus sanoo vain, että ohjelma ”valitsee sopivan määrän”, toteutustapaa ei vielä tiedetä. Jos kuvaus kertoo, että määrä valitaan aina samasta taulukosta, kyse on valmiista säännöstä. Jos kuvaus kertoo, että malli on koulutettu aiempien päivien tiedoilla, mukana on koneoppimista.
-
-## Milloin sääntö ja milloin malli?
-
-Valmis sääntö sopii tilanteeseen, jossa ehdot ovat selvät, muuttuvat vähän ja tuloksen pitää olla ennustettava. Kulkukorttioven avaaminen tai kellonaikaan perustuva muistutus ovat hyviä esimerkkejä.
-
-Koneoppimismallista voi olla hyötyä, kun aiempia esimerkkejä on paljon, tilanteeseen vaikuttaa monta asiaa eikä kaikkea voi kuvata yhdellä selkeällä säännöllä. Menekin arviointi on tällainen tehtävä.
-
-Malli ei silti ole automaattisesti sääntöä parempi. Jos tehtävä ratkeaa yhdellä varmalla ehdolla, koulutettu malli voi tehdä ratkaisusta turhaan monimutkaisen. Jos mallin arvio johtaa kalliiseen, vaaralliseen tai vaikeasti peruttavaan toimintaan, ihmisen tarkistus voi olla tarpeen.
+Kokeile kysymyksiä näihin kolmeen kuvaukseen. ”Ohjelma valitsee sopivan määrän” ei vielä kerro mitään siitä, miten ohjelma on tehty. ”Määrä katsotaan aina samasta taulukosta” tarkoittaa valmista sääntöä. ”Malli on koulutettu aiempien päivien tiedoilla” tarkoittaa, että mukana on koneoppimista.
 
 ## Yhteenveto
 
-Tietokone voi seurata valmista sääntöä. Kun sääntö suoritetaan automaattisesti, kyse on automaatiosta, mutta automaattisuus ei yksin tarkoita tekoälyä.
+Tietokone voi toimia valmiin säännön mukaan tai käyttää mallia, joka on koulutettu aiemmilla esimerkeillä. Usein samassa järjestelmässä on molempia, ja ihminen voi tarkistaa tärkeät päätökset. Se, että jokin tapahtuu automaattisesti, ei vielä kerro, kummasta on kyse.
 
-Koneoppimismalli muodostetaan aiemmista esimerkeistä. Kun mallia käytetään, se antaa uudesta tapauksesta arvion. Käyttö ei tavallisesti kouluta mallia uudelleen.
-
-Oikea järjestelmä voi yhdistää mallin, valmiit säännöt ja ihmisen tarkistuksen. Siksi järjestelmän toimintaa arvioidaan sen toteutustavan, ei pelkän nimen tai älykkään vaikutelman perusteella.
+Malli antaa arvion, ei varmaa tietoa. Se ei yleensä opi uutta silloin, kun sitä käytetään. Älä siis päättele järjestelmän toimintaa sen nimestä tai siitä, että se vaikuttaa älykkäältä. Kysy, miten se on tehty.
 
 ---
 
