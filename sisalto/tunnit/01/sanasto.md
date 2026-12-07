@@ -2,22 +2,22 @@
 
 ## Tekoäly
 
-Kattotermi menetelmille, joiden avulla järjestelmä voi esimerkiksi tunnistaa, ennustaa, suositella tai tuottaa sisältöä. Koneoppiminen on yksi tapa toteuttaa tekoälyä. Kaikki automaatio ei ole tekoälyä.
+Yleisnimi eli kattotermi menetelmille, joilla kone voi esimerkiksi tunnistaa, ennustaa, suositella tai tuottaa sisältöä. Koneoppiminen on yksi tapa toteuttaa tekoälyä. Automaattisesti toimiva ohjelma ei aina ole tekoälyä.
 
 ## Sääntöpohjainen järjestelmä
 
-Ohjelma, joka seuraa ennalta kirjoitettuja jos–niin-sääntöjä. Esimerkiksi kulkukorttiovi voi aueta, jos kortin tunniste löytyy sallittujen listalta.
+Ohjelma, joka toimii valmiiksi kirjoitettujen jos–niin-sääntöjen mukaan. Esimerkiksi ovi aukeaa, jos kulkukortti löytyy sallittujen korttien listalta.
 
 ## Automaatio
 
-Toimintatapa, jossa tietokone hoitaa työvaiheen ilman, että ihminen tekee jokaista kohtaa käsin. Automaatio voi käyttää valmiita sääntöjä, koneoppimismallia tai molempia. Automaattisuus ei yksin tarkoita tekoälyä.
+Tapa, jolla tietokone hoitaa työvaiheen niin, ettei ihmisen tarvitse tehdä jokaista kohtaa käsin. Automaation takana voi olla valmis sääntö, koneoppimismalli tai molemmat. Automaattinen toiminta ei siis yksin tarkoita tekoälyä.
 
 ## Data
 
-Tietoa, jota järjestelmä voi käsitellä. Kaupan menekkidataa voivat olla esimerkiksi aiempien päivien myyntimäärät, viikonpäivät, sää ja juhlapäivät.
+Tietoa, jota tietokone voi käsitellä. Kaupan dataa ovat esimerkiksi aiempien päivien myyntimäärät, viikonpäivät, sää ja juhlapyhät.
 
 ## Koneoppimismalli
 
-Esimerkkidatan avulla muodostettu malli, joka antaa uudesta tapauksesta arvion. Menekkimalli voi arvioida aiempien päivien perusteella, kuinka paljon tuotetta seuraavana päivänä tarvitaan. Käytössä oleva malli ei automaattisesti opi jokaisesta uudesta tapauksesta.
+Aiemmilla esimerkeillä koulutettu malli, joka antaa uudesta tapauksesta arvion. Kaupan malli voi arvioida aiempien päivien perusteella, montako sämpylää huomenna tarvitaan. Malli ei automaattisesti opi uutta joka kerta, kun sitä käytetään.
 
 ---
