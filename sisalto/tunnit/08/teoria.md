@@ -70,7 +70,9 @@ Esimerkiksi koulutuksessa pääsyä, opiskelupaikkojen jakamista tai oppimistulo
 
 Säädöksessä erotetaan muun muassa **tarjoaja** ja **käyttöönottaja**. Tarjoaja kehittää tekoälyjärjestelmän tai teettää sen ja saattaa järjestelmän markkinoille tai käyttöön omalla nimellään tai tavaramerkillään. Käyttöönottaja käyttää järjestelmää omassa toiminnassaan. Käyttöönottajan vastuulla voi olla esimerkiksi ohjeiden noudattaminen, ihmisen valvonnan järjestäminen, syötedatan asianmukaisuus ja toiminnan seuraaminen. Jos organisaatio muuttaa järjestelmää olennaisesti tai antaa sille oman nimensä, sen rooli ja velvollisuudet voivat muuttua.
 
-Säädös sisältää myös läpinäkyvyyttä koskevia velvollisuuksia. Ihmiselle voidaan joutua kertomaan, että hän asioi tekoälyn kanssa tai että sisältö on tekoälyn tuottamaa tai muokkaamaa. Tekoälylukutaitoa koskeva velvoite kohdistuu tekoälyjärjestelmien tarjoajiin ja käyttöönottajiin: niiden on parhaansa mukaan huolehdittava henkilöstönsä ja puolestaan toimivien henkilöiden riittävästä **tekoälylukutaidosta**. Käytännössä osaamisen tason pitää vastata tehtävää, käyttötilannetta, käyttäjäryhmää ja järjestelmän riskejä.
+Säädös sisältää myös läpinäkyvyyttä koskevia velvollisuuksia. Ihmiselle voidaan joutua kertomaan, että hän asioi tekoälyn kanssa tai että sisältö on tekoälyn tuottamaa tai muokkaamaa.
+
+Tarjoajien ja käyttöönottajien on tuettava henkilöstönsä ja niiden puolesta tekoälyä käyttävien henkilöiden **tekoälylukutaidon** kehittymistä. Tukitoimissa huomioidaan ihmisten aiempi osaaminen, käyttötilanne ja se, keihin tekoälyä käytetään. Asetuksen 4 artikla ei edellytä tietyn osaamistason takaamista jokaiselle.
 
 Säädöstä sovelletaan vaiheittain, ja yksityiskohdat voivat täsmentyä. Tarkista ajantasainen tilanne Euroopan komission ja EUR-Lexin virallisista lähteistä. Tämä oppitunti antaa yleiskuvan, ei oikeudellista neuvontaa.
 
@@ -96,13 +98,14 @@ Tallenna lähdepari lähdekortiksi. Käytät sitä Asiantuntijalausunto-tunnilla
 
 Vastuullinen tekoälyn käyttö tarkastelee koko ketjua. Edustaako data todellista käyttötilannetta? Kohteleeko järjestelmä ryhmiä reilusti? Onko aineiston, ihmistyön ja luonnonvarojen käyttö perusteltua? Tietävätkö ihmiset, milloin tekoäly vaikuttaa heihin?
 
-EU:n tekoälysäädös jakaa velvollisuuksia riskin ja toimijan roolin perusteella. Organisaation on tunnettava oma käyttötarkoituksensa, huolehdittava tekoälylukutaidosta ja järjestettävä todellinen ihmisen valvonta. Vastuu ei kuulu abstraktille ”tekoälylle”, vaan ihmisille ja organisaatioille, jotka rakentavat, tarjoavat ja käyttävät järjestelmää.
+EU:n tekoälysäädös jakaa velvollisuuksia riskin ja toimijan roolin perusteella. Organisaation on tunnettava oma käyttötarkoituksensa, tuettava tekoälylukutaidon kehittymistä ja järjestettävä todellinen ihmisen valvonta. Vastuu ei kuulu abstraktille ”tekoälylle”, vaan ihmisille ja organisaatioille, jotka rakentavat, tarjoavat ja käyttävät järjestelmää.
 
 ---
 
 ## Lähteet ja tarkistuspäivä
 
 - [EUR-Lex: Euroopan parlamentin ja neuvoston asetus (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+- [EUR-Lex: Muutosasetus (EU) 2026/1744 — tekoälylukutaito, 4 artikla](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/fin/pdf#page=16)
 - [Euroopan komissio: AI Act — regulatory framework for artificial intelligence](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
 - [Euroopan komissio: AI literacy — questions and answers](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers)
 - [Euroopan komissio: GDPR:n henkilötietojen käsittelyn periaatteet](https://commission.europa.eu/law/law-topic/data-protection/rules-business-and-organisations/principles-gdpr/overview-principles/what-data-can-we-process-and-under-which-conditions_en)
@@ -110,4 +113,4 @@ EU:n tekoälysäädös jakaa velvollisuuksia riskin ja toimijan roolin perusteel
 - [International Energy Agency: Energy and AI](https://www.iea.org/reports/energy-and-ai)
 - [UNESCO: Recommendation on the Ethics of Artificial Intelligence](https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence)
 
-Tarkistettu 21.7.2026.
+Tarkistettu 21.7.2026. Tekoälylukutaitoa koskeva 4 artikla tarkistettu 10.12.2026.

@@ -20,7 +20,7 @@ Keskustelkaa lyhyesti koulutusdatan oikeuksista, datan merkitsijöiden työstä 
 
 ### EU:n tekoälysäädöksen perusidea 18 minuuttia
 
-Piirrä taululle riskiperusteinen jatkumo: kielletyt käytännöt, suuririskiset käyttötavat, läpinäkyvyysvelvollisuuksia sisältävät tilanteet ja muu vähäisemmän riskin käyttö. Käytä koulutuksen tai rekrytoinnin esimerkkiä. Erottele tarjoaja ja käyttöönottaja. Täsmennä, että tekoälylukutaitoa koskeva velvoite kohdistuu molempiin: niiden pitää parhaansa mukaan huolehtia henkilöstönsä ja puolestaan toimivien henkilöiden tehtävään sopivasta osaamisesta.
+Piirrä taululle riskiperusteinen jatkumo: kielletyt käytännöt, suuririskiset käyttötavat, läpinäkyvyysvelvollisuuksia sisältävät tilanteet ja muu vähäisemmän riskin käyttö. Käytä koulutuksen tai rekrytoinnin esimerkkiä. Erottele tarjoaja ja käyttöönottaja. Täsmennä, että sekä tarjoajan että käyttöönottajan on tuettava henkilöstönsä ja niiden puolesta tekoälyä käyttävien henkilöiden tekoälylukutaidon kehittymistä. Tuki suunnitellaan aiemman osaamisen ja käyttötilanteen mukaan. Asetuksen 4 artikla ei edellytä, että jokainen saavuttaa tietyn osaamistason.
 
 Muistuta, että säädöstä sovelletaan vaiheittain. Jos opiskelija kysyy tarkkaa oikeudellista rajaa, näyttäkää, mistä ajantasainen tieto tarkistetaan. Tunti ei anna oikeudellista neuvontaa.
 

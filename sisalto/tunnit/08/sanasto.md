@@ -22,7 +22,7 @@ Toimija, joka käyttää tekoälyjärjestelmää omassa toiminnassaan. Yksityish
 
 ## Tekoälylukutaito
 
-Taidot ja ymmärrys, joiden avulla tekoälyä voidaan käyttää tietoisesti sekä tunnistaa sen mahdollisuuksia, rajoja ja riskejä. EU:n tekoälysäädöksen velvoite kohdistuu tarjoajiin ja käyttöönottajiin, joiden pitää parhaansa mukaan huolehtia henkilöstönsä ja puolestaan toimivien henkilöiden riittävästä osaamisesta.
+Taidot ja ymmärrys, joiden avulla tekoälyä voidaan käyttää tietoisesti sekä tunnistaa sen mahdollisuuksia, rajoja ja riskejä. EU:n tekoälysäädöksen mukaan tarjoajien ja käyttöönottajien on tuettava tekoälylukutaidon kehittymistä. Niiden ei tarvitse taata jokaiselle tiettyä osaamistasoa.
 
 ## Ihmisen valvonta
 
